@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <!-- yt-visual test output — looping animated B-roll for the intro -->
+  <!-- Render: open in browser -> screen-record ONE full loop (9s) -> trim -> MP4 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f0c29"/>
+      <stop offset="1" stop-color="#302b63"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes floaty  { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-30px); } }
+    @keyframes spin    { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulse   { 0%,100% { opacity: 0.22; } 50% { opacity: 0.5; } }
+    @keyframes slide   { 0% { transform: translateX(-1400px); } 100% { transform: translateX(2000px); } }
+    .floaty { animation: floaty 8s ease-in-out infinite; }
+    .spin   { animation: spin 10s linear infinite; transform-origin: 1560px 540px; }
+    .pulse  { animation: pulse 4s ease-in-out infinite; }
+    .slide  { animation: slide 9s linear infinite; }
+  </style>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <!-- breathing color fields -->
+  <g class="pulse">
+    <circle cx="280" cy="240" r="190" fill="#ff5e62"/>
+    <circle cx="1680" cy="860" r="230" fill="#ff9966"/>
+  </g>
+
+  <!-- floating rings -->
+  <g class="floaty">
+    <circle cx="1560" cy="540" r="130" fill="none" stroke="#ff9966" stroke-width="6" opacity="0.8"/>
+    <circle cx="1560" cy="540" r="90" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.5"/>
+  </g>
+
+  <!-- slow rotating bar -->
+  <g class="spin">
+    <rect x="1540" y="420" width="40" height="240" rx="20" fill="#ff9966" opacity="0.35"/>
+  </g>
+
+  <!-- full-frame dark overlay: keeps voiceover text readable -->
+  <rect width="1920" height="1080" fill="#000000" opacity="0.28"/>
+
+  <!-- sliding headline -->
+  <text class="slide" x="0" y="560" font-family="sans-serif" font-weight="900" font-size="92"
+        fill="#ffffff" opacity="0.92">AI SE VIDEO KAISE BANAYE?</text>
+</svg>
