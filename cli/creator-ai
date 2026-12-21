@@ -136,6 +136,16 @@ def cmd_run(args):
     outdir = ROOT / "output" / slugify(idea)
     outdir.mkdir(parents=True, exist_ok=True)
 
+    # Always embed your inputs as a context line — this guarantees every
+    # prompt carries your idea + niche even if the skill uses <bracket>
+    # placeholders instead of {{TOKENS}}.
+    context = (
+        f"Context: I run {cfg.get('channel_name', '') or 'my channel'}, "
+        f"a {cfg.get('niche', '') or '<niche>'} channel for "
+        f"{cfg.get('audience', '') or '<audience>'}. "
+        f"Video language: {language}. My idea: {idea}\n\n"
+    )
+
     lines = [
         f"# Run: {idea}",
         f"- Date: {date.today().isoformat()}",
@@ -153,9 +163,9 @@ def cmd_run(args):
             missing.append(step)
             continue
         prompt = extract_prompt(skill)
-        body = substitute(prompt, idea, cfg, language) if prompt else (
+        body = context + (substitute(prompt, idea, cfg, language) if prompt else (
             "(No Copy-Paste Prompt section found - open " + str(skill["path"].relative_to(ROOT)) + " and follow it manually.)"
-        )
+        ))
         header = (
             f"> Skill: {skill['name']} (tier {skill['tier'][-1]})\n"
             "> Fill any remaining <brackets> below, then paste into any free AI chat.\n"

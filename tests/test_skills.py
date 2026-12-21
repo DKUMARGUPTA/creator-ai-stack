@@ -8,7 +8,7 @@ Zero dependencies (stdlib only). Run from the repo root:
 What it checks:
   1. Repo skeleton files exist and are non-trivial
   2. Every SKILL.md has valid frontmatter + required sections + an extractable prompt
-  3. CLI parses all skills, builds a pipeline, and substitutes placeholders
+  3. CLI parses all skills, builds a pipeline, and embeds your idea via the context line
   4. Calendar CSV generation works
   5. Shell scripts pass `bash -n`
   6. SVG example files are well-formed XML with expected dimensions
@@ -76,6 +76,15 @@ def test_skeleton():
 REQUIRED_SECTIONS = ["Copy-Paste Prompt", "Honest Limits"]
 
 
+def extract_section(text, heading_pattern):
+    m = re.search(heading_pattern, text, re.M)
+    if not m:
+        return ""
+    rest = text[m.end():]
+    nxt = re.search(r"^#+ ", rest, re.M)
+    return rest[: nxt.start()] if nxt else rest
+
+
 def test_skills():
     print("\n[2] SKILL.md files")
     skills = sorted(ROOT.glob("skills/**/SKILL.md"))
@@ -86,9 +95,10 @@ def test_skills():
         fm = re.search(r"\A---\s*\n(.*?)\n---", text, re.S)
         check(f"frontmatter: {rel}", fm is not None and "name:" in fm.group(1) and "description:" in fm.group(1))
         for sec in REQUIRED_SECTIONS:
-            check(f"section '{sec}': {md.parent.name}", re.search(rf"^#+ .*{sec}", text, re.M) is not None)
-        prompt = re.search(r"^#+ .*Copy-Paste Prompt.*$\n(.*?)(?=^#+ )", text, re.M | re.S)
-        check(f"prompt extractable+long: {md.parent.name}", prompt is not None and len(prompt.group(1)) > 300)
+            check(f"section '{sec}': {md.parent.name}",
+                  len(extract_section(text, rf"^#+ .*{sec}.*$")) > 0)
+        section = extract_section(text, r"^#+ .*Copy-Paste Prompt.*$")
+        check(f"prompt extractable+long: {md.parent.name}", len(section) > 300)
         check(f"no TODO/placeholder marks: {md.parent.name}",
               not re.search(r"TODO|FIXME|XXX", text), "leftover marker found")
 
@@ -115,7 +125,7 @@ def test_cli():
         check("run produced pipeline files", files_ok)
         if (outdir / "01-viral.md").exists():
             body = (outdir / "01-viral.md").read_text(encoding="utf-8", errors="replace")
-            check("run embeds the idea into prompts", "test idea for suite" in body)
+            check("run embeds the idea via context line", "My idea: test idea for suite" in body)
         subprocess.run(["rm", "-rf", str(ROOT / "output" / "test-idea-for-suite")],
                        capture_output=True, text=True)
 
@@ -130,7 +140,8 @@ def test_cli():
     if csv_path.exists():
         check("calendar has 2 data rows", csv_path.read_text().count("\n") >= 3)
         csv_path.unlink()
-    (ROOT / "output").rmdir() if (ROOT / "output").is_dir() and not any((ROOT / "output").iterdir()) else None
+    if (ROOT / "output").is_dir() and not any((ROOT / "output").iterdir()):
+        (ROOT / "output").rmdir()
 
 
 # ---------------------------------------------------------------- shell
@@ -143,9 +154,6 @@ def test_shell():
 
 
 # ---------------------------------------------------------------- svg / notebook
-
-SVG_NS = "{http://www.w3.org/2000/svg}"
-
 
 def test_svg_and_notebook():
     print("\n[5] SVG assets + notebook")
