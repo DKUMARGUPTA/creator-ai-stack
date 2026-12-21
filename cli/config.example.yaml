@@ -3,8 +3,7 @@
 # Flat key: value only (no nesting). Lines starting with # are comments.
 
 niche: personal finance for salaried beginners
-cannel_name: PLACEHOLDER
-cannel_name_note: fix the typo-free key below (channel_name)
+channel_name: My Channel
 language: Hinglish
 audience: 22-35, tier-2 city, salaried
 video_length: 8-10 min
