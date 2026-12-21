@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""test_skills.py — structural validation suite for creator-ai-stack.
+
+Zero dependencies (stdlib only). Run from the repo root:
+
+    python3 tests/test_skills.py
+
+What it checks:
+  1. Repo skeleton files exist and are non-trivial
+  2. Every SKILL.md has valid frontmatter + required sections + an extractable prompt
+  3. CLI parses all skills, builds a pipeline, and substitutes placeholders
+  4. Calendar CSV generation works
+  5. Shell scripts pass `bash -n`
+  6. SVG example files are well-formed XML with expected dimensions
+  7. Colab notebook is valid JSON with nbformat 4
+
+Exit code 0 = all green.
+"""
+
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "cli"))
+
+PASS, FAIL = [], []
+
+
+def check(name, condition, detail=""):
+    (PASS if condition else FAIL).append((name, detail))
+    print(f"  [{'PASS' if condition else 'FAIL'}] {name}" + (f" — {detail}" if detail and not condition else ""))
+
+
+# ---------------------------------------------------------------- skeleton
+
+def test_skeleton():
+    print("\n[1] Repo skeleton")
+    required = {
+        "README.md": 2000, "LICENSE": 500, "CHANGELOG.md": 300, "CONTRIBUTING.md": 1000,
+        "START_HERE.md": 2000, "whatsapp-templates.md": 2000, "index.html": 2000,
+        "scripts/install-all.sh": 500, "scripts/svg2png.sh": 300, "scripts/svg2mp4.sh": 400,
+        "scripts/voice-setup.sh": 300, "scripts/voice-test.py": 500,
+        "cli/creator-ai": 3000, "cli/config.example.yaml": 100, "cli/README.md": 1000,
+        "notebooks/voice-colab.ipynb": 500,
+        "docs/prompt-tips.md": 1000, "docs/languages.md": 1000,
+        "docs/quality-rubrics.md": 1000, "docs/walkthrough-script.md": 1000,
+        "templates/voice.md": 200, "templates/niche-profile.md": 200,
+        "examples/real-video-workflow.md": 1000,
+        "examples/ai-video-kaise-banaye/package.md": 2000,
+        "examples/ai-video-kaise-banaye/audio-pipeline.md": 1000,
+        "examples/tech-earbuds-under-2000/package.md": 2000,
+        "examples/cooking-5-minute-breakfast/package.md": 2000,
+        "examples/before-after/before-script.md": 500,
+        "examples/before-after/after-script.md": 500,
+        "examples/before-after/comparison.md": 500,
+    }
+    for rel, min_len in required.items():
+        p = ROOT / rel
+        ok = p.exists() and len(p.read_text(encoding="utf-8", errors="replace")) >= min_len
+        check(f"exists+size: {rel}", ok, f"missing or smaller than {min_len} chars" if not ok else "")
+
+    for rel in (".github/PULL_REQUEST_TEMPLATE.md",
+                ".github/ISSUE_TEMPLATE/bug_report.md",
+                ".github/ISSUE_TEMPLATE/skill_idea.md",
+                ".github/ISSUE_TEMPLATE/result_share.md"):
+        check(f"exists: {rel}", (ROOT / rel).exists())
+
+
+# ---------------------------------------------------------------- skills
+
+REQUIRED_SECTIONS = ["Copy-Paste Prompt", "Honest Limits"]
+
+
+def test_skills():
+    print("\n[2] SKILL.md files")
+    skills = sorted(ROOT.glob("skills/**/SKILL.md"))
+    check("skill count >= 15", len(skills) >= 15, f"found {len(skills)}")
+    for md in skills:
+        text = md.read_text(encoding="utf-8", errors="replace")
+        rel = md.relative_to(ROOT)
+        fm = re.search(r"\A---\s*\n(.*?)\n---", text, re.S)
+        check(f"frontmatter: {rel}", fm is not None and "name:" in fm.group(1) and "description:" in fm.group(1))
+        for sec in REQUIRED_SECTIONS:
+            check(f"section '{sec}': {md.parent.name}", re.search(rf"^#+ .*{sec}", text, re.M) is not None)
+        prompt = re.search(r"^#+ .*Copy-Paste Prompt.*$\n(.*?)(?=^#+ )", text, re.M | re.S)
+        check(f"prompt extractable+long: {md.parent.name}", prompt is not None and len(prompt.group(1)) > 300)
+        check(f"no TODO/placeholder marks: {md.parent.name}",
+              not re.search(r"TODO|FIXME|XXX", text), "leftover marker found")
+
+
+# ---------------------------------------------------------------- CLI
+
+def test_cli():
+    print("\n[3] CLI behaviour")
+    cli = str(ROOT / "cli" / "creator-ai")
+    r = subprocess.run([sys.executable, cli, "list"], capture_output=True, text=True)
+    check("creator-ai list exits 0", r.returncode == 0, r.stderr[-200:])
+    check("list shows >=15 skills", r.stdout.count("tier-") >= 15, f"got {r.stdout.count('tier-')}")
+
+    with tempfile.TemporaryDirectory() as td:
+        r = subprocess.run(
+            [sys.executable, cli, "run", "--idea", "test idea for suite",
+             "--steps", "viral,script", "--config", str(Path(td) / "cfg.yaml")],
+            capture_output=True, text=True, cwd=str(ROOT),
+        )
+        check("creator-ai run exits 0", r.returncode == 0, r.stderr[-200:])
+        outdir = ROOT / "output" / "test-idea-for-suite"
+        files_ok = all((outdir / f).exists() for f in
+                       ("RUN.md", "01-viral.md", "01-viral-output.md", "02-script.md", "02-script-output.md"))
+        check("run produced pipeline files", files_ok)
+        if (outdir / "01-viral.md").exists():
+            body = (outdir / "01-viral.md").read_text(encoding="utf-8", errors="replace")
+            check("run embeds the idea into prompts", "test idea for suite" in body)
+        subprocess.run(["rm", "-rf", str(ROOT / "output" / "test-idea-for-suite")],
+                       capture_output=True, text=True)
+
+    r = subprocess.run(
+        [sys.executable, cli, "calendar", "--ideas", "a,b", "--start", "2026-01-01",
+         "--config", str(ROOT / "cli" / "config.example.yaml")],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    check("creator-ai calendar exits 0", r.returncode == 0, r.stderr[-200:])
+    csv_path = ROOT / "output" / "content-calendar.csv"
+    check("calendar CSV written", csv_path.exists())
+    if csv_path.exists():
+        check("calendar has 2 data rows", csv_path.read_text().count("\n") >= 3)
+        csv_path.unlink()
+    (ROOT / "output").rmdir() if (ROOT / "output").is_dir() and not any((ROOT / "output").iterdir()) else None
+
+
+# ---------------------------------------------------------------- shell
+
+def test_shell():
+    print("\n[4] Shell scripts")
+    for sh in sorted((ROOT / "scripts").glob("*.sh")):
+        r = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
+        check(f"bash -n: {sh.name}", r.returncode == 0, r.stderr[-200:])
+
+
+# ---------------------------------------------------------------- svg / notebook
+
+SVG_NS = "{http://www.w3.org/2000/svg}"
+
+
+def test_svg_and_notebook():
+    print("\n[5] SVG assets + notebook")
+    expected = {"examples/ai-video-kaise-banaye/thumbnail.svg": ("1280", "720"),
+                "examples/ai-video-kaise-banaye/broll-intro.svg": ("1920", "1080")}
+    for rel, (w, h) in expected.items():
+        p = ROOT / rel
+        if not p.exists():
+            check(f"svg exists: {rel}", False)
+            continue
+        try:
+            root = ET.parse(p).getroot()
+            check(f"svg well-formed {w}x{h}: {rel}",
+                  root.tag.endswith("svg") and root.get("width") == w and root.get("height") == h)
+        except ET.ParseError as e:
+            check(f"svg well-formed: {rel}", False, str(e))
+
+    nb = ROOT / "notebooks" / "voice-colab.ipynb"
+    try:
+        data = json.loads(nb.read_text(encoding="utf-8"))
+        check("notebook valid JSON + nbformat 4", data.get("nbformat") == 4)
+        check("notebook has code cells", any(c["cell_type"] == "code" for c in data["cells"]))
+    except Exception as e:
+        check("notebook valid JSON", False, str(e))
+
+
+def main():
+    print(f"creator-ai-stack structural tests — root: {ROOT}")
+    test_skeleton()
+    test_skills()
+    test_cli()
+    test_shell()
+    test_svg_and_notebook()
+    print(f"\n{'=' * 60}\n{len(PASS)} passed, {len(FAIL)} failed")
+    if FAIL:
+        print("\nFailures:")
+        for name, detail in FAIL:
+            print(f"  - {name}: {detail}")
+        sys.exit(1)
+    print("All green.")
+
+
+if __name__ == "__main__":
+    main()
