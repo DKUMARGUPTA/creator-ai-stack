@@ -1,0 +1,11 @@
+# Creator AI Stack - user config
+# Copied by `python3 cli/creator-ai init`. Edit the values, keep the keys.
+# Flat key: value only (no nesting). Lines starting with # are comments.
+
+niche: personal finance for salaried beginners
+cannel_name: PLACEHOLDER
+cannel_name_note: fix the typo-free key below (channel_name)
+language: Hinglish
+audience: 22-35, tier-2 city, salaried
+video_length: 8-10 min
+upload_interval_days: 3

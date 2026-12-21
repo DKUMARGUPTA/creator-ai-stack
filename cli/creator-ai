@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""creator-ai — zero-dependency CLI for the Creator AI Stack.
+
+Manages prompts, fills them with your config, organizes outputs, and
+helpers for rendering/voice. No external packages: pure Python stdlib.
+
+Usage:
+  python3 cli/creator-ai init
+  python3 cli/creator-ai list
+  python3 cli/creator-ai run --idea "topic" [--steps viral,plan,script,package]
+  python3 cli/creator-ai calendar --ideas "t1,t2,t3" [--start 2026-01-05] [--interval 3]
+  python3 cli/creator-ai render path/to/thumbnail.svg [--mp4]
+  python3 cli/creator-ai check
+  python3 cli/creator-ai config
+"""
+
+import argparse
+import csv
+import re
+import shutil
+import subprocess
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+VERSION = "1.2.0"
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_FILE = ROOT / "config.yaml"
+DEFAULT_STEPS = "viral,plan,script,package"
+
+
+def load_config(path=None):
+    """Parse a flat `key: value` YAML subset. No PyYAML needed."""
+    path = Path(path) if path else CONFIG_FILE
+    cfg = {}
+    if path.exists():
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or ":" not in line:
+                continue
+            key, val = line.split(":", 1)
+            cfg[key.strip().lower().replace("-", "_")] = val.strip().strip('"').strip("'")
+    return cfg
+
+
+def find_skills():
+    """Scan skills/**/SKILL.md, read frontmatter name + description."""
+    skills = []
+    for md in sorted(ROOT.glob("skills/**/SKILL.md")):
+        text = md.read_text(encoding="utf-8", errors="replace")
+        name, desc = md.parent.name, ""
+        fm = re.search(r"^---\s*\n(.*?)\n---", text, re.S | re.M)
+        if fm:
+            nm = re.search(r"^name:\s*(.+)$", fm.group(1), re.M)
+            dm = re.search(r"^description:\s*(.+)$", fm.group(1), re.M)
+            if nm:
+                name = nm.group(1).strip()
+            if dm:
+                desc = dm.group(1).strip()
+        spath = str(md)
+        tier = "tier-1" if "tier-1" in spath else ("tier-2" if "tier-2" in spath else "tier-3")
+        skills.append({"name": name, "desc": desc, "path": md, "tier": tier})
+    return skills
+
+
+def extract_prompt(skill):
+    """Return the text of the 'Copy-Paste Prompt' section, or None."""
+    text = skill["path"].read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"^#+ .*Copy-Paste Prompt.*$", text, re.M)
+    if not m:
+        return None
+    start = m.end()
+    nxt = re.search(r"^#+ ", text[start:], re.M)
+    end = start + nxt.start() if nxt else len(text)
+    return text[start:end].strip()
+
+
+def substitute(prompt, idea, cfg, language):
+    """Fill known placeholders ({{X}} and {X}) with config + idea."""
+    mapping = {
+        "IDEA": idea,
+        "TOPIC": idea,
+        "NICHE": cfg.get("niche", ""),
+        "CHANNEL": cfg.get("channel_name", "") or cfg.get("channel", ""),
+        "LANGUAGE": language,
+        "AUDIENCE": cfg.get("audience", ""),
+    }
+    out = prompt
+    for key, val in mapping.items():
+        if val:
+            out = out.replace("{{" + key + "}}", val)
+            out = out.replace("{" + key + "}", val)
+    return out
+
+
+def slugify(text):
+    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return slug[:60] or "idea"
+
+
+def cmd_init(args):
+    if CONFIG_FILE.exists():
+        print(f"config.yaml already exists at {CONFIG_FILE} (edit it in place).")
+    else:
+        example = ROOT / "cli" / "config.example.yaml"
+        if example.exists():
+            shutil.copy(example, CONFIG_FILE)
+            print(f"Created {CONFIG_FILE} — edit niche / channel_name / language now.")
+        else:
+            print("cli/config.example.yaml missing — copy it manually.")
+    outdir = ROOT / "output"
+    outdir.mkdir(exist_ok=True)
+    print(f"Output folder ready: {outdir}")
+    print("\nNext:")
+    print('  python3 cli/creator-ai run --idea "your topic"')
+    print("  python3 cli/creator-ai check   # see which optional tools you have")
+
+
+def cmd_list(args):
+    skills = find_skills()
+    print(f"{len(skills)} skills installed:\n")
+    for s in skills:
+        print(f"  [{s['tier']}] {s['name']:<14} {s['desc'][:80]}")
+    print("\nUse with: python3 cli/creator-ai run --idea \"topic\" --steps <name>,...")
+
+
+def cmd_run(args):
+    cfg = load_config(args.config)
+    idea = (args.idea or "").strip() or cfg.get("last_idea", "")
+    if not idea:
+        sys.exit('Error: provide --idea "your topic" (or set last_idea in config.yaml).')
+    language = args.language or cfg.get("language", "Hinglish")
+    skills = {s["name"]: s for s in find_skills()}
+    steps = [s.strip() for s in (args.steps or DEFAULT_STEPS).split(",") if s.strip()]
+
+    outdir = ROOT / "output" / slugify(idea)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    lines = [
+        f"# Run: {idea}",
+        f"- Date: {date.today().isoformat()}",
+        f"- Language: {language}",
+        f"- Niche: {cfg.get('niche', '(set niche in config.yaml)')}",
+        "",
+        "Work top to bottom. Paste each prompt into any free AI chat,",
+        "save the final answer into the matching -output.md file.",
+        "",
+    ]
+    missing = []
+    for i, step in enumerate(steps, 1):
+        skill = skills.get(step) or skills.get(f"yt-{step}")
+        if not skill:
+            missing.append(step)
+            continue
+        prompt = extract_prompt(skill)
+        body = substitute(prompt, idea, cfg, language) if prompt else (
+            "(No Copy-Paste Prompt section found - open " + str(skill["path"].relative_to(ROOT)) + " and follow it manually.)"
+        )
+        header = (
+            f"> Skill: {skill['name']} (tier {skill['tier'][-1]})\n"
+            "> Fill any remaining <brackets> below, then paste into any free AI chat.\n"
+            f"> Save the AI's final answer to: {i:02d}-{step}-output.md\n\n"
+        )
+        (outdir / f"{i:02d}-{step}.md").write_text(header + body + "\n", encoding="utf-8")
+        (outdir / f"{i:02d}-{step}-output.md").write_text(
+            f"# Output: {step}\n\n(paste the AI response here)\n", encoding="utf-8"
+        )
+        lines.append(f"- [ ] {i:02d} {step:<9} prompt ready -> {i:02d}-{step}.md")
+    if missing:
+        lines.append(f"- [!] Skills not found: {', '.join(missing)} (run: python3 cli/creator-ai list)")
+
+    (outdir / "RUN.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Pipeline ready -> {outdir}")
+    print("Open RUN.md and work the checklist."
+          " Notion/Obsidian users: every file is plain markdown, import directly.")
+
+
+def cmd_calendar(args):
+    cfg = load_config(args.config)
+    ideas = [x.strip() for x in (args.ideas or "").split(",") if x.strip()]
+    if not ideas:
+        sys.exit('Error: --ideas "idea one, idea two, ..."')
+    start = date.fromisoformat(args.start) if args.start else date.today()
+    interval = args.interval or int(cfg.get("upload_interval_days", "3") or 3)
+    out = ROOT / "output" / "content-calendar.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Date", "Day", "Idea", "Working Title", "Skill Chain", "Status", "Notes"])
+        for i, idea in enumerate(ideas):
+            d = start + timedelta(days=i * interval)
+            w.writerow([d.isoformat(), d.strftime("%a"), idea, "",
+                        "viral,plan,script,package,edit,shorts,seo,chapters", "draft", ""])
+    print(f"Calendar -> {out} ({len(ideas)} uploads, every {interval} days). Import into Google Sheets or Excel.")
+
+
+def cmd_render(args):
+    svg = Path(args.svg)
+    if not svg.exists():
+        sys.exit(f"Error: {svg} not found.")
+    script = ROOT / "scripts" / ("svg2mp4.sh" if args.mp4 else "svg2png.sh")
+    if not script.exists():
+        sys.exit(f"Error: {script} missing from this checkout.")
+    cmd = ["bash", str(script), str(svg)]
+    if args.mp4 and args.seconds:
+        cmd.append(str(args.seconds))
+    print(f"Running: {' '.join(cmd)}")
+    sys.exit(subprocess.call(cmd))
+
+
+def cmd_check(args):
+    import importlib.util
+
+    def has(mod):
+        try:
+            return importlib.util.find_spec(mod) is not None
+        except Exception:
+            return False
+
+    svg_tool = any(shutil.which(x) for x in
+                   ("rsvg-convert", "inkscape", "chromium", "chromium-browser", "google-chrome"))
+    rows = [
+        ("python >= 3.8", f"{sys.version_info.major}.{sys.version_info.minor}", sys.version_info >= (3, 8)),
+        ("ffmpeg (audio/video mux)", shutil.which("ffmpeg") or "missing", bool(shutil.which("ffmpeg"))),
+        ("SVG renderer (rsvg/inkscape/chrome)", "found" if svg_tool else "missing", svg_tool),
+        ("ChatTTS (local voice)", "found" if has("chattts") else "not installed", has("chattts")),
+        ("Coqui TTS (XTTS v2 voice)", "found" if has("TTS") else "not installed", has("TTS")),
+        ("config.yaml", "found" if CONFIG_FILE.exists() else "missing", CONFIG_FILE.exists()),
+    ]
+    print(f"creator-ai v{VERSION} environment check:\n")
+    for label, status, ok in rows:
+        print(f"  [{'OK ' if ok else '-- '}] {label:<38} {status}")
+    print("\nFix hints:")
+    print("  ffmpeg missing      -> sudo apt install ffmpeg (or winget install ffmpeg)")
+    print("  SVG renderer        -> sudo apt install librsvg2-bin")
+    print("  local voice engine  -> bash scripts/voice-setup.sh (CPU ok, ~1 GB download)")
+    print("  no GPU / slow PC    -> use the Colab notebook: notebooks/voice-colab.ipynb")
+
+
+def cmd_config(args):
+    cfg = load_config(args.config)
+    if not cfg:
+        print("No config yet. Run: python3 cli/creator-ai init")
+        return
+    for k, v in cfg.items():
+        print(f"  {k:<22} {v}")
+
+
+def main():
+    p = argparse.ArgumentParser(prog="creator-ai", description="Creator AI Stack CLI")
+    p.add_argument("--version", action="version", version=f"creator-ai {VERSION}")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("init", help="create config.yaml + output/ folder")
+    s.set_defaults(func=cmd_init)
+
+    s = sub.add_parser("list", help="list all installed skills")
+    s.set_defaults(func=cmd_list)
+
+    s = sub.add_parser("run", help="fill skill prompts for an idea and organize outputs")
+    s.add_argument("--idea", help="your video topic")
+    s.add_argument("--steps", default=DEFAULT_STEPS, help=f"comma list (default: {DEFAULT_STEPS})")
+    s.add_argument("--language", help="override language from config")
+    s.add_argument("--config", help="path to config file")
+    s.set_defaults(func=cmd_run)
+
+    s = sub.add_parser("calendar", help="generate a content calendar CSV (Sheets-ready)")
+    s.add_argument("--ideas", help='comma-separated video ideas')
+    s.add_argument("--start", help="first upload date YYYY-MM-DD")
+    s.add_argument("--interval", type=int, help="days between uploads (default 3)")
+    s.add_argument("--config", help="path to config file")
+    s.set_defaults(func=cmd_calendar)
+
+    s = sub.add_parser("render", help="render an SVG via helper scripts")
+    s.add_argument("svg")
+    s.add_argument("--mp4", action="store_true", help="make an MP4 instead of PNG")
+    s.add_argument("--seconds", help="MP4 duration in seconds")
+    s.set_defaults(func=cmd_render)
+
+    s = sub.add_parser("check", help="check which optional tools are installed")
+    s.set_defaults(func=cmd_check)
+
+    s = sub.add_parser("config", help="show current config")
+    s.add_argument("--config", help="path to config file")
+    s.set_defaults(func=cmd_config)
+
+    args = p.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
