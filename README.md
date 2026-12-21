@@ -4,7 +4,7 @@
 
 Built by **Deepak Kumar** for Indian YouTube creators, small businesses and agencies.
 
-16 copy-paste-ready skills that run the full YouTube pipeline:
+18 copy-paste-ready skills that run the full YouTube pipeline:
 find viral ideas → plan → script → package → edit → shorts → SEO → chapters → comments → retention → audit → visuals → voice → translate → subtitles → dub.
 
 > **New here? Start with [START_HERE.md](START_HERE.md) — first output in 10 minutes.**
@@ -69,6 +69,8 @@ Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 =
 | `scripts/svg2png.sh` + `scripts/svg2mp4.sh` | One-command SVG → PNG and SVG → MP4 (Ken Burns) converters with tool fallbacks |
 | `scripts/voice-setup.sh` + `scripts/voice-test.py` | One-command local TTS (ChatTTS) setup + 30-second Hinglish sanity test |
 | `scripts/subtitle-gen.sh` | One-command local captions: audio/video → `.srt` with real timestamps (faster-whisper, CPU) |
+| `skills.html` | **Skill Library — web + offline.** Every skill's full copy-paste prompt in one self-contained page: search box, tier filters, per-skill copy buttons. Served on the site for online use; save the page and it works with zero internet (no CDN, no fonts, no external assets). |
+| `scripts/build-library.py` | Regenerates `skills.html` from `skills/**/SKILL.md` (stdlib only, deterministic) — run it after adding or editing a skill |
 | `notebooks/voice-colab.ipynb` | Free GPU voice on Google Colab + free-tier comparison (Azure / ElevenLabs) |
 | `docs/prompt-tips.md` | How to customize prompts + the 5 follow-up replies that fix weak output |
 | `docs/languages.md` | Hindi / English / regional language support + TTS engine matrix |
@@ -132,6 +134,13 @@ Worked examples, multiple niches:
 ## Business Use
 
 Selling this as a service? `whatsapp-templates.md` has the full client funnel (Day 0/1/3/7 follow-ups, HELP/CALL/STOP handling, compliance) and `index.html` is a ready landing page — put your own price tags on it. Core stack stays free; optional services are yours to price.
+
+## Use It Online or Offline — Both Free
+
+- **Online:** the deployed site serves `index.html` (landing page) and `skills.html` (Skill Library) — search, filter and copy all 18 prompts from the browser, no login.
+- **Offline, one file:** open the Skill Library page and save it (Ctrl/Cmd+S). The saved file IS the whole library — double-click it later; everything works without internet, including search and copy buttons.
+- **Offline, full stack:** clone the repo or grab the ZIP — skills, CLI, scripts, docs, examples and tests all run locally.
+- Adding or editing a skill? Regenerate the page with `python3 scripts/build-library.py` — every card is rebuilt straight from the SKILL.md files, so the library can never go stale.
 
 ## License
 

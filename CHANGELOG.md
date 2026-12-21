@@ -2,6 +2,14 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.3.1] - 2026-12-21
+
+### Added
+- **Skill Library (`skills.html`)** — one self-contained page with every skill's full copy-paste prompt: search box, Tier 1/2/3 filters, per-skill copy buttons (Clipboard API with a `file://`-safe `execCommand` fallback), plus each skill's Goal, When-NOT-to-Use and Honest Limits, and a web/offline how-to strip. One file, two free uses: the **web** Skill Library on the deployed site, and an **offline** copy — save the page and double-click later, zero internet needed (no CDN, no fonts, no external assets; works from `file://`).
+- **`scripts/build-library.py`** — zero-dependency (stdlib) generator: parses `skills/**/SKILL.md` frontmatter and sections (Goal, Copy-Paste Prompt, When NOT to Use, Honest Limits) and emits `skills.html`. Deterministic output, fails loudly if a skill has no extractable prompt.
+- **Landing page** — new "Skill Library" CTA, a new "Use It Free — online ya offline" section (web library / offline single file / full repo ZIP with download links), an offline-use FAQ entry, and the SEO head (canonical, OG/Twitter, SoftwareSourceCode + FAQPage JSON-LD) mentioning the online/offline options.
+- **Tests** — new `[6] Skill Library` section in `tests/test_skills.py`: build-script exit, N-cards/buttons/prompts counts vs the live skill scan, every skill name present, no external resources, offline hint, template-mark leftovers, generator determinism (two consecutive SHA-256 runs), landing-page links + offline mention. Skeleton entries added for `skills.html` and `scripts/build-library.py`.
+
 ## [1.3.0] - 2026-12-21
 
 ### Added
@@ -16,6 +24,10 @@ All notable changes to creator-ai-stack.
 ### Changed
 - README: 18-skill table, second-language workflow loop, box-inventory rows for `subtitle-gen.sh` and the localization guide.
 - CLI `list` / `run` pick up the three new skills automatically (no CLI code change needed).
+
+### Fixed
+- Stale skill counts synced to 18 everywhere: README intro (said 16), `cli/README.md` (15), `START_HERE.md` ×2 (15), `docs/walkthrough-script.md` (15), installer echo (13); `yt-shortss` typo in START_HERE.
+- **`subtitle-gen.sh` decode path made PyAV-proof**: audio now decodes via ffmpeg (16 kHz mono f32le → numpy) instead of PyAV — PyAV ≥ 15 removed the `metadata_errors` kwarg faster-whisper's `decode_audio` still passes, which crashed every fresh install at transcribe time. Verified end-to-end: fresh TTS audio → valid SRT (cue numbers, monotonic timestamps, within-duration).
 
 ## [1.2.0] - 2026-12-21
 
