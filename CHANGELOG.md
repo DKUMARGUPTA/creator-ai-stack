@@ -2,6 +2,17 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.5.0] - 2026-12-21
+
+### Added
+- **Video Examples library (`videos.html`)** — the "Video kaise banaye" hub on the deployed site:
+  - **7-step loop section** — viral → plan → script → voice → visual → edit/shorts → package (+ optional subtitles/translate/dub), with per-step time estimates and the after-publish loop (yt-comment → yt-retention → yt-audit).
+  - **10-minute quickstart** — CLI one-liner (`cli/creator-ai run --idea ... --steps viral,plan,script,package`), the zero-setup browser path, voice setup (`voice-setup.sh` + `voice-test.py`), thumbnail pipeline (`svg2png.sh` / `svg2mp4.sh`), and pointers to the 4 worked examples + `real-video-workflow.md` in `examples/`.
+  - **40 ready-made video examples** across 12 niches (Tech & AI, Education, Finance, Motivation, Facts & Mystery, News Explainer, Devotional, Gaming, Health & Fitness, Story & Vlog, Comedy, Kids & Learning). Every card carries niche, format (Long/Shorts), duration, the exact skill chain, recipe notes in Hinglish, and a **Copy recipe prompt** button that assembles a full 7-step pipeline prompt for that specific video (Clipboard API with a `file://`-safe `execCommand` fallback).
+  - Filters: niche chips, Long/Shorts toggle, text search over title/niche/notes — all inline JS, zero external resources, works offline from `file://`.
+  - Honest-limits card: the site hosts the library + guide; voice/thumbnail/edit rendering happens locally with free tools.
+- **Landing page cross-links** — hero gains a "40 Video Examples" CTA, the "Use It Free" grid gains a fourth card linking the gallery, one new FAQ entry (visible + FAQPage JSON-LD), footer link, and the head meta descriptions mention the 40 examples.
+
 ## [1.4.0] - 2026-12-21
 
 ### Removed
