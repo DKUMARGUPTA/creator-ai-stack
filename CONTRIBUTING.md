@@ -41,8 +41,7 @@ python3 cli/creator-ai run --idea "test idea"  # pipeline generates
 
 ## Community
 
-- WhatsApp support/community: https://wa.me/919311527314
-- GitHub Discussions: enable in repo Settings → General → Discussions (maintainer setting) — share your results there too.
+- GitHub Discussions: enable in repo Settings → General → Discussions (maintainer setting) — share your results there too. Issues are the fastest way to reach the maintainer.
 
 ## License
 

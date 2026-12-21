@@ -113,7 +113,6 @@ Worked examples, multiple niches:
 ## Community
 
 - **Share your results:** open a **Result share** issue (template provided) — best outputs get featured in examples.
-- **WhatsApp help/community:** [wa.me/919311527314](https://wa.me/919311527314)
 - **Contributing:** read [CONTRIBUTING.md](CONTRIBUTING.md) — bug reports with real outputs, skill ideas, doc fixes all welcome. PR checklist included.
 - Issue templates: Bug report · Skill idea · Result share. Discussions tab: enable in Settings → General.
 
@@ -131,9 +130,9 @@ Worked examples, multiple niches:
 
 ---
 
-## Business Use
+## Free Forever
 
-Selling this as a service? `whatsapp-templates.md` has the full client funnel (Day 0/1/3/7 follow-ups, HELP/CALL/STOP handling, compliance) and `index.html` is a ready landing page — put your own price tags on it. Core stack stays free; optional services are yours to price.
+This stack is 100% free — no paid tiers, no Done-For-You plans, no contact funnel. Every skill, the CLI, the helper scripts, the web Skill Library and the offline file cost ₹0, always. Under the MIT license you may still build and sell your own services on top of it — but this repo itself sells nothing and asks for nothing.
 
 ## Use It Online or Offline — Both Free
 

@@ -2,6 +2,18 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.4.0] - 2026-12-21
+
+### Removed
+- **Done-For-You pricing** — the landing page's Starter (₹1,499) / Growth (₹4,999) / Agency (₹15,000) price cards and their WhatsApp CTAs are gone. They are replaced by a "Pricing — everything is free. No plans, no paywalls." section: all 18 skills, the full local pipeline, web + offline use and MIT remix rights, all ₹0.
+- **Personal phone / WhatsApp contact, everywhere** — `index.html` header CTA + footer, `skills.html` footer, README Community, CONTRIBUTING Community, and `.github/FUNDING.yml` (GitHub's Sponsor "custom" link pointed at WhatsApp). Support is GitHub-only now: Issues + Discussions.
+- **`whatsapp-templates.md`** — the DFY client-funnel document (Day 0/1/3/7 follow-ups, HELP/CALL/STOP handling, price card) is retired together with the paid offering.
+- `tests/test_skills.py` skeleton check no longer requires `whatsapp-templates.md`.
+
+### Changed
+- Landing page header CTAs: "Skill Library — 18 free prompts" is now the primary button and the GitHub link secondary (the "WhatsApp Deepak" CTA is removed).
+- Landing page footer now links GitHub + Skill Library only.
+
 ## [1.3.1] - 2026-12-21
 
 ### Added

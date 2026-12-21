@@ -46,7 +46,7 @@ def test_skeleton():
     print("\n[1] Repo skeleton")
     required = {
         "README.md": 2000, "LICENSE": 500, "CHANGELOG.md": 300, "CONTRIBUTING.md": 1000,
-        "START_HERE.md": 2000, "whatsapp-templates.md": 2000, "index.html": 2000,
+        "START_HERE.md": 2000, "index.html": 2000,
         "scripts/install-all.sh": 500, "scripts/svg2png.sh": 300, "scripts/svg2mp4.sh": 400,
         "scripts/voice-setup.sh": 300, "scripts/voice-test.py": 500,
         "scripts/subtitle-gen.sh": 800, "scripts/build-library.py": 2000,
