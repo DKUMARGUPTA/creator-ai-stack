@@ -2,6 +2,21 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.3.0] - 2026-12-21
+
+### Added
+- **Localization vertical** — three new Tier 1 skills:
+  - **yt-translate** — glossary-first three-pass translation (approved glossary → direct → reflection → spoken-style final rewrite); tech words stay English, numbers stay Latin digits, Hinglish mode, regional-language guidance, per-language glossary file practice.
+  - **yt-subtitles** — broadcast caption rules (2 lines max, ~42 chars/line Latin / ~35 Devanagari, under ~16 chars/sec, 1–7 s cues, split at punctuation, no orphan words) with three workflows: script-to-cue, raw-transcript-to-cue, and machine-SRT cleanup.
+  - **yt-dub** — fit-to-slot dubbing: slot table → trim each line to its time slot (fillers and visual-redundancy cut, meaning kept, speed ceiling 1.2x/1.4x) → TTS text cleaning → per-slot audio on the yt-voice engine → ffmpeg recipe (adelay+apad slot locking, sidechaincompress ducking, loudnorm −14 LUFS).
+- **`scripts/subtitle-gen.sh`** — one-command local captions: audio/video → `.srt` with real timestamps via faster-whisper (CPU, int8, `SUB_MODEL` selectable, explicit language-code arg). Includes the Hinglish mixed-language warning, codec-failure fallback tip, and yt-subtitles MODE C as the next step.
+- **`docs/localization-guide.md`** — second-language strategy table (dubbed re-upload vs multi-audio vs separate channel), the localization pipeline in stack order, language practicality matrix, Hinglish ASR warning, glossary-file template, worked Hinglish → Hindi flow.
+- **Tests** — suite extended for the three new skills and the helper script; status now **144 passed, 0 failed**.
+
+### Changed
+- README: 18-skill table, second-language workflow loop, box-inventory rows for `subtitle-gen.sh` and the localization guide.
+- CLI `list` / `run` pick up the three new skills automatically (no CLI code change needed).
+
 ## [1.2.0] - 2026-12-21
 
 ### Added

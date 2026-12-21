@@ -4,8 +4,8 @@
 
 Built by **Deepak Kumar** for Indian YouTube creators, small businesses and agencies.
 
-13 copy-paste-ready Claude skills that run a full YouTube pipeline:
-find viral ideas → plan → script → package → edit → shorts → SEO → chapters → comments → retention → audit → visuals → voice.
+16 copy-paste-ready skills that run the full YouTube pipeline:
+find viral ideas → plan → script → package → edit → shorts → SEO → chapters → comments → retention → audit → visuals → voice → translate → subtitles → dub.
 
 > **New here? Start with [START_HERE.md](START_HERE.md) — first output in 10 minutes.**
 
@@ -34,7 +34,7 @@ Or skip install: open any `SKILL.md`, copy the **Copy-Paste Prompt** section, pa
 
 ---
 
-## The 15 Skills
+## The 18 Skills
 
 | Skill | Tier | What it does | Needs |
 |---|---|---|---|
@@ -51,6 +51,9 @@ Or skip install: open any `SKILL.md`, copy the **Copy-Paste Prompt** section, pa
 | yt-audit | 1 | 10-point channel audit, scored | Nothing |
 | **yt-visual** | 1 | Thumbnails + animated B-roll as pure SVG code ("visuals as code") | Nothing |
 | **yt-voice** | 1 | Human-sounding AI voice: humanized script → TTS settings → FFmpeg chain | Local TTS engine |
+| **yt-translate** | 1 | Glossary-first, three-pass translation into a second Indian language (spoken style, tech words stay English) | Nothing |
+| **yt-subtitles** | 1 | Broadcast-standard captions: line/reading-speed rules + script / transcript / SRT workflows | Nothing (helper: audio file) |
+| **yt-dub** | 1 | Fit-to-slot dubbing: trim each line to its time slot, TTS-clean, ffmpeg mix over ducked original | Local TTS + ffmpeg |
 | yt-transcript | 2 | Transcript intelligence: teardown + rewrite angles | Paste transcript |
 | yt-studio | 3 | Your real channel data via your own Google Cloud project | Google OAuth |
 
@@ -65,10 +68,12 @@ Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 =
 | `cli/creator-ai` | Zero-dependency CLI: `init` / `list` / `run` / `calendar` / `render` / `check`. Fills prompts from `config.yaml`, organizes outputs, generates a Sheets-ready content calendar. See [cli/README.md](cli/README.md). |
 | `scripts/svg2png.sh` + `scripts/svg2mp4.sh` | One-command SVG → PNG and SVG → MP4 (Ken Burns) converters with tool fallbacks |
 | `scripts/voice-setup.sh` + `scripts/voice-test.py` | One-command local TTS (ChatTTS) setup + 30-second Hinglish sanity test |
+| `scripts/subtitle-gen.sh` | One-command local captions: audio/video → `.srt` with real timestamps (faster-whisper, CPU) |
 | `notebooks/voice-colab.ipynb` | Free GPU voice on Google Colab + free-tier comparison (Azure / ElevenLabs) |
 | `docs/prompt-tips.md` | How to customize prompts + the 5 follow-up replies that fix weak output |
 | `docs/languages.md` | Hindi / English / regional language support + TTS engine matrix |
 | `docs/quality-rubrics.md` | Strong vs weak output per skill, scored — plus the /50 script rubric |
+| `docs/localization-guide.md` | Second-language strategy, localization pipeline, language matrix, Hinglish ASR warning |
 | `docs/walkthrough-script.md` | Ready-to-record 5-minute setup video script |
 | `tests/test_skills.py` | Zero-dependency structural test suite (`python3 tests/test_skills.py`) |
 | `templates/` | Voice + niche-profile templates to fill once |
@@ -90,6 +95,8 @@ Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 =
 yt-viral → yt-plan → yt-script → yt-voice (narration) → yt-visual (thumbnail + b-roll)
         → yt-edit → yt-package → yt-seo → yt-chapters → yt-shorts
         → after upload: yt-comment → yt-retention → yt-audit
+
+Second language: yt-translate → yt-voice → yt-subtitles → yt-dub → yt-seo (target-language keywords)
 ```
 
 Worked examples, multiple niches:
@@ -115,6 +122,7 @@ Worked examples, multiple niches:
 - Skills are process + prompts, not magic: output quality follows input quality.
 - yt-visual makes graphic/geometric visuals, not photoreal images — for faces and products use a camera or an AI image tool, then overlay this text system.
 - yt-voice designs the pipeline; you still need a local TTS engine (`bash scripts/voice-setup.sh`), the Colab notebook, or Azure's free neural tier.
+- Localization is prompt-strong but lip-sync-zero: dubbed audio needs cutaways and b-roll to cover mouth movement (playbook in yt-dub's limits).
 - yt-studio uses YOUR Google Cloud project — review Google's API terms yourself.
 - No skill guarantees views. They remove guesswork, not work.
 - Example numbers in docs are illustrative unless marked as real; never publish measurements you did not take.

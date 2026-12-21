@@ -45,10 +45,12 @@ def test_skeleton():
         "START_HERE.md": 2000, "whatsapp-templates.md": 2000, "index.html": 2000,
         "scripts/install-all.sh": 500, "scripts/svg2png.sh": 300, "scripts/svg2mp4.sh": 400,
         "scripts/voice-setup.sh": 300, "scripts/voice-test.py": 500,
+        "scripts/subtitle-gen.sh": 800,
         "cli/creator-ai": 3000, "cli/config.example.yaml": 100, "cli/README.md": 1000,
         "notebooks/voice-colab.ipynb": 500,
         "docs/prompt-tips.md": 1000, "docs/languages.md": 1000,
         "docs/quality-rubrics.md": 1000, "docs/walkthrough-script.md": 1000,
+        "docs/localization-guide.md": 2000,
         "templates/voice.md": 200, "templates/niche-profile.md": 200,
         "examples/real-video-workflow.md": 1000,
         "examples/ai-video-kaise-banaye/package.md": 2000,
@@ -88,7 +90,7 @@ def extract_section(text, heading_pattern):
 def test_skills():
     print("\n[2] SKILL.md files")
     skills = sorted(ROOT.glob("skills/**/SKILL.md"))
-    check("skill count >= 15", len(skills) >= 15, f"found {len(skills)}")
+    check("skill count >= 18", len(skills) >= 18, f"found {len(skills)}")
     for md in skills:
         text = md.read_text(encoding="utf-8", errors="replace")
         rel = md.relative_to(ROOT)
@@ -110,7 +112,7 @@ def test_cli():
     cli = str(ROOT / "cli" / "creator-ai")
     r = subprocess.run([sys.executable, cli, "list"], capture_output=True, text=True)
     check("creator-ai list exits 0", r.returncode == 0, r.stderr[-200:])
-    check("list shows >=15 skills", r.stdout.count("tier-") >= 15, f"got {r.stdout.count('tier-')}")
+    check("list shows >=18 skills", r.stdout.count("tier-") >= 18, f"got {r.stdout.count('tier-')}")
 
     with tempfile.TemporaryDirectory() as td:
         r = subprocess.run(
