@@ -13,9 +13,13 @@ What it checks:
   5. Shell scripts pass `bash -n`
   6. SVG example files are well-formed XML with expected dimensions
   7. Colab notebook is valid JSON with nbformat 4
+  8. Skill Library: build script regenerates skills.html deterministically;
+     the page embeds every skill prompt with copy buttons and zero external resources
 
 Exit code 0 = all green.
 """
+
+import hashlib
 
 import json
 import re
@@ -45,7 +49,8 @@ def test_skeleton():
         "START_HERE.md": 2000, "whatsapp-templates.md": 2000, "index.html": 2000,
         "scripts/install-all.sh": 500, "scripts/svg2png.sh": 300, "scripts/svg2mp4.sh": 400,
         "scripts/voice-setup.sh": 300, "scripts/voice-test.py": 500,
-        "scripts/subtitle-gen.sh": 800,
+        "scripts/subtitle-gen.sh": 800, "scripts/build-library.py": 2000,
+        "skills.html": 20000,
         "cli/creator-ai": 3000, "cli/config.example.yaml": 100, "cli/README.md": 1000,
         "notebooks/voice-colab.ipynb": 500,
         "docs/prompt-tips.md": 1000, "docs/languages.md": 1000,
@@ -82,7 +87,8 @@ def extract_section(text, heading_pattern):
     m = re.search(heading_pattern, text, re.M)
     if not m:
         return ""
-    rest = text[m.end():]
+    start = m.end()
+    rest = text[start:]
     nxt = re.search(r"^#+ ", rest, re.M)
     return rest[: nxt.start()] if nxt else rest
 
@@ -182,6 +188,43 @@ def test_svg_and_notebook():
         check("notebook valid JSON", False, str(e))
 
 
+def test_library():
+    print("\n[6] Skill Library (web + offline)")
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build-library.py")],
+                       capture_output=True, text=True)
+    check("build-library.py exits 0", r.returncode == 0, r.stderr[-200:])
+    page_path = ROOT / "skills.html"
+    page = page_path.read_text(encoding="utf-8") if page_path.exists() else ""
+    skills = sorted(ROOT.glob("skills/**/SKILL.md"))
+    n = len(skills)
+    cards = page.count('data-tier="')
+    buttons = page.count('class="copy"')
+    prompts = page.count("<pre")
+    limits = page.lower().count("limit")
+    check(f"library has {n} cards", cards == n,
+          f"got {cards}" if page else "page missing")
+    check(f"library has {n} copy buttons", buttons == n, f"got {buttons}")
+    check(f"library has {n} prompts", prompts == n, f"got {prompts}")
+    check(f"library mentions limits {n}+ times", limits >= n, f"got {limits}")
+    names_ok = all(p.parent.name in page for p in skills)
+    check("every skill name present", names_ok)
+    check("no external css/js resources", 'src="http' not in page and "<link" not in page,
+          "external resource found — breaks offline use")
+    check("offline hint present", "offline" in page.lower())
+    for old in ("__CARDS__", "__SKILL_COUNT__"):
+        check(f"no leftover template mark {old}", old not in page)
+    r1 = subprocess.run([sys.executable, str(ROOT / "scripts" / "build-library.py")],
+                        capture_output=True, text=True)
+    h1 = hashlib.sha256(page_path.read_bytes()).hexdigest()
+    r2 = subprocess.run([sys.executable, str(ROOT / "scripts" / "build-library.py")],
+                        capture_output=True, text=True)
+    h2 = hashlib.sha256(page_path.read_bytes()).hexdigest()
+    check("regeneration is deterministic", r1.returncode == 0 and r2.returncode == 0 and h1 == h2)
+    idx = (ROOT / "index.html").read_text(encoding="utf-8")
+    check("landing page links the library", 'href="skills.html"' in idx)
+    check("landing page mentions offline use", "offline" in idx.lower())
+
+
 def main():
     print(f"creator-ai-stack structural tests — root: {ROOT}")
     test_skeleton()
@@ -189,6 +232,7 @@ def main():
     test_cli()
     test_shell()
     test_svg_and_notebook()
+    test_library()
     print(f"\n{'=' * 60}\n{len(PASS)} passed, {len(FAIL)} failed")
     if FAIL:
         print("\nFailures:")
