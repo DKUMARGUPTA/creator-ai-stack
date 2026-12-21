@@ -7,13 +7,23 @@ Built by **Deepak Kumar** for Indian YouTube creators, small businesses and agen
 13 copy-paste-ready Claude skills that run a full YouTube pipeline:
 find viral ideas → plan → script → package → edit → shorts → SEO → chapters → comments → retention → audit → visuals → voice.
 
+> **New here? Start with [START_HERE.md](START_HERE.md) — first output in 10 minutes.**
+
 ---
 
 ## Quick Start
 
 ```bash
 git clone https://github.com/DKUMARGUPTA/creator-ai-stack.git
-bash creator-ai-stack/scripts/install-all.sh
+cd creator-ai-stack
+python3 cli/creator-ai init        # config + output folder
+python3 cli/creator-ai run --idea "your topic"   # first pipeline
+```
+
+Skills-only setup (for Claude Desktop / Claude Code):
+
+```bash
+bash scripts/install-all.sh
 ```
 
 Restart Claude. Then just say:
@@ -48,11 +58,29 @@ Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 =
 
 ---
 
+## What's in the box (beyond the skills)
+
+| Path | What it is |
+|---|---|
+| `cli/creator-ai` | Zero-dependency CLI: `init` / `list` / `run` / `calendar` / `render` / `check`. Fills prompts from `config.yaml`, organizes outputs, generates a Sheets-ready content calendar. See [cli/README.md](cli/README.md). |
+| `scripts/svg2png.sh` + `scripts/svg2mp4.sh` | One-command SVG → PNG and SVG → MP4 (Ken Burns) converters with tool fallbacks |
+| `scripts/voice-setup.sh` + `scripts/voice-test.py` | One-command local TTS (ChatTTS) setup + 30-second Hinglish sanity test |
+| `notebooks/voice-colab.ipynb` | Free GPU voice on Google Colab + free-tier comparison (Azure / ElevenLabs) |
+| `docs/prompt-tips.md` | How to customize prompts + the 5 follow-up replies that fix weak output |
+| `docs/languages.md` | Hindi / English / regional language support + TTS engine matrix |
+| `docs/quality-rubrics.md` | Strong vs weak output per skill, scored — plus the /50 script rubric |
+| `docs/walkthrough-script.md` | Ready-to-record 5-minute setup video script |
+| `tests/test_skills.py` | Zero-dependency structural test suite (`python3 tests/test_skills.py`) |
+| `templates/` | Voice + niche-profile templates to fill once |
+
+---
+
 ## Why 100% Self-Owned
 
 - Every skill is written and maintained in this repo. No forks, no external skill repos, no third-party attribution.
 - The audio pipeline (yt-voice) and the visual generator (yt-visual) were built from scratch for the Hinglish creator workflow.
 - Install script clones only THIS repo. Your stack stays yours.
+- Free cloud options (Colab, Azure free tier) are suggested but never required.
 
 ---
 
@@ -64,8 +92,21 @@ yt-viral → yt-plan → yt-script → yt-voice (narration) → yt-visual (thumb
         → after upload: yt-comment → yt-retention → yt-audit
 ```
 
-Full worked test with the topic "AI se video kaise banaye": see
-[`examples/ai-video-kaise-banaye/`](examples/ai-video-kaise-banaye/) — complete package, humanized script, TTS + FFmpeg audio pipeline, thumbnail SVG, animated B-roll SVG.
+Worked examples, multiple niches:
+
+- [`examples/ai-video-kaise-banaye/`](examples/ai-video-kaise-banaye/) — full package, humanized script, TTS + FFmpeg audio pipeline, thumbnail SVG, animated B-roll SVG
+- [`examples/tech-earbuds-under-2000/`](examples/tech-earbuds-under-2000/package.md) — budget tech review niche
+- [`examples/cooking-5-minute-breakfast/`](examples/cooking-5-minute-breakfast/package.md) — quick-recipe niche
+- [`examples/before-after/`](examples/before-after/comparison.md) — same topic, without vs with the stack, scored 19/50 → 46/50
+
+---
+
+## Community
+
+- **Share your results:** open a **Result share** issue (template provided) — best outputs get featured in examples.
+- **WhatsApp help/community:** [wa.me/919311527314](https://wa.me/919311527314)
+- **Contributing:** read [CONTRIBUTING.md](CONTRIBUTING.md) — bug reports with real outputs, skill ideas, doc fixes all welcome. PR checklist included.
+- Issue templates: Bug report · Skill idea · Result share. Discussions tab: enable in Settings → General.
 
 ---
 
@@ -73,16 +114,17 @@ Full worked test with the topic "AI se video kaise banaye": see
 
 - Skills are process + prompts, not magic: output quality follows input quality.
 - yt-visual makes graphic/geometric visuals, not photoreal images — for faces and products use a camera or an AI image tool, then overlay this text system.
-- yt-voice designs the pipeline; you still need a local TTS engine (ChatTTS / Coqui XTTS v2) or Azure's free neural tier.
+- yt-voice designs the pipeline; you still need a local TTS engine (`bash scripts/voice-setup.sh`), the Colab notebook, or Azure's free neural tier.
 - yt-studio uses YOUR Google Cloud project — review Google's API terms yourself.
 - No skill guarantees views. They remove guesswork, not work.
+- Example numbers in docs are illustrative unless marked as real; never publish measurements you did not take.
 
 ---
 
 ## Business Use
 
-Selling this as a service? `whatsapp-templates.md` has the full client funnel (Day 0/1/3/7 follow-ups, HELP/CALL/STOP handling, compliance) and `index.html` is a ready landing page — put your own price tags on it.
+Selling this as a service? `whatsapp-templates.md` has the full client funnel (Day 0/1/3/7 follow-ups, HELP/CALL/STOP handling, compliance) and `index.html` is a ready landing page — put your own price tags on it. Core stack stays free; optional services are yours to price.
 
 ## License
 
-MIT © Deepak Kumar
+MIT © Deepak Kumar. Free to use, remix, and build services on. Attribution optional — a "made with creator-ai-stack" note is appreciated, never required.
