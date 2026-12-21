@@ -41,15 +41,30 @@ echo "[2/3] Installing faster-whisper (first run downloads the model too)..."
 "$VENV/bin/pip" install faster-whisper -q
 
 echo "[3/3] Transcribing: $INPUT (model: $SUB_MODEL, language: ${LANG_ARG:-auto})..."
-if ! "$VENV/bin/python" - "$INPUT" "$LANG_ARG" "$SUB_MODEL" <<'PY'
+TMPRAW="$(mktemp --suffix=.f32)"
+trap 'rm -f "$TMPRAW"' EXIT
+
+# Decode via ffmpeg to 16 kHz mono float32 PCM and feed the model a numpy
+# array — this bypasses PyAV entirely, so the pipeline never breaks on
+# PyAV version changes (av>=15 removed a kwarg faster-whisper's own
+# decode_audio still passes).
+if ! ffmpeg -y -loglevel error -i "$INPUT" -vn -ac 1 -ar 16000 -f f32le "$TMPRAW"; then
+  echo "Decode failed — ffmpeg could not read this file. Try converting first:"
+  echo "  ffmpeg -i \"$INPUT\" -vn -ar 16000 -ac 1 \"${INPUT%.*}_16k.wav\""
+  exit 1
+fi
+
+if ! "$VENV/bin/python" - "$TMPRAW" "$LANG_ARG" "$SUB_MODEL" "$INPUT" <<'PY'
 import sys
 from pathlib import Path
 
+import numpy as np
 from faster_whisper import WhisperModel
 
-input_path = Path(sys.argv[1]).resolve()
+audio = np.fromfile(sys.argv[1], dtype=np.float32)  # 16 kHz mono float32
 lang = sys.argv[2] or None
 model_size = sys.argv[3]
+out = Path(sys.argv[4]).with_suffix(".srt")
 
 
 def ts(t):
@@ -65,9 +80,8 @@ kwargs = {"vad_filter": True}
 if lang:
     kwargs["language"] = lang
 
-segments, info = model.transcribe(str(input_path), **kwargs)
+segments, info = model.transcribe(audio, **kwargs)
 
-out = input_path.with_suffix(".srt")
 count = 0
 with out.open("w", encoding="utf-8") as f:
     for i, seg in enumerate(segments, 1):
@@ -82,8 +96,6 @@ print(f"Detected language: {info.language} (confidence {info.language_probabilit
 print("Next: proofread the SRT, then run yt-subtitles MODE C to clean and re-split.")
 PY
 then
-  echo "Transcription failed. If the codec is unusual, first convert:"
-  echo "  ffmpeg -i \"$INPUT\" -vn -ar 16000 -ac 1 \"${INPUT%.*}_16k.wav\""
-  echo "then rerun this script on the WAV file."
+  echo "Transcription failed. Check the model fits your RAM or try SUB_MODEL=base."
   exit 1
 fi

@@ -8,7 +8,7 @@ This is the script for the setup video. Record it with OBS (free) or a phone scr
 
 ## Shot 1 — Hook (0:00-0:25) · screen: repo page
 
-> Ye repo 15 AI skills hai — video ideas se lekar script, thumbnail, voice tak.
+> Ye repo 18 AI skills hai — video ideas se lekar script, thumbnail, voice tak.
 > Free hai. Koi API key nahi, koi subscription nahi.
 > Aur 5 minute mein main isse apna pehla output nikal ke dikhaunga.
 > Chalo — screen record karte hain, sirf 3 steps.
@@ -22,7 +22,7 @@ git clone https://github.com/DKUMARGUPTA/creator-ai-stack.git
 bash creator-ai-stack/scripts/install-all.sh
 ```
 
-> Ek command. Skills install ho gayi. 15 skills — har ek ka kaam README mein likha hai.
+> Ek command. Skills install ho gayi. 18 skills — har ek ka kaam README mein likha hai.
 > Tension mat lo yaad karne ki. Aaj sirf 5 chahiye: viral, plan, script, package, edit.
 
 ## Shot 3 — Step 2: Config (1:20-2:00) · screen: editor, config.yaml

@@ -1,6 +1,6 @@
 # Start Here (10-Minute First Win)
 
-New to this repo? Do not read all 15 skills. Run one tiny pipeline, see one real output, then explore. This guide gets you from zero to your first packaged video idea in about 10 minutes.
+New to this repo? Do not read all 18 skills. Run one tiny pipeline, see one real output, then explore. This guide gets you from zero to your first packaged video idea in about 10 minutes.
 
 ---
 
@@ -76,12 +76,12 @@ yt-viral   -> pick the angle (outlier logic)
 yt-plan    -> hook + structure + retention beats
 yt-script  -> spoken-style script with [SPIKE] markers
 yt-package -> title + thumbnail brief + description + tags + chapters
-   (record) -> yt-edit for the edit checklist -> yt-shortss for 3 verticals
+   (record) -> yt-edit for the edit checklist -> yt-shorts for 3 verticals
 yt-seo     -> publish metadata  ->  yt-chapters verify  ->  yt-retention diagnose
 yt-audit   -> after 7 days: what worked, what to repeat
 ```
 
-You do not need all 15 skills. 5 of them (`viral, plan, script, package, edit`) cover 90% of the value for a new channel.
+You do not need all 18 skills. 5 of them (`viral, plan, script, package, edit`) cover 90% of the value for a new channel.
 
 ---
 

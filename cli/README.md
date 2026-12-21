@@ -4,7 +4,7 @@ A zero-dependency command-line workflow manager for the stack. Pure Python stdli
 
 ```bash
 python3 cli/creator-ai init      # one-time: create config.yaml + output/
-python3 cli/creator-ai list      # see all 15 skills
+python3 cli/creator-ai list      # see all 18 skills
 python3 cli/creator-ai run --idea "phone se podcast kaise start kare"
 python3 cli/creator-ai calendar --ideas "idea 1,idea 2,idea 3" --start 2026-01-05
 python3 cli/creator-ai render examples/ai-video-kaise-banaye/thumbnail.svg
