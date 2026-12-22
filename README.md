@@ -74,7 +74,7 @@ Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 =
 | `scripts/voice-setup.sh` + `scripts/voice-test.py` | One-command local TTS (ChatTTS) setup + 30-second Hinglish sanity test |
 | `scripts/subtitle-gen.sh` | One-command local captions: audio/video → `.srt` with real timestamps (faster-whisper, CPU) |
 | `skills.html` | **Skill Library — web + offline.** Every skill's full copy-paste prompt in one self-contained page: search box, tier filters, per-skill copy buttons. Served on the site for online use; save the page and it works with zero internet (no CDN, no fonts, no external assets). |
-| `ai.html` | **Free AI APIs — one click.** A zero-signup AI image generator that runs on the page itself, plus 15 hand-picked free AI APIs (script, image, video-gen, voice, captions, offline) with verified free-tier facts, honest limits, OpenAI-compatible base URLs, $0 model IDs and direct "Get API Key" links — each mapped to the video-pipeline skill it serves. Data source: [KhairallahA/awesome-free-ai](https://github.com/KhairallahA/awesome-free-ai) (MIT, claims verified against provider pricing pages 2026-12-15). Same zero-CDN single-file promise: save it and it opens offline. |
+| `ai.html` | **AI Studio + Free AI APIs — one click.** The AI Studio lets any non-technical user paste their free OpenRouter key and generate full video scripts, 10 viral ideas, SEO packs, thumbnail concepts, TTS-ready voice-overs and 7-day content plans right on the page — 4 numbered steps, no coding, key stored only in the browser (requests go straight to OpenRouter), plain-language error messages, and a built-in "Live list refresh" for the current `:free` model IDs (live-verified 2026-12-22). Also on the page: a zero-signup AI image generator plus 15 hand-picked free AI APIs (script, image, video-gen, voice, captions, offline) with verified free-tier facts, honest limits, OpenAI-compatible base URLs, $0 model IDs and direct "Get API Key" links — each mapped to the video-pipeline skill it serves. Data source: [KhairallahA/awesome-free-ai](https://github.com/KhairallahA/awesome-free-ai) (MIT, claims verified against provider pricing pages 2026-12-15). Same zero-CDN single-file promise: save it and it opens offline. |
 | `llms.txt` | Machine-readable project summary for AI assistants and crawlers — ChatGPT/Claude/Perplexity can answer "what is creator-ai-stack" from it. |
 | `scripts/build-library.py` | Regenerates `skills.html` from `skills/**/SKILL.md` (stdlib only, deterministic) — run it after adding or editing a skill |
 | `notebooks/voice-colab.ipynb` | Free GPU voice on Google Colab + free-tier comparison (Azure / ElevenLabs) |
@@ -92,6 +92,7 @@ Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 =
 
 Video banane ke liye jo bhi AI chahiye — script, thumbnail images, AI video clips, voice, captions — `ai.html` pe 15 verified free options hain, sab "Get API Key" one-click links ke saath:
 
+- **AI Studio (in-site):** apni OpenRouter key paste karo — script, 10 viral ideas, SEO pack, thumbnail concepts, voice-over script, 7-din plan — sab `ai.html` par hi generate hota hai. Key sirf aapke browser me save hoti hai, har request seedha OpenRouter ko jati hai. Model IDs live-verified 2026-12-22 (GLM 5.3 · Gemma 4 · Nemotron — 14 `:free` models), "Live list refresh" button built-in.
 - **Zero signup:** Pollinations image generator page pe hi chalta hai — prompt likho, thumbnail/B-roll image ready, koi key nahi.
 - **Scripts (LLM):** Google AI Studio (Gemini 3.8 Flash) · Groq · OpenRouter `:free` models · Z.ai GLM Flash · ModelScope (43 $0 endpoints) · NVIDIA NIM (33 $0 endpoints) · Cloudflare Workers AI (10K Neurons/day).
 - **AI video clips:** Vercel AI Gateway — $5 free credits har month, no card: WAN 3.0, Kling 2.6, Veo 3.1 fast, Seedance.
@@ -159,7 +160,7 @@ This stack is 100% free — no paid tiers, no Done-For-You plans, no contact fun
 
 ## Use It Online or Offline — Both Free
 
-- **Online:** the deployed site serves `index.html` (landing page), `skills.html` (Skill Library), `videos.html` (40 video examples) and `ai.html` (one-click free AI APIs + zero-signup image generator) — search, filter, copy and generate from the browser, no login.
+- **Online:** the deployed site serves `index.html` (landing page), `skills.html` (Skill Library), `videos.html` (40 video examples) and `ai.html` (AI Studio + free AI APIs + zero-signup image generator) — search, filter, copy and generate from the browser, no login.
 - **Offline, one file:** open the Skill Library page and save it (Ctrl/Cmd+S). The saved file IS the whole library — double-click it later; everything works without internet, including search and copy buttons.
 - **Offline, full stack:** clone the repo or grab the ZIP — skills, CLI, scripts, docs, examples and tests all run locally.
 - Adding or editing a skill? Regenerate the page with `python3 scripts/build-library.py` — every card is rebuilt straight from the SKILL.md files, so the library can never go stale.

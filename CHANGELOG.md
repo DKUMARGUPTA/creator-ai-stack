@@ -2,6 +2,25 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.8.0] - 2026-12-22
+
+### Added
+- **AI Studio on `ai.html` — use your free OpenRouter key on the site itself.** The missing piece between "Get API Key" and "now what": a 4-step, zero-coding generator inside the same single-file page.
+  - Step 1: paste the key → saved to `localStorage` only (never uploaded; every request goes browser → OpenRouter directly), show/hide toggle, one-click delete; graceful in-memory fallback when `localStorage` is unavailable (private mode).
+  - Step 2: free-model picker with 9 curated `:free` models — GLM 5.3 (1M ctx, default), Gemma 4 31B, Nemotron 3.5 Lightning/Ultra, INTELLECT-4, Flint 1.1, LFM3 — IDs live-verified against OpenRouter's public models API on 2026-12-22 (14 `:free` models found). A "Live list refresh" button re-fetches the current list **without a key**, so the page never goes stale. Advanced panel: any OpenAI-compatible base URL (Groq / Z.ai / Gemini / local Ollama) + custom model ID.
+  - Step 3: seven output presets mapped to the stack skills — full video script (yt-script), 10 outlier ideas with /50-scored hooks (yt-viral), title+description+tags SEO pack (yt-package/yt-seo), 3 thumbnail concepts + image-gen prompt (yt-visual), TTS-ready voice-over (yt-voice), 7-day content plan (yt-plan), custom prompt — each with a tuned system prompt and output-language choice (Hinglish Roman / Hindi / English).
+  - Step 4: generate → elapsed-time status → output panel → copy button (Clipboard API + `file://`-safe fallback) → re-generate with a different model. Plain-language error mapping for 401/403 (bad key), 402 (paid model), 429 (free cap/busy), 400/404 (stale model ID), 5xx and offline — no raw jargon for non-technical users.
+  - OpenRouter browser call: `POST {base}/chat/completions` with Authorization + HTTP-Referer + X-Title; reasoning-model fallback reads `reasoning` when `content` is empty.
+
+### Changed
+- **Site-wide professional redesign (v1.8 design system)** — same zero-CDN inline CSS, new look on all four pages:
+  - New deep-navy token set (`--bg #0a0e15`, `--card #121a29`, `--line #22304a`, amber-coral accent `#ffb454 → #ff7a52`) replacing the old purple/neon palette; gradient-text headlines, radial-glow heroes, focus states on inputs.
+  - Sticky top navigation on every page (Home / Skill Library / Video Examples / AI Studio / GitHub) — a single scrollable row on mobile. Pages are no longer dead-end islands.
+  - `index.html`: AI Studio is now the primary hero CTA; "Use It Free" card, the "Free AI APIs kahan se milenge?" FAQ answer and the meta description explain on-site key usage. `videos.html`: matching tokens + nav. `skills.html`: restyled via the `build-library.py` template and regenerated (22 cards) — generator and output stay in sync.
+
+### Verified
+- Inline JS of ai.html / videos.html / skills.html passes `node --check`; zero external `<script src>` / stylesheet / CDN references across all four pages; full-repo scan confirms zero phone-number residue; skills.html regeneration is deterministic (22 cards).
+
 ## [1.7.0] - 2026-12-22
 
 ### Added
