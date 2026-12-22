@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI APIs — Ek Click Me Lo · creator-ai-stack</title>
+<meta name="description" content="One-click free AI for video creators: a zero-signup AI image generator plus 15 hand-picked free AI APIs (script, image, video, voice, captions, offline). 142 verified free services and 851 $0 model endpoints behind this list. Free, open source, works offline.">
+<meta property="og:title" content="Free AI APIs — Ek Click Me Lo · creator-ai-stack">
+<meta property="og:description" content="Zero-signup AI image generator + 15 hand-picked free AI APIs for the YouTube pipeline. All free, all verified. Open source, MIT.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0b0d12;--card:#141824;--line:#232a3a;--txt:#e8eaf2;--dim:#9aa3b8;--acc:#ff9966;--acc2:#ff5e62;--ok:#7ee787;}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  body{background:var(--bg);color:var(--txt);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 52px;text-align:center;background:linear-gradient(160deg,#0f0c29 0%,#302b63 60%,#1a1a3e 100%)}
+  h1{font-size:42px;font-weight:900;line-height:1.15}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--dim);max-width:680px;margin:18px auto 0;font-size:17px}
+  .stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .stat{background:#1d2436;border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:13px;color:var(--dim)}
+  .stat b{color:var(--txt);display:block;font-size:20px;line-height:1.2}
+  .cta{display:inline-block;margin-top:26px;padding:13px 28px;border-radius:12px;font-weight:800;text-decoration:none;color:#0b0d12;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+  .cta.ghost{background:none;border:1px solid var(--line);color:var(--txt);margin-left:12px}
+  section{padding:52px 0}
+  h2{font-size:28px;font-weight:900;margin-bottom:8px}
+  .kicker{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  .note{color:var(--dim);font-size:14px;max-width:720px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+  .pill{display:inline-block;font-size:11px;padding:2px 10px;border-radius:99px;background:#1d2436;color:var(--acc);margin-right:6px;margin-bottom:8px}
+  .pill.free{color:var(--ok)}
+  .pill.warn{color:#f0b429}
+  .pill.noc{color:#6ee7ff}
+  /* instant generator */
+  .gen{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  @media(max-width:760px){.gen{grid-template-columns:1fr}}
+  .gen .card{margin-top:0}
+  input[type=text],select{width:100%;background:#0e1220;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px 14px;font-size:15px;margin-top:8px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{background:#1d2436;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn:hover{border-color:var(--acc)}
+  .btn.go{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#0b0d12;border:none;padding:12px 22px;font-size:15px}
+  .chip{display:inline-block;background:#1d2436;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;color:var(--dim);cursor:pointer;margin:4px 4px 0 0}
+  .chip:hover{color:var(--acc);border-color:var(--acc)}
+  #imgbox{display:flex;align-items:center;justify-content:center;background:#0e1220;border:1px dashed var(--line);border-radius:12px;min-height:280px;overflow:hidden}
+  #imgbox img{max-width:100%;display:block}
+  #genstatus{font-size:13px;color:var(--dim);margin-top:10px;min-height:20px}
+  /* api cards */
+  .bar{position:sticky;top:0;background:rgba(11,13,18,.96);border-bottom:1px solid var(--line);padding:14px 0;z-index:5}
+  .bar input{width:100%;background:#0e1220;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px 16px;font-size:15px;margin-bottom:10px}
+  .tf{background:#1d2436;border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;margin:0 6px 6px 0}
+  .tf.on{color:#0b0d12;background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:8px}
+  .api{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .api b{font-size:17px}
+  .api .what{color:var(--dim);font-size:14px;margin-top:6px}
+  .api .lim{color:#8a93a8;font-size:12.5px;margin-top:6px}
+  .api .base{margin-top:10px;background:#0e1220;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#c9d4ee;word-break:break-all}
+  .api .mods{margin-top:8px;font-size:12.5px;color:#a9b4cc;font-family:ui-monospace,Consolas,monospace}
+  .api .acts{margin-top:auto;padding-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .api .acts a{text-decoration:none;color:var(--acc);font-weight:800;font-size:13px;background:#1d2436;border:1px solid var(--line);border-radius:9px;padding:8px 14px}
+  .api .acts a:hover{border-color:var(--acc)}
+  .api .step{margin-top:10px;font-size:12.5px;color:var(--dim)}
+  .api .step i{color:var(--acc);font-style:normal}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#1d2436;color:var(--txt)}
+  td{color:var(--dim)}
+  td b{color:var(--txt)}
+  pre{background:#0e1220;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#c9d4ee;margin-top:14px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-top:12px}
+  summary{font-weight:700;cursor:pointer}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
+  footer a{color:var(--acc)}
+  a{color:var(--acc)}
+  @media(max-width:640px){h1{font-size:30px}.cta.ghost{margin:12px 12px 0 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">One-Click Free AI</span>
+    <h1>Free AI APIs —<br><span>ek click me le lo, video banao</span></h1>
+    <p class="sub">Neeche pehle <b>bina signup</b> AI image generator hai — seedha use karo. Uske neeche 15 hand-picked free AI APIs: script likhne se thumbnail, AI video clips, voice, captions aur offline models tak. Har claim kisi bhi provider ke apne pricing page se verified hai. Sab ₹0.</p>
+    <div class="stats">
+      <div class="stat"><b>142</b>verified free services</div>
+      <div class="stat"><b>851</b>$0 model endpoints</div>
+      <div class="stat"><b>94</b>free LLM APIs</div>
+      <div class="stat"><b>₹0</b>forever · no paywall</div>
+    </div>
+    <a class="cta" href="#instant">AI Abhi Try Karo — no signup</a>
+    <a class="cta ghost" href="#apis">15 Free APIs dekho</a>
+    <a class="cta ghost" href="index.html">Home</a>
+  </div>
+</header>
+
+<section id="instant">
+  <div class="wrap">
+    <span class="kicker">Zero-Key Generator</span>
+    <h2>Pehle AI khud chalao — bina account, bina API key</h2>
+    <p class="note">Neeche wala generator seedha free Pollinations image API use karta hai: prompt likho, Generate dabao, image ready. Thumbnails, B-roll stills, Shorts covers — jo chahiye. Ek bhi key nahi maangenge.</p>
+    <div class="gen">
+      <div class="card">
+        <b>Prompt likho</b>
+        <input type="text" id="gp" placeholder="e.g. youtube thumbnail, bright colors, big text space, excited face" aria-label="Image prompt">
+        <div class="row">
+          <select id="gsz" aria-label="Size">
+            <option value="1280x720">Thumbnail 16:9 — 1280x720</option>
+            <option value="720x1280">Shorts 9:16 — 720x1280</option>
+            <option value="1080x1080">Square 1:1 — 1080x1080</option>
+          </select>
+          <select id="gmo" aria-label="Model">
+            <option value="">Fast (default)</option>
+            <option value="flux">Best quality (flux)</option>
+          </select>
+        </div>
+        <div>
+          <span class="chip" onclick="preset(this)">YouTube thumbnail, bold composition, empty space for big text, bright saturated colors</span>
+          <span class="chip" onclick="preset(this)">cinematic b-roll still, golden hour mountain road, wide angle, film look</span>
+          <span class="chip" onclick="preset(this)">flat vector illustration, data chart concept, minimal, orange and teal</span>
+          <span class="chip" onclick="preset(this)">product shot, wireless earbuds on gradient background, studio lighting</span>
+        </div>
+        <div class="row">
+          <button class="btn go" onclick="genimg()">Generate</button>
+          <button class="btn" onclick="newseed()">New seed</button>
+          <button class="btn" onclick="copylink(this)">Copy image URL</button>
+          <a class="btn" id="openimg" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none">Open image ↗</a>
+        </div>
+        <div id="genstatus">Ready. Prompt likho aur Generate dabao (internet chahiye).</div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:center">
+        <div id="imgbox"><span style="color:var(--dim);font-size:14px;padding:20px;text-align:center">Image yahan aayegi<br>1280x720 · 9:16 · 1:1 — jo select kiya</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Honest limits: ye online-only feature hai (page offline bhi khulega, par generation ke liye internet chahiye). Busy hours pe API "503" de sakti hai — 10 second baad <b>New seed</b> dabao. Consistent characters ya exact text abhi AI images me weak hai — thumbnail pe text khud overlay karo (yt-visual skill ka text system).</p>
+  </div>
+</section>
+
+<section id="apis" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">Free API Store</span>
+    <h2>15 free AI APIs — ek click me key lo, copy-paste se use karo</h2>
+    <p class="note">Har card pe: kya free hai (verified), honest limits, OpenAI-compatible base URL, kaunse model IDs $0 pe chalte hain, aur seedha "Get API Key" button. Sab providers OpenAI-compatible hain — ek hi curl pattern se sab chalega.</p>
+    <div class="bar" style="margin-top:18px">
+      <input id="q" type="search" placeholder="Search providers, e.g. groq, gemini, voice, video, offline…" aria-label="Search free AI providers">
+      <button class="tf on" data-f="all" onclick="setF(this)">All 15</button>
+      <button class="tf" data-f="script" onclick="setF(this)">Script &amp; Text</button>
+      <button class="tf" data-f="image" onclick="setF(this)">Image</button>
+      <button class="tf" data-f="video" onclick="setF(this)">Video Gen</button>
+      <button class="tf" data-f="voice" onclick="setF(this)">Voice &amp; TTS</button>
+      <button class="tf" data-f="captions" onclick="setF(this)">Captions</button>
+      <button class="tf" data-f="local" onclick="setF(this)">Offline</button>
+    </div>
+    <div id="grid"></div>
+    <p class="note" id="cnt" style="margin-top:14px"></p>
+  </div>
+</section>
+
+<section id="pipeline" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">Video Mapping</span>
+    <h2>Video banane me kahan kya use karein</h2>
+    <p class="note">creator-ai-stack ke skills + ye free AI APIs ka exact match:</p>
+    <table>
+      <tr><th>Video step</th><th>Best free AI</th><th>Skill</th></tr>
+      <tr><td><b>Idea + script likhna</b></td><td>Google AI Studio (Gemini) · Groq · OpenRouter</td><td>yt-viral → yt-script</td></tr>
+      <tr><td><b>Thumbnail concept + text</b></td><td>Koi bhi script LLM (Gemini / GLM Flash)</td><td>yt-package · yt-visual</td></tr>
+      <tr><td><b>Thumbnail / B-roll images</b></td><td>Pollinations (no key) · Gemini image · Flux (Vercel GW)</td><td>yt-visual</td></tr>
+      <tr><td><b>AI video clips (t2v / i2v)</b></td><td>WAN 3.0 · Kling · Veo 3.1 fast — Vercel GW credits</td><td>yt-visual (photoreal: limits padho)</td></tr>
+      <tr><td><b>Voice / narration</b></td><td>Local TTS (stack, offline) · ElevenLabs · Cartesia · Gemini TTS</td><td>yt-voice</td></tr>
+      <tr><td><b>Captions / subtitles</b></td><td>Stack whisper (offline) · AssemblyAI · Deepgram</td><td>yt-subtitles</td></tr>
+      <tr><td><b>Dub + translate</b></td><td>Gemini / GLM Flash + koi bhi TTS</td><td>yt-translate → yt-dub</td></tr>
+      <tr><td><b>SEO + chapters</b></td><td>Gemini · Groq (fast + free)</td><td>yt-seo · yt-chapters</td></tr>
+      <tr><td><b>Internet band ho</b></td><td>Ollama / LM Studio local models + stack ka pura offline pipeline</td><td>poora stack offline chalta hai</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="how" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">3-Step Quickstart</span>
+    <h2>API lo aur turant use karo</h2>
+    <details open><summary>Step 1 — Key lo (ek click)</summary><p style="color:var(--dim);margin-top:8px">Upar wali list se card chuno → <b>Get API Key ↗</b> dabao → provider page pe login karke key copy kar lo. Zyada tar providers pe card ki zaroorat nahi hai (card pe likha hai).</p></details>
+    <details open><summary>Step 2 — Base URL + model copy karo</summary><p style="color:var(--dim);margin-top:8px">Har card pe base URL aur $0 model IDs diye hain. Copy button dabao, dono kaam ke liye ready.</p></details>
+    <details open><summary>Step 3 — Ek hi curl pattern sab pe chalega</summary><p style="color:var(--dim);margin-top:8px">Sab providers OpenAI-compatible hain — bas base URL, key aur model badalna hai. Neeche Groq ka live example (10 req/day se zyada chahiye to Gemini ya OpenRouter le lo):</p>
+<pre id="curlbox">curl https://api.groq.com/openai/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"openai/gpt-oss-120b","messages":[{"role":"user","content":"Mere tech channel ke liye 5 viral video ideas do, Hinglish me"}]}'</pre>
+    <div class="row"><button class="btn" onclick="copycurl(this)">Copy curl example</button></div>
+    </details>
+    <details><summary>API key nahi chahiye — sirf chat se kaam chahiye?</summary><p style="color:var(--dim);margin-top:8px">Skill Library kholo → kisi bhi skill ka Copy-Paste Prompt copy karo → Gemini ya kisi bhi free AI chat me paste karo. Zero setup. AI APIs sirf automation (curl/scripts) ke liye hain.</p></details>
+  </div>
+</section>
+
+<section id="source" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">Data Source + Honesty</span>
+    <h2>Ye data kahan se aaya — aur iski limits</h2>
+    <div class="card">
+      <span class="pill free">Verified data</span><b>KhairallahA/awesome-free-ai (MIT)</b>
+      <p class="what" style="color:var(--dim);font-size:14px;margin-top:6px">Is page ke peeche <a href="https://github.com/KhairallahA/awesome-free-ai" target="_blank" rel="noopener">awesome-free-ai</a> ka verified dataset hai: 142 free services, 94 free LLM APIs aur 851 model endpoints — har free-claim <b>2026-12-15</b> ko provider ke apne pricing page se cross-checked. Humne usi dataset se video-banane ke liye best 15 picks chune, Hinglish guide banayi aur apne skills se map kiya. Full list chahiye to unka README kholo.</p>
+    </div>
+    <details><summary>Free tiers badal sakte hain — verify kar lo</summary><p style="color:var(--dim);margin-top:8px">Providers apne free plans kabhi bhi badal sakte hain. Har card pe <b>proof</b> link diya hai — provider ka apna pricing page. Use se pehle ek baar check kar lo. One-time credits ("trial") khatam ho sakte hain; "Always free" tier permanently chalte hain par rate-limited hote hain.</p></details>
+    <details><summary>Offline kya chalega, kya nahi?</summary><p style="color:var(--dim);margin-top:8px">Ye page save karke offline khol sakte ho (Ctrl+S) — poora data, filters aur copy buttons bina internet ke chalenge. AI calls khud obviously internet maangti hain. 100% offline kaam ke liye: Offline wale cards (Ollama/LM Studio) + stack ka local pipeline — TTS, captions, thumbnails sab bina internet.</p></details>
+    <details><summary>Kya ye sach me sab free hai — catch kya hai?</summary><p style="color:var(--dim);margin-top:8px">Catch rate limits hain, paisa nahi: free tiers per-day/per-minute caps rakhte hain (har card pe likha hai). Free-tier traffic se providers models improve karte hain (Gemini me likha hai) — sensitive data chat me mat daalo. Video-gen credits mehenge hote hain ($5/month se kuch clips hi banti hain) — clips ke liye flash/turbo variants use karo.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">creator-ai-stack · MIT license · 100% free · <a href="index.html">Home</a> · <a href="skills.html">Skill Library</a> · <a href="videos.html">40 Video Examples</a> · <a href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a><br>Free-tier data: <a href="https://github.com/KhairallahA/awesome-free-ai" target="_blank" rel="noopener">awesome-free-ai</a> (MIT), verified 2026-12-15</div>
+</footer>
+
+<script>
+var AI=[
+{id:"google-ai-studio",name:"Google AI Studio (Gemini API)",cat:["script","image"],tag:"always",tagL:"Always free",card:"No card",what:"Free tier: input+output free on many models — Gemini 3.8 Flash, 3.5 Flash-Lite, Gemma 4. Sabse aasan start: login karo, key copy karo.",lim:"Per-model RPM/RPD limits; free-tier traffic Google products improve karne me use hota hai; kuch models ke free tier nahi hain.",base:"https://generativelanguage.googleapis.com/v1beta/openai/",key:"https://aistudio.google.com/apikey",url:"https://aistudio.google.com",ev:"https://ai.google.dev/gemini-api/docs/pricing",mods:["gemini-3.8-flash","gemini-3.5-flash-lite","gemma-4"],step:"yt-viral · yt-script · yt-package · yt-seo"},
+{id:"groq",name:"Groq",cat:["script"],tag:"always",tagL:"Always free",card:"Card nahi maanga jata",what:"Free plan with per-model limits — example: openai/gpt-oss-120b — 10 req/min, 100 req/day, 200K tokens/day. Speed famous hai.",lim:"Per-model limits kam hote hain (Developer plan pe zyada); heavy scripts pe doosra provider rakhna theek hai.",base:"https://api.groq.com/openai/v1",key:"https://console.groq.com/keys",url:"https://console.groq.com",ev:"https://console.groq.com/docs/rate-limits",mods:["openai/gpt-oss-120b"],step:"yt-script · yt-viral (fast iteration)"},
+{id:"openrouter",name:"OpenRouter",cat:["script"],tag:"always",tagL:"Always free",card:"No card",what:"25+ free models (:free suffix) — 50 requests/day, 20 req/min, 4 free providers se. Ek key se kai models test karo.",lim:"Daily cap 50 requests (ek baar $10 credits lene pe 1,000/day ho jata hai — optional).",base:"https://openrouter.ai/api/v1",key:"https://openrouter.ai/keys",url:"https://openrouter.ai",ev:"https://openrouter.ai/pricing",mods:["z-ai/glm-5.3:free","google/gemma-4-31b-it:free","meta/muse-ember-1.1:free","nvidia/nemotron-3.5-lightning:free"],step:"yt-script · model comparison"},
+{id:"zhipu",name:"Z.ai GLM Flash",cat:["script"],tag:"always",tagL:"Always free",card:"Free models",what:"GLM-4.7-Flash, GLM-4.5-Flash aur GLM-4.6V-Flash (vision) — teeno models $0 priced. Hinglish scripts ke liye solid.",lim:"Sirf Flash models free hain; baaki models paid. Rate limits apply.",base:"https://api.z.ai/api/paas/v4/",key:"https://z.ai",url:"https://z.ai",ev:"https://docs.z.ai/guides/overview/pricing",mods:["glm-4.7-flash","glm-4.5-flash","glm-4.6v-flash"],step:"yt-script · yt-translate (Hinglish strong)"},
+{id:"cloudflare-workers-ai",name:"Cloudflare Workers AI",cat:["script","image","voice"],tag:"renews",tagL:"Renews daily",card:"No card",what:"10,000 Neurons/day free — text, image aur speech models ek hi account pe. Har raat 00:00 UTC pe reset.",lim:"10K Neurons/day se upar paid plan chahiye; kuch models paid Workers pe hi chalte hain.",base:"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",key:"https://dash.cloudflare.com/profile/api-tokens",url:"https://developers.cloudflare.com/workers-ai/",ev:"https://developers.cloudflare.com/workers-ai/platform/pricing/",mods:["llama text models","image models","speech models"],step:"yt-script backup · all-in-one free account"},
+{id:"modelscope",name:"ModelScope API-Inference",cat:["script","image"],tag:"always",tagL:"Always free",card:"No card",what:"43 $0 endpoints — DeepSeek V4 Flash, Qwen3.5, GLM-4.7-Flash aur Qwen-Image-Edit (image editing!) free.",lim:"Registered users ke liye; per-model limits; image edit pe daily cap ho sakta hai.",base:"https://api-inference.modelscope.cn/v1/",key:"https://modelscope.cn/my/myaccesstoken",url:"https://modelscope.cn",ev:"https://www.modelscope.cn/docs/model-service/API-Inference/limits",mods:["deepseek-ai/DeepSeek-V4-Flash-0731","Qwen/Qwen3.5-27B","Qwen/Qwen-Image-Edit","ZhipuAI/GLM-4.7-Flash"],step:"yt-script · yt-visual (image edit)"},
+{id:"nvidia-nim",name:"NVIDIA NIM (build.nvidia.com)",cat:["script"],tag:"always",tagL:"Always free",card:"Developer account",what:"33 $0 endpoints prototyping ke liye — GLM 5.3 Flash, Qwen 4, Gemma 3, MiniMax M3.1 sab ek base URL pe.",lim:"Prototyping ke liye free — production use pe limits; Developer program join karna hota hai.",base:"https://integrate.api.nvidia.com/v1",key:"https://build.nvidia.com",url:"https://build.nvidia.com",ev:"https://docs.api.nvidia.com/nim/docs/product",mods:["z-ai/glm-5.3-flash","qwen/qwen4-35b-a3b","google/gemma-3-12b-it","minimaxai/minimax-m3.1-flash"],step:"yt-script · yt-research"},
+{id:"pollinations",name:"Pollinations — no key at all",cat:["image","voice"],tag:"always",tagL:"No signup",card:"Zero setup",what:"Bina account, bina key: image.pollinations.ai pe URL banao aur seedha image milta hai (upar ke generator me try kiya). Text + audio APIs bhi hain (daily free pollen).",lim:"Daily free pollen budget; busy hours pe 503 — 10s baad retry; exact text rendering weak.",base:"https://image.pollinations.ai/prompt/{prompt}?width=1280&height=720&seed=1",key:"",url:"https://pollinations.ai",ev:"https://pollinations.ai",mods:["flux (quality)","sana (fast)","gpt-audio (TTS)"],step:"yt-visual — thumbnail + B-roll stills"},
+{id:"vercel-ai-gateway",name:"Vercel AI Gateway",cat:["script","image","video","voice"],tag:"renews",tagL:"Renews monthly",card:"No card",what:"$5 free credits HAR MONTH — 539 endpoints ek key se: AI video (WAN 3.0, Kling, Veo 3.1, Seedance), image (Flux 2, Seedream, Nano Banana), TTS aur LLMs.",lim:"$5/month me video clips mehenge hote hain — flash/turbo variants use karo; sirf free-tier-eligible models pe credits lagte hain.",base:"https://ai-gateway.vercel.sh/v1",key:"https://vercel.com/ai-gateway",url:"https://vercel.com/ai-gateway",ev:"https://vercel.com/docs/ai-gateway/pricing",mods:["alibaba/wan-v3.0-video","klingai/kling-v2.6-t2v","google/veo-3.1-fast-generate-001","bytedance/seedance-2.5-flash","bfl/flux-2-pro","google/gemini-3.8-flash-tts"],step:"AI video clips · thumbnails · TTS — sab ek key se"},
+{id:"elevenlabs",name:"ElevenLabs",cat:["voice"],tag:"always",tagL:"Always free",card:"No card",what:"$0/month plan — 10,000 credits har month. Voice quality ka industry standard; Hindi voices bhi hain.",lim:"Commercial license Starter (paid) plan se start hota hai — monetized videos ke liye rules padho; limited concurrency.",base:"",key:"https://elevenlabs.io/app/settings/api-keys",url:"https://elevenlabs.io",ev:"https://elevenlabs.io/pricing",mods:["eleven-v4","eleven-flash-v2.5"],step:"yt-voice (web path) — narration"},
+{id:"cartesia",name:"Cartesia",cat:["voice"],tag:"always",tagL:"Always free",card:"No card",what:"$0/month plan — 20K credits har month + fast voice generation.",lim:"Commercial use paid plan (from $5/mo) se; free pe concurrency limited.",base:"",key:"https://play.cartesia.ai/keys",url:"https://cartesia.ai",ev:"https://www.cartesia.ai/pricing",mods:["sonic voice models"],step:"yt-voice (web path)"},
+{id:"assemblyai",name:"AssemblyAI",cat:["captions"],tag:"trial",tagL:"Free tier",card:"No card",what:"185 hours pre-recorded + 333 hours streaming transcription free — captions ke liye kaafi.",lim:"5 parallel jobs; free ke baad pay-as-you-go.",base:"",key:"https://www.assemblyai.com/app/api-keys",url:"https://www.assemblyai.com",ev:"https://www.assemblyai.com/pricing",mods:["universal speech model"],step:"yt-subtitles — audio→SRT"},
+{id:"deepgram",name:"Deepgram",cat:["captions"],tag:"trial",tagL:"One-time $200",card:"No card",what:"$200 free credit sign-up pe — expire nahi hota. Transcription + TTS dono.",lim:"One-time credit; khatam hone ke baad paid.",base:"",key:"https://console.deepgram.com",url:"https://deepgram.com",ev:"https://deepgram.com/pricing",mods:["nova transcription"],step:"yt-subtitles · yt-dub (transcribe)"},
+{id:"ai-horde",name:"AI Horde",cat:["image"],tag:"always",tagL:"Always free",card:"No account bhi chalega",what:"Community-run image + text generation — anonymous use OK, bina account. Koi central company nahi.",lim:"Queue-based; anonymous users ko kam priority milti hai (slow); volunteer workers, no SLA.",base:"https://oai.aihorde.net/v1",key:"",url:"https://aihorde.net",ev:"https://github.com/Haidra-Org/AI-Horde",mods:["stable diffusion community workers"],step:"yt-visual (backup image source)"},
+{id:"local",name:"Local AI — Ollama · LM Studio · Jan",cat:["local","script"],tag:"always",tagL:"100% offline",card:"No key, no internet",what:"Apne laptop pe AI — Ollama, LM Studio ya Jan install karo, local model download karo, localhost OpenAI-compatible server ready. Internet band ho to bhi scripts banti hain.",lim:"Model quality hardware pe depend karti hai; chhote models download karne padte hain (5-8GB).",base:"http://localhost:11434/v1",key:"",url:"https://ollama.com",ev:"https://docs.ollama.com/api/openai-compatibility",mods:["ollama pull llama3","lm-studio any GGUF","jan local server"],step:"offline backup — stack ka pura local pipeline"}
+];
+
+var F="all",Q="";
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function tagclass(t){return t==="always"?"free":(t==="renews"?"free":"warn")}
+function render(){
+  var h="",n=0;
+  for(var i=0;i<AI.length;i++){
+    var a=AI[i];
+    var hay=(a.name+" "+a.what+" "+a.step+" "+a.mods.join(" ")).toLowerCase();
+    if(F!=="all"&&a.cat.indexOf(F)===-1)continue;
+    if(Q&&hay.indexOf(Q)===-1)continue;
+    n++;
+    var acts='<a href="'+a.url+'" target="_blank" rel="noopener">Open site ↗</a>';
+    if(a.key)acts='<a href="'+a.key+'" target="_blank" rel="noopener">Get API Key ↗</a>'+acts;
+    var base=a.base?'<div class="base">'+esc(a.base)+' <button class="btn" style="padding:3px 10px;font-size:11px" onclick="cp(\''+a.id+'\',this)">Copy</button></div>':'<div class="base">No API key needed — site kholo aur use karo</div>';
+    h+='<div class="api">'
+      +'<div><span class="pill '+tagclass(a.tag)+'">'+a.tagL+'</span><span class="pill noc">'+a.card+'</span></div>'
+      +'<b>'+a.name+'</b>'
+      +'<div class="what">'+a.what+'</div>'
+      +'<div class="lim">Honest limits: '+a.lim+'</div>'
+      +base
+      +'<div class="mods">$0 models: '+a.mods.map(esc).join(" · ")+' <button class="btn" style="padding:3px 10px;font-size:11px" onclick="cpmods('+i+',this)">Copy</button></div>'
+      +'<div class="step">Video step: <i>'+a.step+'</i> · <a href="'+a.ev+'" target="_blank" rel="noopener" style="font-size:12px">proof</a></div>'
+      +'<div class="acts">'+acts+'</div>'
+      +'</div>';
+  }
+  document.getElementById("grid").innerHTML=h||"<p style='color:var(--dim)'>Kuch nahi mila — filter/search change karke dekho.</p>";
+  document.getElementById("cnt").textContent=n+" of 15 free AI options dikha rahe hain — pura verified dataset (142 services) awesome-free-ai repo me hai.";
+}
+function setF(b){var t=document.querySelectorAll(".tf");for(var i=0;i<t.length;i++)t[i].classList.remove("on");b.classList.add("on");F=b.getAttribute("data-f");render()}
+document.getElementById("q").addEventListener("input",function(e){Q=e.target.value.toLowerCase().trim();render()});
+function cp(id,btn){var a=AI.filter(function(x){return x.id===id})[0];copyText(a.base,btn)}
+function cpmods(i,btn){copyText(AI[i].mods.join("\n"),btn)}
+function copyText(t,btn){
+  function ok(){if(btn){var o=btn.textContent;btn.textContent="Copied ✓";setTimeout(function(){btn.textContent=o},2000)}}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(function(){fb()})}else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(ta)}
+}
+/* instant generator */
+var SEED=Math.floor(Math.random()*99999);
+function preset(el){document.getElementById("gp").value=el.textContent}
+function imgUrl(){var p=document.getElementById("gp").value.trim()||"youtube thumbnail ai robot bright colors";var s=document.getElementById("gsz").value.split("x");var m=document.getElementById("gmo").value;var u="https://image.pollinations.ai/prompt/"+encodeURIComponent(p)+"?width="+s[0]+"&height="+s[1]+"&seed="+SEED+"&nologo=true";if(m)u+="&model="+m;return u}
+function genimg(){
+  var st=document.getElementById("genstatus");SEED=Math.floor(Math.random()*99999);
+  var u=imgUrl();st.textContent="Generating… (10-30 sec lag sakta hai)";
+  var img=new Image();var box=document.getElementById("imgbox");
+  box.innerHTML='<span style="color:var(--dim);font-size:13px;padding:20px">Generating…</span>';
+  img.onload=function(){box.innerHTML="";box.appendChild(img);st.textContent="Ho gaya! Pasand nahi aayi to New seed dabao. Full size ke liye Open image ↗";
+    var ol=document.getElementById("openimg");ol.href=u;ol.style.display="inline-block";};
+  img.onerror=function(){st.textContent="API busy hai (ya network nahi) — 10 second baad New seed dabao. Model dropdown me Fast wala try karo.";box.innerHTML='<span style="color:var(--dim);font-size:14px;padding:20px">Retry karo — New seed</span>';};
+  img.src=u;
+}
+function newseed(){genimg()}
+function copylink(btn){copyText(imgUrl(),btn)}
+function copycurl(btn){copyText(document.getElementById("curlbox").textContent,btn)}
+render();
+</script>
+
+</body>
+</html>
