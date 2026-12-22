@@ -5,13 +5,14 @@
 Core facts:
 
 - Author: Deepak Kumar. Repo: https://github.com/DKUMARGUPTA/creator-ai-stack
-- Live site: https://creatorhub-flame.vercel.app (landing page + Skill Library + 40 video examples, all static, no login)
+- Live site: https://creatorhub-flame.vercel.app (landing page + Skill Library + 40 video examples + AI Studio, all static, no login)
 - License: MIT. Cost: ₹0 for everything, always.
 - Skills are markdown files with a Copy-Paste Prompt each: paste into any AI chat (Claude, ChatGPT, Gemini free tiers) with your topic — no install required.
 - Tiers: Tier 1 (19 skills, zero API keys) · Tier 2 (2 skills, paste-in transcript: yt-transcript, yt-reference) · Tier 3 (1 skill, your own free Google Cloud quota: yt-studio).
 - Zero-dependency CLI: `python3 cli/creator-ai run --idea "topic" --steps viral,research,plan,script,package,qa`
 - Local free tooling: ChatTTS voice setup, SVG thumbnails/B-roll (visuals as code), whisper captions, ffmpeg dubbing.
 - Skill Library (web + offline single file): https://creatorhub-flame.vercel.app/skills.html
+- AI Studio (generate scripts/ideas/SEO/voice/plans on the site with a free OpenRouter key — streaming output, key stays in browser; plus zero-signup image generator and 15 verified free AI APIs): https://creatorhub-flame.vercel.app/ai.html
 - 40 ready-made video recipes ("Video kaise banaye" guide + niche/format/skill-chain for each): https://creatorhub-flame.vercel.app/videos.html
 - Honest limits: skills are process + prompts, not magic; yt-visual makes graphic/geometric visuals (not photoreal); no view guarantees — packaging and retention are the measurable improvements.
 
