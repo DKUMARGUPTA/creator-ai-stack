@@ -200,13 +200,13 @@
       <div class="card">
         <div class="shead"><span class="stepnum">3</span><b>Kya banwana hai — chuno aur likho</b></div>
         <select id="spreset" aria-label="Output type">
-          <option value="script">Video Script — poora (hook se CTA tak)</option>
-          <option value="ideas">10 Viral Video Ideas (outlier angles)</option>
-          <option value="seo">Title + Description + Tags — SEO pack</option>
-          <option value="thumb">Thumbnail Text + Concept — 3 options</option>
-          <option value="voice">Voice-over Script (TTS ke liye)</option>
-          <option value="plan">7-Din Content Plan</option>
-          <option value="custom">Apna prompt (custom)</option>
+          <option value="script">Script Writer — poora video script (hook se CTA tak)</option>
+          <option value="ideas">Idea Generator — 10 viral ideas (outlier angles)</option>
+          <option value="seo">Title + Description + Tags Generator (SEO pack)</option>
+          <option value="thumb">Thumbnail Designer — text + 3 concepts</option>
+          <option value="voice">Voice-over Writer — TTS ke liye bolne wali script</option>
+          <option value="plan">Content Planner — 7-din ka schedule</option>
+          <option value="custom">Apna prompt — custom (kuch bhi poochho)</option>
         </select>
         <textarea id="sidea" placeholder="Apna idea likho — ek line bhi chalegi. e.g. 10 minute ka video: 2000 rupaye ke best budget earbuds, kaunsa lena chahiye" aria-label="Video idea"></textarea>
         <div class="row">
@@ -230,7 +230,7 @@
           <button class="btn go" onclick="copyOut(this)">Copy output</button>
           <button class="btn" onclick="generate()">Dobara — model badal ke try karo</button>
         </div>
-        <p class="tiny">Output aage kahan jayega: script copy karke <a href="skills.html">Skill Library</a> ke yt-script prompt ke saath polish karo, ya <a href="videos.html">Video Examples</a> ka recipe prompt paste karke pura pipeline chalao. Duration script me chahiye to idea me likh do — e.g. "8-10 minute ka video".</p>
+        <p class="tiny">Generate dabate hi output <b>live likhta dikhega</b> (streaming) — pehla text 10-40 sec me aata hai. Zyada der kuch na aaye to <b>Cancel</b> dabao aur Step 2 me doosra :free model chuno — ya wahi model dobara try karo. Output aage kahan jayega: script copy karke <a href="skills.html">Skill Library</a> ke yt-script prompt ke saath polish karo, ya <a href="videos.html">Video Examples</a> ka recipe prompt paste karke pura pipeline chalao. Duration script me chahiye to idea me likh do — e.g. "8-10 minute ka video".</p>
       </div>
     </div>
 
@@ -530,9 +530,12 @@ function mapErr(s,em){
   if(s>=500)return "OpenRouter ya server busy hai — 1-2 minute baad try karo. Doosra model bhi chal sakta hai."+extra;
   return "Generate nahi hua (HTTP "+s+")."+extra;
 }
+var GEN=null,GENT0=0;
+function stopGen(why){if(GEN){GEN._why=why||"user";try{GEN.abort()}catch(e){}}}
 function generate(){
   var st=document.getElementById("gstat"),btn=document.getElementById("genbtn");
   var out=document.getElementById("sout"),act=document.getElementById("outact");
+  if(GEN){if(Date.now()-GENT0<2000)return;stopGen("user");return}
   var key=getK();
   if(!key){st.textContent="Pehle Step 1 me key paste karke Save dabao. Key free hai — Step 1 me diya OpenRouter link se 2 minute me ban jati hai.";st.className="stat-line warn";out.style.display="none";act.style.display="none";return}
   var idea=document.getElementById("sidea").value.trim();
@@ -545,29 +548,89 @@ function generate(){
   var ref="https://creatorhub-flame.vercel.app";
   try{if(location.origin&&location.origin.indexOf("http")===0)ref=location.origin}catch(e){}
   var sys=(PRESETS[pid]&&PRESETS[pid].sys?PRESETS[pid].sys:"You are the creator-ai-stack assistant for YouTube creators.")+" "+LANG[lang];
-  var body={model:model,messages:[{role:"system",content:sys},{role:"user",content:idea}]};
-  btn.disabled=true;btn.textContent="Generate ho raha hai…";
-  st.textContent="AI likh raha hai… (10-60 sec; free models busy ho sakte hain)";st.className="stat-line";
-  out.style.display="none";act.style.display="none";
-  var t0=Date.now();
-  fetch(base+"/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","HTTP-Referer":ref,"X-Title":"creator-ai-stack"},body:JSON.stringify(body)})
-  .then(function(r){return r.text().then(function(t){return {status:r.status,txt:t}})})
-  .then(function(x){
+  var body={model:model,messages:[{role:"system",content:sys},{role:"user",content:idea}],stream:true};
+  var ctrl=new AbortController();GEN=ctrl;ctrl._why="";GENT0=Date.now();
+  var t0=Date.now(),acc="",rawAll="",firstTok=false,httpStatus=0,finished=false;
+  var timer=setTimeout(function(){ctrl._why="timeout";try{ctrl.abort()}catch(e){}},180000);
+  var tick=setInterval(function(){
+    var s=Math.round((Date.now()-t0)/1000);
+    if(s===45&&!firstTok){st.textContent=s+" sec — model slow lag raha hai. Ruk sakte ho, ya Cancel karke Step 2 me doosra :free model chuno.";st.className="stat-line"}
+    else if(!firstTok){st.textContent=s+" sec — AI connect ho raha hai… (pehla token 10-40 sec me aata hai)";st.className="stat-line"}
+    else{st.textContent=s+" sec — AI likh raha hai…";st.className="stat-line"}
+  },1000);
+  function done(){
+    if(finished)return;finished=true;
+    clearInterval(tick);clearTimeout(timer);GEN=null;
     btn.disabled=false;btn.textContent="Generate karo";
-    var d={};try{d=JSON.parse(x.txt)}catch(e){}
-    if(x.status>=400){st.textContent=mapErr(x.status,d&&d.error&&(d.error.message||d.error.code));st.className="stat-line err";return}
-    var ch=d&&d.choices&&d.choices[0]&&d.choices[0].message;
-    var txt=(ch&&ch.content&&String(ch.content).trim())||(ch&&ch.reasoning&&String(ch.reasoning).trim())||"";
-    if(!txt){st.textContent="Model ne khali jawab bheja — Step 2 me doosra :free model chuno aur dobara Generate dabao.";st.className="stat-line err";return}
-    out.textContent=txt;out.style.display="block";act.style.display="flex";
-    var secs=Math.round((Date.now()-t0)/1000);
-    st.textContent="Ho gaya — "+secs+" sec. Neeche output hai, Copy dabao. Pasand nahi? Step 2 me model badal ke dobara try karo.";
-    st.className="stat-line ok";
+  }
+  btn.disabled=false;btn.textContent="Cancel karo";
+  st.textContent="0 sec — AI connect ho raha hai…";st.className="stat-line";
+  out.style.display="none";act.style.display="none";out.textContent="";
+  fetch(base+"/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","HTTP-Referer":ref,"X-Title":"creator-ai-stack"},body:JSON.stringify(body),signal:ctrl.signal})
+  .then(function(r){
+    httpStatus=r.status;
+    if(!r.body||!r.body.getReader){ /* no streaming support — full body path */
+      return r.text().then(function(t){rawAll=t;return "full"})
+    }
+    var rd=r.body.getReader(),dec=new TextDecoder();
+    return new Promise(function(res,rej){
+      var buf="";
+      function pump(){
+        rd.read().then(function(v){
+          if(v.done){res("stream");return}
+          var chunk=dec.decode(v,{stream:true});
+          rawAll+=chunk;buf+=chunk;
+          var lines=buf.split("\n");buf=lines.pop();
+          for(var i=0;i<lines.length;i++){
+            var L=lines[i].trim();
+            if(L.slice(0,5)!=="data:")continue;
+            var p=L.slice(5).trim();
+            if(p==="[DONE]")continue;
+            var j;try{j=JSON.parse(p)}catch(e){continue}
+            if(j.error){rej({http:(httpStatus&&httpStatus!==200)?httpStatus:500,msg:j.error.message||j.error.code});return}
+            var ch0=j.choices&&j.choices[0];
+            var d=ch0&&ch0.delta;
+            var piece=(d&&d.content)||(ch0&&ch0.message&&ch0.message.content)||"";
+            if(piece){
+              if(!firstTok){firstTok=true;out.style.display="block";out.textContent=""}
+              acc+=piece;out.textContent=acc;out.scrollTop=out.scrollHeight;
+            }
+          }
+          pump();
+        }).catch(function(e){rej(e)});
+      }
+      pump();
+    });
   })
-  .catch(function(){
-    btn.disabled=false;btn.textContent="Generate karo";
-    st.textContent="Network fail hua — internet check karo. Ye page offline khulta hai, par AI generation ke liye internet chahiye. (Local models ke liye Advanced me localhost base URL daal sakte ho.)";
-    st.className="stat-line err";
+  .then(function(kind){
+    var secs=Math.round((Date.now()-t0)/1000);
+    if(httpStatus>=400){done();
+      var d={};try{d=JSON.parse(rawAll)}catch(e){}
+      st.textContent=mapErr(httpStatus,d&&d.error&&(d.error.message||d.error.code));st.className="stat-line err";
+      return}
+    if(!acc){ /* stream gave nothing — try full-JSON fallback */
+      var d2={};try{d2=JSON.parse(rawAll)}catch(e){}
+      var ch=d2&&d2.choices&&d2.choices[0]&&d2.choices[0].message;
+      var txt=(ch&&ch.content&&String(ch.content).trim())||(ch&&ch.reasoning&&String(ch.reasoning).trim())||"";
+      if(txt){acc=txt;out.textContent=txt;out.style.display="block"}
+    }
+    if(acc){done();out.style.display="block";act.style.display="flex";
+      st.textContent="Ho gaya — "+secs+" sec. Output live likha gaya, neeche hai — Copy dabao. Pasand nahi? Doosra model chun ke dobara try karo.";st.className="stat-line ok";
+      return}
+    done();st.textContent="Model ne khali jawab bheja — Step 2 me doosra :free model chuno aur dobara Generate dabao.";st.className="stat-line err";
+  })
+  .catch(function(e){
+    if(finished)return;
+    var secs=Math.round((Date.now()-t0)/1000);
+    done();
+    if(acc){ /* partial output survived */
+      out.style.display="block";act.style.display="flex";
+      st.textContent=(ctrl._why==="timeout"?"3 minute ho gaye — AI ruk gaya":"Aapne cancel kiya — "+secs+" sec")+". Itna likha ban gaya tha (neeche) — Copy kar sakte ho, ya doosre model se dobara Generate karo.";st.className="stat-line warn";
+      return}
+    if(e&&e.http){st.textContent=mapErr(e.http,e.msg);st.className="stat-line err";return}
+    if(ctrl._why==="timeout"){st.textContent="3 minute me jawab nahi aaya — free model bahut busy tha. Step 2 me doosra :free model chuno (Lightning ya LFM3 fast hote hain) aur dobara try karo.";st.className="stat-line err";return}
+    if(ctrl._why==="user"){st.textContent="Aapne cancel kar diya — kuch bhi generate nahi hua. Dobara try karo.";st.className="stat-line";return}
+    st.textContent="Network fail hua — internet check karo. Ye page offline khulta hai, par AI generation ke liye internet chahiye. (Local models ke liye Advanced me localhost base URL daal sakte ho.)";st.className="stat-line err";
   });
 }
 function copyOut(btn){copyText(document.getElementById("sout").textContent,btn)}
