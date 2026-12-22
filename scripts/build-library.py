@@ -139,15 +139,15 @@ TEMPLATE = """<!DOCTYPE html>
 <title>Skill Library — creator-ai-stack (__SKILL_COUNT__ free skills, works offline)</title>
 <meta name="description" content="All creator-ai-stack skills with full copy-paste prompts: search, filter and copy. This one file works online and offline.">
 <style>
-  :root{--bg:#0b0d12;--card:#141824;--line:#232a3a;--txt:#e8eaf2;--dim:#9aa3b8;--acc:#ff9966;--acc2:#ff5e62;}
+  :root{--bg:#0a0e15;--bg2:#0d1320;--card:#121a29;--line:#22304a;--txt:#e9edf6;--dim:#94a1bd;--acc:#ffb454;--acc2:#ff7a52;--ok:#3ddc97;--warn:#fbbf24;}
   *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
   body{background:var(--bg);color:var(--txt);line-height:1.6}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{padding:56px 0 32px;text-align:center;background:linear-gradient(160deg,#0f0c29 0%,#302b63 60%,#1a1a3e 100%)}
+  header{padding:56px 0 32px;text-align:center;background:radial-gradient(900px 420px at 50% -8%,rgba(255,160,84,.16),transparent 62%),linear-gradient(180deg,#0e1526 0%,var(--bg) 80%)}
   h1{font-size:36px;font-weight:900;line-height:1.2}
-  h1 span{color:var(--acc)}
+  h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--acc)}
   .sub{color:var(--dim);max-width:680px;margin:14px auto 0;font-size:16px}
-  .bar{position:sticky;top:0;z-index:9;background:rgba(11,13,18,.96);border-bottom:1px solid var(--line);padding:14px 0}
+  .bar{position:sticky;top:54px;z-index:9;background:rgba(10,14,21,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0}
   .bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   #q{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 14px;font-size:15px}
   .tf{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
@@ -183,9 +183,28 @@ TEMPLATE = """<!DOCTYPE html>
   footer a{color:var(--acc)}
   .none{display:none!important}
   @media(max-width:640px){h1{font-size:28px}#count{width:100%;margin-left:0}}
+  /* top nav */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(10,14,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:14px;height:54px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .nav .wrap::-webkit-scrollbar{display:none}
+  .logo{font-weight:900;font-size:15px;color:var(--txt);text-decoration:none;letter-spacing:-.3px;margin-right:auto}
+  .logo b{color:var(--acc)}
+  .nlink{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:8px}
+  .nlink:hover{color:var(--txt);background:rgba(255,180,84,.08)}
+  .nlink.on{color:var(--acc)}
+  .nlink.gh{color:var(--txt);background:linear-gradient(135deg,var(--acc),var(--acc2));font-weight:800;padding:7px 14px;border-radius:9px}
 </style>
 </head>
 <body>
+
+<nav class="nav"><div class="wrap">
+<a class="logo" href="index.html">creator-<b>ai</b>-stack</a>
+  <a class="nlink" href="index.html">Home</a>
+  <a class="nlink on" href="skills.html">Skill Library</a>
+  <a class="nlink" href="videos.html">Video Examples</a>
+  <a class="nlink" href="ai.html">AI Studio</a>
+  <a class="nlink gh" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub ↗</a>
+</div></nav>
 
 <header>
   <div class="wrap">
@@ -225,7 +244,7 @@ __CARDS__
     <a href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a> ·
     <a href="index.html">Landing page</a> ·
     <a href="videos.html">40 Video Examples</a> ·
-    <a href="ai.html">Free AI APIs</a>
+    <a href="ai.html">AI Studio + Free APIs</a>
   </div>
 </footer>
 
