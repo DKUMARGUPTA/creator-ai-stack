@@ -2,6 +2,24 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.6.0] - 2026-12-22
+
+### Added
+- **Four new skills (18 → 22)** — a production-quality layer for the stack, written from scratch in the house style (zero external dependencies, zero attribution):
+  - **yt-research (Tier 1)** — research brief before scripting: 5 verified data points (UNVERIFIED beats invented), 5 real audience questions, competitor gap scan, trend check, angle upgrade, and a fact-risk list for health/money/legal claims with safe phrasing.
+  - **yt-qa (Tier 1)** — pre-publish GO/NO-GO gate: 10 checks — delivery promise, slideshow risk (>30% static visuals = FAIL), hook recheck /50, audio sanity, captions, retention spikes, metadata consistency, platform specs (1080p/Shorts ≤60s/~-14 LUFS), CTA placement, legal line. FAIL on promise/slideshow/legal = automatic NO-GO; fix list capped at 5 items ranked by viewer impact.
+  - **yt-styles (Tier 1)** — 4 channel style playbooks (Clean Educator, High-Energy Shorts, Cinematic Story, Data Explainer): exact hex palettes, typography roles, b-roll shot types, pacing rule, music profile, caption style, thumbnail composition + a ≤120-word Style Lock Card to paste into every yt-visual/yt-edit run; includes a violations list.
+  - **yt-reference (Tier 2)** — winning-video remix: pattern extraction (hook type, structure beats, pacing, format) + why-it-worked from any pasted transcript, 2-3 original remix concepts (keep the engine, change the topic) with title/thumbnail text/first line, copy-risk check, production reality check, yt-plan handoff.
+- **`llms.txt`** — machine-readable project summary for AI assistants and crawlers, so ChatGPT/Claude/Perplexity answer "what is creator-ai-stack" accurately (skills, tiers, zero-cost promise, links).
+
+### Changed
+- `skills.html` regenerated via `scripts/build-library.py`: 22 cards.
+- Landing page (`index.html`): count updated in title, meta description, OG/Twitter tags and both JSON-LD blocks; hero paragraph now names the research brief, QA gate and style playbooks; The-Stack grid gains yt-research / yt-qa / yt-styles cards and pairs yt-transcript with yt-reference (Tier 2).
+- `videos.html`: header CTA count, the 7-step loop now shows yt-research inside step 2 and the yt-qa gate inside step 7, CLI quickstart upgraded to `--steps viral,research,plan,script,package,qa`.
+- README: "The 22 Skills" table (4 new rows), pipeline line and Proven Workflow (yt-research after the idea, yt-qa before packaging, yt-styles as one-time setup, yt-reference lane), `llms.txt` row in the box table, 22-count in the online/offline section.
+- START_HERE: 22-count, a nudge to add yt-research/yt-qa, and 3 new "Where to go next" rows (styles, reference, qa).
+- yt-reference lives in Tier 2 because it consumes a pasted transcript — tier definitions stay honest.
+
 ## [1.5.0] - 2026-12-21
 
 ### Added

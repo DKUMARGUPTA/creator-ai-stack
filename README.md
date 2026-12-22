@@ -4,8 +4,8 @@
 
 Built by **Deepak Kumar** for Indian YouTube creators, small businesses and agencies.
 
-18 copy-paste-ready skills that run the full YouTube pipeline:
-find viral ideas → plan → script → package → edit → shorts → SEO → chapters → comments → retention → audit → visuals → voice → translate → subtitles → dub.
+22 copy-paste-ready skills that run the full YouTube pipeline:
+find viral ideas → research → plan → script → package → edit → QA gate → shorts → SEO → chapters → comments → retention → audit → visuals → styles → voice → translate → subtitles → dub.
 
 > **New here? Start with [START_HERE.md](START_HERE.md) — first output in 10 minutes.**
 
@@ -34,15 +34,17 @@ Or skip install: open any `SKILL.md`, copy the **Copy-Paste Prompt** section, pa
 
 ---
 
-## The 18 Skills
+## The 22 Skills
 
 | Skill | Tier | What it does | Needs |
 |---|---|---|---|
 | yt-viral | 1 | Outlier-based viral idea finder + 21 hook formulas + 5-dim hook scoring | Nothing |
+| **yt-research** | 1 | Research brief before scripting: 5 verified data points, real audience questions, competitor gap, trend check, fact-risk list | Nothing |
 | yt-plan | 1 | Turn one idea into a full video plan (angle, structure, b-roll) | Nothing |
 | yt-script | 1 | Spoken Hinglish scripts that hold retention | Nothing |
 | yt-package | 1 | Titles, thumbnail text, description, tags, end screen | Nothing |
 | yt-edit | 1 | Edit notes: cut list, b-roll map, pacing, captions | Nothing |
+| **yt-qa** | 1 | Pre-publish GO/NO-GO gate: delivery promise, slideshow risk, hook recheck, audio/captions, platform specs, legal line | Nothing |
 | yt-shorts | 1 | Long video → 3 looped Shorts scripts | Nothing |
 | yt-seo | 1 | Keyword research + metadata optimization | Nothing |
 | yt-chapters | 1 | Validated chapters (0:00 start, ≥3, each ≥10s) | Nothing |
@@ -50,11 +52,13 @@ Or skip install: open any `SKILL.md`, copy the **Copy-Paste Prompt** section, pa
 | yt-retention | 1 | Retention drop diagnosis + fixes | Nothing |
 | yt-audit | 1 | 10-point channel audit, scored | Nothing |
 | **yt-visual** | 1 | Thumbnails + animated B-roll as pure SVG code ("visuals as code") | Nothing |
+| **yt-styles** | 1 | 4 channel style playbooks (Clean Educator / High-Energy Shorts / Cinematic Story / Data Explainer): hex palette, typography, b-roll, captions, thumbnail language + Style Lock Card | Nothing |
 | **yt-voice** | 1 | Human-sounding AI voice: humanized script → TTS settings → FFmpeg chain | Local TTS engine |
 | **yt-translate** | 1 | Glossary-first, three-pass translation into a second Indian language (spoken style, tech words stay English) | Nothing |
 | **yt-subtitles** | 1 | Broadcast-standard captions: line/reading-speed rules + script / transcript / SRT workflows | Nothing (helper: audio file) |
 | **yt-dub** | 1 | Fit-to-slot dubbing: trim each line to its time slot, TTS-clean, ffmpeg mix over ducked original | Local TTS + ffmpeg |
 | yt-transcript | 2 | Transcript intelligence: teardown + rewrite angles | Paste transcript |
+| yt-reference | 2 | Winning-video remix: pattern extraction + why it worked, 2-3 original concepts for your channel, copy-risk check | Paste transcript |
 | yt-studio | 3 | Your real channel data via your own Google Cloud project | Google OAuth |
 
 Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 = your own OAuth project (free quota 10,000 units/day).
@@ -70,6 +74,7 @@ Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 =
 | `scripts/voice-setup.sh` + `scripts/voice-test.py` | One-command local TTS (ChatTTS) setup + 30-second Hinglish sanity test |
 | `scripts/subtitle-gen.sh` | One-command local captions: audio/video → `.srt` with real timestamps (faster-whisper, CPU) |
 | `skills.html` | **Skill Library — web + offline.** Every skill's full copy-paste prompt in one self-contained page: search box, tier filters, per-skill copy buttons. Served on the site for online use; save the page and it works with zero internet (no CDN, no fonts, no external assets). |
+| `llms.txt` | Machine-readable project summary for AI assistants and crawlers — ChatGPT/Claude/Perplexity can answer "what is creator-ai-stack" from it. |
 | `scripts/build-library.py` | Regenerates `skills.html` from `skills/**/SKILL.md` (stdlib only, deterministic) — run it after adding or editing a skill |
 | `notebooks/voice-colab.ipynb` | Free GPU voice on Google Colab + free-tier comparison (Azure / ElevenLabs) |
 | `docs/prompt-tips.md` | How to customize prompts + the 5 follow-up replies that fix weak output |
@@ -94,10 +99,12 @@ Tier 1 = zero API keys, zero MCP servers. Tier 2 = paste-in transcript. Tier 3 =
 ## Proven Workflow (use in this order)
 
 ```
-yt-viral → yt-plan → yt-script → yt-voice (narration) → yt-visual (thumbnail + b-roll)
-        → yt-edit → yt-package → yt-seo → yt-chapters → yt-shorts
+yt-viral → yt-research → yt-plan → yt-script → yt-voice (narration) → yt-visual (thumbnail + b-roll)
+        → yt-edit → yt-qa (GO/NO-GO gate) → yt-package → yt-seo → yt-chapters → yt-shorts
         → after upload: yt-comment → yt-retention → yt-audit
+        (one-time: yt-styles locks the channel look — feeds yt-visual and yt-edit)
 
+Idea from a winning video: yt-reference → yt-transcript teardown → yt-plan → (same pipeline)
 Second language: yt-translate → yt-voice → yt-subtitles → yt-dub → yt-seo (target-language keywords)
 ```
 
@@ -136,7 +143,7 @@ This stack is 100% free — no paid tiers, no Done-For-You plans, no contact fun
 
 ## Use It Online or Offline — Both Free
 
-- **Online:** the deployed site serves `index.html` (landing page) and `skills.html` (Skill Library) — search, filter and copy all 18 prompts from the browser, no login.
+- **Online:** the deployed site serves `index.html` (landing page) and `skills.html` (Skill Library) — search, filter and copy all 22 prompts from the browser, no login.
 - **Offline, one file:** open the Skill Library page and save it (Ctrl/Cmd+S). The saved file IS the whole library — double-click it later; everything works without internet, including search and copy buttons.
 - **Offline, full stack:** clone the repo or grab the ZIP — skills, CLI, scripts, docs, examples and tests all run locally.
 - Adding or editing a skill? Regenerate the page with `python3 scripts/build-library.py` — every card is rebuilt straight from the SKILL.md files, so the library can never go stale.

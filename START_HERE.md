@@ -1,6 +1,6 @@
 # Start Here (10-Minute First Win)
 
-New to this repo? Do not read all 18 skills. Run one tiny pipeline, see one real output, then explore. This guide gets you from zero to your first packaged video idea in about 10 minutes.
+New to this repo? Do not read all 22 skills. Run one tiny pipeline, see one real output, then explore. This guide gets you from zero to your first packaged video idea in about 10 minutes.
 
 ---
 
@@ -81,7 +81,7 @@ yt-seo     -> publish metadata  ->  yt-chapters verify  ->  yt-retention diagnos
 yt-audit   -> after 7 days: what worked, what to repeat
 ```
 
-You do not need all 18 skills. 5 of them (`viral, plan, script, package, edit`) cover 90% of the value for a new channel.
+You do not need all 22 skills. 5 of them (`viral, plan, script, package, edit`) cover 90% of the value for a new channel. Add `yt-research` for data-heavy videos and `yt-qa` before every upload.
 
 ---
 
@@ -108,6 +108,9 @@ A 5-minute setup video is being recorded — the exact shot list + voiceover is 
 | Goal | Read |
 |---|---|
 | Make thumbnails without a designer | `skills/tier-1-free/yt-visual/SKILL.md` + helper scripts in `scripts/` |
+| Lock a consistent channel look | `skills/tier-1-free/yt-styles/SKILL.md` |
+| Borrow a winning video's format safely | `skills/tier-2-transcript/yt-reference/SKILL.md` + `yt-transcript` |
+| Stop publishing broken videos | `skills/tier-1-free/yt-qa/SKILL.md` (run before every upload) |
 | Fix robotic TTS audio | `skills/tier-1-free/yt-voice/SKILL.md` + `scripts/voice-setup.sh` |
 | Full worked example | [examples/ai-video-kaise-banaye/](examples/ai-video-kaise-banaye/) |
 | Run everything from one command | [cli/README.md](cli/README.md) |
