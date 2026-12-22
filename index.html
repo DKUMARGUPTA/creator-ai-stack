@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>creator-ai-stack — 22 Free AI Skills for YouTube Creators</title>
-<meta name="description" content="22 self-owned AI skills that run a full YouTube pipeline: viral ideas, research, scripts, human AI voice, thumbnails, pre-upload QA, SEO, subtitles, dubbing, translation. Works online and offline. Built for Indian creators. Zero API keys to start. Plus 40 ready-made video examples and a one-click free AI API list.">
+<meta name="description" content="22 self-owned AI skills that run a full YouTube pipeline: viral ideas, research, scripts, human AI voice, thumbnails, pre-upload QA, SEO, subtitles, dubbing, translation. Works online and offline. Built for Indian creators. Zero API keys to start. Plus 40 ready-made video examples and an on-site AI Studio where your free OpenRouter key generates scripts, ideas and SEO packs right on the page.">
 <link rel="canonical" href="https://github.com/DKUMARGUPTA/creator-ai-stack">
 <meta property="og:title" content="creator-ai-stack — 22 Free AI Skills for YouTube Creators">
 <meta property="og:description" content="22 self-owned AI skills for the full YouTube pipeline — ideas se dubbing tak. Open source, MIT, zero API keys, works offline too. Plus 40 ready-made video examples.">
@@ -41,13 +41,13 @@
 }
 </script>
 <style>
-  :root{--bg:#0b0d12;--card:#141824;--line:#232a3a;--txt:#e8eaf2;--dim:#9aa3b8;--acc:#ff9966;--acc2:#ff5e62;}
+  :root{--bg:#0a0e15;--bg2:#0d1320;--card:#121a29;--line:#22304a;--txt:#e9edf6;--dim:#94a1bd;--acc:#ffb454;--acc2:#ff7a52;--ok:#3ddc97;--warn:#fbbf24;}
   *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
   body{background:var(--bg);color:var(--txt);line-height:1.6}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{padding:80px 0 60px;text-align:center;background:linear-gradient(160deg,#0f0c29 0%,#302b63 60%,#1a1a3e 100%)}
+  header{padding:80px 0 60px;text-align:center;background:radial-gradient(900px 420px at 50% -8%,rgba(255,160,84,.16),transparent 62%),linear-gradient(180deg,#0e1526 0%,var(--bg) 80%)}
   h1{font-size:44px;font-weight:900;line-height:1.15}
-  h1 span{color:var(--acc)}
+  h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--acc)}
   .sub{color:var(--dim);max-width:640px;margin:18px auto 0;font-size:18px}
   .cta{display:inline-block;margin-top:28px;padding:14px 32px;border-radius:12px;font-weight:800;text-decoration:none;color:#0b0d12;background:linear-gradient(90deg,var(--acc),var(--acc2))}
   .cta.ghost{background:none;border:1px solid var(--line);color:var(--txt);margin-left:12px}
@@ -63,17 +63,36 @@
   summary{font-weight:700;cursor:pointer}
   footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
   @media(max-width:640px){h1{font-size:32px}.cta.ghost{margin:12px 12px 0 0}}
+  /* top nav */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(10,14,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:14px;height:54px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .nav .wrap::-webkit-scrollbar{display:none}
+  .logo{font-weight:900;font-size:15px;color:var(--txt);text-decoration:none;letter-spacing:-.3px;margin-right:auto}
+  .logo b{color:var(--acc)}
+  .nlink{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:8px}
+  .nlink:hover{color:var(--txt);background:rgba(255,180,84,.08)}
+  .nlink.on{color:var(--acc)}
+  .nlink.gh{color:var(--txt);background:linear-gradient(135deg,var(--acc),var(--acc2));font-weight:800;padding:7px 14px;border-radius:9px}
 </style>
 </head>
 <body>
+
+<nav class="nav"><div class="wrap">
+<a class="logo" href="index.html">creator-<b>ai</b>-stack</a>
+  <a class="nlink on" href="index.html">Home</a>
+  <a class="nlink" href="skills.html">Skill Library</a>
+  <a class="nlink" href="videos.html">Video Examples</a>
+  <a class="nlink" href="ai.html">AI Studio</a>
+  <a class="nlink gh" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub ↗</a>
+</div></nav>
 
 <header>
   <div class="wrap">
     <h1>creator-ai-stack<br><span>Your free AI content team for YouTube</span></h1>
     <p class="sub">22 self-owned AI skills that run the full pipeline — viral ideas, research briefs, plans, spoken Hinglish scripts, human-sounding AI voice, code-based thumbnails and B-roll, a pre-upload QA gate, SEO, chapters, comments, retention, audits, style playbooks, plus subtitles, dubbing and translation for second-language reach. Zero API keys needed to start. Plus 40 ready-made video examples — dekho, copy karo, banao.</p>
-    <a class="cta" href="skills.html">Skill Library — 22 free prompts</a>
+    <a class="cta" href="ai.html">AI Studio — key daalo, abhi banao</a>
+    <a class="cta ghost" href="skills.html">Skill Library — 22 free prompts</a>
     <a class="cta ghost" href="videos.html">40 Video Examples</a>
-    <a class="cta ghost" href="ai.html">Free AI APIs — 1 click</a>
     <a class="cta ghost" href="https://github.com/DKUMARGUPTA/creator-ai-stack">View on GitHub</a>
   </div>
 </header>
@@ -111,7 +130,7 @@
     <div class="grid">
       <div class="card"><span class="pill">Web · free</span><b>Skill Library (online)</b><small>Search all 22 skills, open one, copy the full prompt into any AI chat. No login, no install. <a style="color:var(--acc)" href="skills.html">Open the library →</a></small></div>
       <div class="card"><span class="pill">Web + offline · free</span><b>40 Video Examples</b><small>"Video kaise banaye" — the 7-step loop plus 40 ready recipes: niche, format, skill chain and a copy-ready prompt for each. <a style="color:var(--acc)" href="videos.html">Open the examples →</a></small></div>
-      <div class="card"><span class="pill">Web · free · no signup</span><b>Free AI APIs — one click</b><small>A zero-key AI image generator you can run right on the page, plus 15 hand-picked free AI APIs — script, image, video, voice, captions, offline. Verified free-tier data, one-click key links. <a style="color:var(--acc)" href="ai.html">Open the AI list →</a></small></div>
+      <div class="card"><span class="pill">Web · free · no signup</span><b>AI Studio + Free AI APIs</b><small>Paste your free OpenRouter key and generate scripts, viral ideas and SEO packs right on the page — no coding. Plus a zero-key image generator and 15 hand-picked free APIs with verified free-tier facts. <a style="color:var(--acc)" href="ai.html">Open AI Studio →</a></small></div>
       <div class="card"><span class="pill">Offline · free</span><b>Skill Library (one file)</b><small>The whole library inside a single HTML file — download it and it works with zero internet: search, filters and copy buttons included. <a style="color:var(--acc)" href="skills.html" download="creator-ai-stack-offline.html">Download offline copy →</a></small></div>
       <div class="card"><span class="pill">Offline · free</span><b>Full stack (ZIP or clone)</b><small>All 22 SKILL.md files plus CLI, scripts, docs, examples and tests — the complete pipeline on your machine. <a style="color:var(--acc)" href="https://github.com/DKUMARGUPTA/creator-ai-stack/archive/refs/heads/main.zip">Download ZIP →</a></small></div>
     </div>
@@ -138,7 +157,7 @@
     <details><summary>Is this really free to run?</summary><p>Tier 1 skills need nothing — no API keys, no subscriptions. Tier 3 uses your own free Google Cloud quota. You can run the whole pipeline at ₹0 cost.</p></details>
     <details><summary>Can I use it without internet?</summary><p>Yes — two offline options. The Skill Library is a single HTML file: download it once and it works anywhere (search, filters and copy buttons included). For the full pipeline, clone the repo or grab the ZIP — everything runs on your machine.</p></details>
     <details><summary>Video examples kahaan milenge?</summary><p>videos.html par 40 ready recipes hain — har example me niche, format, duration, skill chain aur ek copy-ready prompt. Page save kar lo, offline bhi chalta hai.</p></details>
-    <details><summary>Free AI APIs kahan se milenge?</summary><p>ai.html par 15 verified free AI APIs hain — script, image, video gen, voice aur captions ke liye. Ek card chuno, "Get API Key" dabao, key copy karo. Ek zero-signup AI image generator bhi wahin hai — bina account ke thumbnail bana lo.</p></details>
+    <details><summary>Free AI APIs kahan se milenge?</summary><p>ai.html par AI Studio hai: apni free OpenRouter key paste karo aur script, viral ideas, SEO pack, voice-over — sab website par hi generate karo, koi coding nahi. Saath me 15 verified free APIs aur ek zero-signup image generator — bina account ke thumbnail bana lo.</p></details>
     <details><summary>Why "self-owned" — why does it matter?</summary><p>Every skill lives in the open repo and depends on no external skill repo or service. Nobody can take it away, raise prices on it, or break it. Fork it, edit it, it's yours.</p></details>
     <details><summary>Will AI voice actually sound human?</summary><p>That's exactly what yt-voice fixes: humanized script first, then engine settings, then a 5% room-tone chain in FFmpeg. Test it — generate 30 seconds before the full video.</p></details>
     <details><summary>Do you guarantee views?</summary><p>No. Honest limits: the stack removes guesswork, not work. Channels that follow the process consistently see packaging and retention improvements — that's the measurable part.</p></details>
@@ -146,7 +165,7 @@
 </section>
 
 <footer>
-  <div class="wrap">creator-ai-stack · built by Deepak Kumar · MIT license · <a style="color:var(--acc)" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a> · <a style="color:var(--acc)" href="skills.html">Skill Library</a> · <a style="color:var(--acc)" href="videos.html">40 Video Examples</a> · <a style="color:var(--acc)" href="ai.html">Free AI APIs</a></div>
+  <div class="wrap">creator-ai-stack · built by Deepak Kumar · MIT license · <a style="color:var(--acc)" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a> · <a style="color:var(--acc)" href="skills.html">Skill Library</a> · <a style="color:var(--acc)" href="videos.html">40 Video Examples</a> · <a style="color:var(--acc)" href="ai.html">AI Studio + Free APIs</a></div>
 </footer>
 
 </body>
