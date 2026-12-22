@@ -6,15 +6,15 @@
 <title>Skill Library — creator-ai-stack (22 free skills, works offline)</title>
 <meta name="description" content="All creator-ai-stack skills with full copy-paste prompts: search, filter and copy. This one file works online and offline.">
 <style>
-  :root{--bg:#0b0d12;--card:#141824;--line:#232a3a;--txt:#e8eaf2;--dim:#9aa3b8;--acc:#ff9966;--acc2:#ff5e62;}
+  :root{--bg:#0a0e15;--bg2:#0d1320;--card:#121a29;--line:#22304a;--txt:#e9edf6;--dim:#94a1bd;--acc:#ffb454;--acc2:#ff7a52;--ok:#3ddc97;--warn:#fbbf24;}
   *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
   body{background:var(--bg);color:var(--txt);line-height:1.6}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{padding:56px 0 32px;text-align:center;background:linear-gradient(160deg,#0f0c29 0%,#302b63 60%,#1a1a3e 100%)}
+  header{padding:56px 0 32px;text-align:center;background:radial-gradient(900px 420px at 50% -8%,rgba(255,160,84,.16),transparent 62%),linear-gradient(180deg,#0e1526 0%,var(--bg) 80%)}
   h1{font-size:36px;font-weight:900;line-height:1.2}
-  h1 span{color:var(--acc)}
+  h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--acc)}
   .sub{color:var(--dim);max-width:680px;margin:14px auto 0;font-size:16px}
-  .bar{position:sticky;top:0;z-index:9;background:rgba(11,13,18,.96);border-bottom:1px solid var(--line);padding:14px 0}
+  .bar{position:sticky;top:54px;z-index:9;background:rgba(10,14,21,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0}
   .bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   #q{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 14px;font-size:15px}
   .tf{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
@@ -50,9 +50,28 @@
   footer a{color:var(--acc)}
   .none{display:none!important}
   @media(max-width:640px){h1{font-size:28px}#count{width:100%;margin-left:0}}
+  /* top nav */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(10,14,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:14px;height:54px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .nav .wrap::-webkit-scrollbar{display:none}
+  .logo{font-weight:900;font-size:15px;color:var(--txt);text-decoration:none;letter-spacing:-.3px;margin-right:auto}
+  .logo b{color:var(--acc)}
+  .nlink{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:8px}
+  .nlink:hover{color:var(--txt);background:rgba(255,180,84,.08)}
+  .nlink.on{color:var(--acc)}
+  .nlink.gh{color:var(--txt);background:linear-gradient(135deg,var(--acc),var(--acc2));font-weight:800;padding:7px 14px;border-radius:9px}
 </style>
 </head>
 <body>
+
+<nav class="nav"><div class="wrap">
+<a class="logo" href="index.html">creator-<b>ai</b>-stack</a>
+  <a class="nlink" href="index.html">Home</a>
+  <a class="nlink on" href="skills.html">Skill Library</a>
+  <a class="nlink" href="videos.html">Video Examples</a>
+  <a class="nlink" href="ai.html">AI Studio</a>
+  <a class="nlink gh" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub ↗</a>
+</div></nav>
 
 <header>
   <div class="wrap">
@@ -128,7 +147,7 @@ Rules:
 - Praise: thank + one question back
 - Question: answer directly + point to timestamp/tool
 - Criticism: acknowledge one valid point + one fact + &quot;DM karo, dekh leta hoon&quot; — never defensive
-- Spam/hate: reply only with "HIDE USER"
+- Spam/hate: reply only with &quot;HIDE USER&quot;
 - Keep it Hinglish where natural, never corporate
 
 Then: give me 1 pinned comment template for this video + 5 community post ideas (poll, quiz, behind-the-scenes, question, tip).</pre></details>
@@ -418,7 +437,6 @@ STAGE 2 — DIRECT. Number every source line. Give a faithful line-by-line trans
 STAGE 3 — REFLECT. Re-read your stage 2 output line by line. List every line that: sounds written instead of spoken, carries a literal idiom transfer, uses terminology outside the approved glossary, or is over 14 words. For each, name the problem in one short phrase.
 
 STAGE 4 — FINAL. Rewrite the full script in &lt;TARGET_LANGUAGE&gt; as spoken narration: short fragments, natural connectors, idioms adapted to native equivalents, tech words kept English per the glossary. No stage 2 artifacts, no bracketed notes except [emphasis] before stressed words and [short pause] where a breath belongs.
-
 Rules: numbers stay Latin digits. Formality: [aap / tum]. Jokes and wordplay get rewritten to land in &lt;TARGET_LANGUAGE&gt;, never translated literally. At the end, list every place where you changed meaning (not just language) — if the list is empty, say so.</pre></details>
 <div class="box"><h3>When NOT to use</h3><ul><li>Do not use this to re-upload other creators&#x27; videos with new audio — that is content theft, not localization. Translate YOUR content, or content you have written permission to localize.</li><li>Not for legal, medical or financial documents — use a certified human translator.</li><li>Not for comedy whose humor depends on source-language wordplay, unless you accept a rewritten joke as the deliverable.</li><li>Not as an SEO shortcut: translate the meaning first, then do fresh keyword research for the target language.</li></ul></div><div class="box"><h3>Honest limits</h3><ul><li>Quality varies sharply by language pair: English-Hindi/Hinglish is strong; smaller regional pairs need a native-speaker read before publishing.</li><li>The AI cannot judge cultural, religious or political sensitivity — that check is yours.</li><li>STAGE 2 and 3 exist to make STAGE 4 better; skipping the reflection for speed brings back the translated-sounding lines.</li><li>No timing awareness here: fitting a translation to a video timeline is yt-dub&#x27;s job, caption timing is yt-subtitles&#x27; job.</li><li>A translated upload does not inherit the original video&#x27;s reach — treat the second language as a new SEO and retention project.</li></ul></div>
   <p class="src">source: <code>skills/tier-1-free/yt-translate/SKILL.md</code></p>
@@ -475,7 +493,7 @@ Output: one complete &lt;svg&gt; code block per file, nothing else between block
   <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 145 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
 <pre>Act as an audio director. Humanize my script and build my TTS + FFmpeg pipeline.
 Script: [PASTE SCRIPT]
-Voice: [MALE/FEMALE], mood: [energetic/conversational/storytelling]
+Voice: [male/female], mood: [energetic/conversational/storytelling]
 Engine I will run: [ChatTTS / XTTS v2 / Azure]
 
 Do exactly this:
@@ -559,7 +577,7 @@ Rules: no advice without a number behind it; flag assumptions clearly.</pre></de
     <a href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a> ·
     <a href="index.html">Landing page</a> ·
     <a href="videos.html">40 Video Examples</a> ·
-    <a href="ai.html">Free AI APIs</a>
+    <a href="ai.html">AI Studio + Free APIs</a>
   </div>
 </footer>
 
