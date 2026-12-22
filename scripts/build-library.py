@@ -223,7 +223,9 @@ __CARDS__
     Skill Library · creator-ai-stack · MIT license · free forever<br>
     Regenerate: <code>python3 scripts/build-library.py</code> ·
     <a href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a> ·
-    <a href="index.html">Landing page</a>
+    <a href="index.html">Landing page</a> ·
+    <a href="videos.html">40 Video Examples</a> ·
+    <a href="ai.html">Free AI APIs</a>
   </div>
 </footer>
 

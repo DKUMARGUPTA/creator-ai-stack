@@ -2,6 +2,22 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.7.0] - 2026-12-22
+
+### Added
+- **`ai.html` — Free AI APIs, one click.** A zero-dependency single-file page (same zero-CDN, offline-openable pattern as skills.html/videos.html) where a user can get and use free AI in one click:
+  - **Zero-signup AI image generator** running on the page itself via the free Pollinations URL API (no key, no account): prompt input, Thumbnail 16:9 / Shorts 9:16 / Square sizes, fast/best-quality model toggle, 4 preset prompt chips, inline preview, "Copy image URL" / "Open image" / "New seed" actions, honest busy-hour (503) guidance.
+  - **15 hand-picked free AI API cards** with per-card tag (Always free / Renews daily-monthly / One-time), card-requirement note, verified free-tier facts, honest limits (rate caps, commercial-use rules), OpenAI-compatible base URL with copy button, exact $0 model IDs with copy button, direct "Get API Key" deep link, provider-site link and a `proof` link to the provider's own pricing page. Category filters (Script & Text / Image / Video Gen / Voice & TTS / Captions / Offline) + text search, all inline JS.
+  - **Video-pipeline mapping table** matching each creation step (idea/script, thumbnail, B-roll images, AI video clips, voice, captions, dub, SEO, offline mode) to the best free AI and the creator-ai-stack skill that drives it.
+  - **3-step quickstart** ("key lo → base URL + model copy karo → ek hi curl pattern sab pe") with a copy-ready Groq curl example and a "no API key needed" alternative path via the Skill Library.
+  - **Data source credit:** curated from KhairallahA/awesome-free-ai (MIT) — 142 verified free services, 94 free LLM APIs, 851 $0 model endpoints, claims checked against provider pricing pages on 2026-12-15; attribution + link on the page, in the footer and in the README.
+- README: `ai.html` row in "What's in the box", new "Free AI APIs — Ek Click Me Lo" section, online/offline section updated to name all four pages.
+
+### Changed
+- `index.html`: hero gains a "Free AI APIs — 1 click" ghost CTA, "Use It Free" grid gains an ai.html card, FAQ gains "Free AI APIs kahan se milenge?", footer gains the ai.html link, meta description mentions the one-click free AI list.
+- `videos.html`: header gains a "Free AI APIs" ghost CTA, footer links ai.html.
+- `skills.html`: footer links 40 Video Examples and Free AI APIs; `scripts/build-library.py` footer template updated in sync so regeneration keeps the links.
+
 ## [1.6.0] - 2026-12-22
 
 ### Added
