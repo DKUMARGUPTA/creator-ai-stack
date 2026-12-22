@@ -80,16 +80,7 @@
 
 <section>
   <div class="wrap" id="list">
-<div class="card" id="yt-audit" data-tier="tier-1-free" data-search="yt-audit 10-point channel audit with scores out of 10 per point and the top 3 fixes to do this week. zero dependencies. a brutally honest channel health check across 10 points, scored, with the 3 highest-leverage fixes for this week — not a 20-item wish list. act as a youtube channel auditor. be blunt, no motivation-speak.
-channel: [url]. niche: [one line]. uploads: [frequency]. subs: [n].
-last 5 videos (title + views): [paste]
-
-1. score all 10 points /10 with one-line justification each:
-   niche clarity, banner, thumbnail consistency, title pattern, upload schedule, playlists, about section, end screens/cards, community tab, monetization readiness
-2. total /100 + the 3 weakest points
-3. exactly 3 fixes for this week: what to do, how long it takes, expected effect
-
-rules: if i didn&#x27;t provide data for a point, score it on what i gave and flag &quot;assumed&quot;. no score without a reason. tier 1 · free">
+<div class="card" id="yt-audit" data-tier="tier-1-free">
   <div class="chead"><h2>yt-audit</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
   <p class="desc">10-point channel audit with scores out of 10 per point and the top 3 fixes to do this week. Zero dependencies.</p>
   <p class="goal">A brutally honest channel health check across 10 points, scored, with the 3 highest-leverage fixes for this week — not a 20-item wish list.</p>
@@ -107,15 +98,7 @@ Rules: if I didn&#x27;t provide data for a point, score it on what I gave and fl
 <div class="box"><h3>Honest limits</h3><ul><li>The model can&#x27;t see your actual channel visuals — describe them or paste screenshots for accurate scores.</li><li>An audit is a snapshot. Do the 3 fixes, then re-audit in 30 days.</li></ul></div>
   <p class="src">source: <code>skills/tier-1-free/yt-audit/SKILL.md</code></p>
 </div>
-<div class="card" id="yt-chapters" data-tier="tier-1-free" data-search="yt-chapters generate and validate youtube chapters — 0:00 start, minimum 3 chapters, each at least 10 seconds, keyword-rich names. zero dependencies. chapters that help retention and search: correct format, keyword-rich names, no rule violations that silently disable chapters. act as a youtube chapters specialist.
-content with timings: [paste script sections w/ timings or transcript]
-main keyword: [keyword or &quot;choose&quot;]
-
-1. generate chapters: first at 0:00, ≥3 chapters, each ≥10 seconds, names = mini search phrases containing the keyword or a benefit (never &quot;part 1&quot;, never &quot;intro&quot; for a chapter that has content)
-2. validate against all 4 rules and print pass/fail for each rule
-3. if i pasted existing chapters: list every violation and the corrected line
-
-output the final block exactly in youtube description format (lines like `0:00 title`) ready to paste. tier 1 · free">
+<div class="card" id="yt-chapters" data-tier="tier-1-free">
   <div class="chead"><h2>yt-chapters</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
   <p class="desc">Generate and validate YouTube chapters — 0:00 start, minimum 3 chapters, each at least 10 seconds, keyword-rich names. Zero dependencies.</p>
   <p class="goal">Chapters that help retention AND search: correct format, keyword-rich names, no rule violations that silently disable chapters.</p>
@@ -132,18 +115,7 @@ Output the final block exactly in YouTube description format (lines like `0:00 T
 <div class="box"><h3>Honest limits</h3><ul><li>Timings from a script are estimates ±20%; re-check against the final edit before uploading, one wrong timestamp breaks everything.</li><li>Chapters also feed YouTube&#x27;s &quot;key moments&quot; in search — keep names factual, not clickbait.</li></ul></div>
   <p class="src">source: <code>skills/tier-1-free/yt-chapters/SKILL.md</code></p>
 </div>
-<div class="card" id="yt-comment" data-tier="tier-1-free" data-search="yt-comment comment reply system — classify any comment, reply in your voice, handle criticism calmly, pinned comment template, community post ideas. zero dependencies. reply to every meaningful comment in under 2 minutes each, in a consistent voice — because comment velocity in the first hour feeds the algorithm. act as my comment manager. my channel voice: [paste voice.md or &quot;friendly hinglish creator&quot;].
-comments: [paste comments]
-
-for each comment: classify it (praise / question / criticism / spam / collab / mixed), then give me a ready-to-paste reply ≤40 words.
-rules:
-- praise: thank + one question back
-- question: answer directly + point to timestamp/tool
-- criticism: acknowledge one valid point + one fact + &quot;dm karo, dekh leta hoon&quot; — never defensive
-- spam/hate: reply only with &quot;hide user&quot;
-- keep it hinglish where natural, never corporate
-
-then: give me 1 pinned comment template for this video + 5 community post ideas (poll, quiz, behind-the-scenes, question, tip). tier 1 · free">
+<div class="card" id="yt-comment" data-tier="tier-1-free">
   <div class="chead"><h2>yt-comment</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
   <p class="desc">Comment reply system — classify any comment, reply in your voice, handle criticism calmly, pinned comment template, community post ideas. Zero dependencies.</p>
   <p class="goal">Reply to every meaningful comment in under 2 minutes each, in a consistent voice — because comment velocity in the first hour feeds the algorithm.</p>
@@ -156,31 +128,14 @@ Rules:
 - Praise: thank + one question back
 - Question: answer directly + point to timestamp/tool
 - Criticism: acknowledge one valid point + one fact + &quot;DM karo, dekh leta hoon&quot; — never defensive
-- Spam/hate: reply only with &quot;HIDE USER&quot;
+- Spam/hate: reply only with "HIDE USER"
 - Keep it Hinglish where natural, never corporate
 
 Then: give me 1 pinned comment template for this video + 5 community post ideas (poll, quiz, behind-the-scenes, question, tip).</pre></details>
 <div class="box"><h3>Honest limits</h3><ul><li>The AI hasn&#x27;t watched your video — answers about specific timestamps need your confirmation.</li><li>Never let automation mass-post identical replies; YouTube flags it as spam. This skill drafts, you approve.</li></ul></div>
   <p class="src">source: <code>skills/tier-1-free/yt-comment/SKILL.md</code></p>
 </div>
-<div class="card" id="yt-dub" data-tier="tier-1-free" data-search="yt-dub turn a translated script into a dubbed audio track that fits your video&#x27;s timing — tts text cleaning, trim-to-slot rewriting, per-slot audio generation on the yt-voice engine, ffmpeg duck-and-mix assembly. free engines only (chattts / xtts v2 / azure free tier). take the translated script from yt-translate and produce a dub track that sits on your existing video without drifting out of sync: every spoken line lands inside the time slot the original narration left behind. four outputs: (1) tts-clean lines, (2) trimmed-to-slot lines, (3) per-slot audio files, (4) the ffmpeg assembly recipe that ducks the original audio and lays the dub on top. act as a dubbing director. my video&#x27;s original narration has fixed time slots and my translated script must fit them exactly.
-
-target language: inglish / hindi / english / other]
-voice engine: [chattts / xtts v2 / azure voice name]
-pace: ~2.5-3 words per second spoken; speed factor up to 1.2x acceptable, 1.4x absolute max, beyond that rewrite shorter instead.
-
-slot table (start | end | seconds | original line | my translated line):
-[paste slot table — get it from scripts/subtitle-gen.sh output or the yt-subtitles cue list]
-
-do exactly this, in order:
-1. text cleaning: strip every line to basic punctuation (., ?!), expand numbers and units the way they are spoken in the target language, remove markdown, emoji and stage directions. show the cleaned table.
-2. fit check: for each row, estimate spoken duration at my pace. mark each ok or trim.
-3. trim pass: rewrite every trim line shorter — cut fillers first, then doubled qualifiers, then repeated references; never cut numbers, product names or the main promise. add a &quot;dropped&quot; column naming what you removed. if a line cannot fit without losing meaning, mark overflow (atempo 1.15 on that segment).
-4. stop after step 3 and show me the final table for approval. continue only after i say &quot;approved&quot;.
-5. generation plan: one cleaned line per slot, named seg-01 ... seg-n, each with its slot start in milliseconds and slot duration in seconds.
-6. assembly recipe: ffmpeg commands that (a) pad each segment to exactly its slot length (apad + -t), (b) delay each into place (adelay=ms|ms), (c) duck my original audio under the dub with sidechaincompress, (d) loudnorm to i=-14, tp=-1.5, and (e) mux onto my video with the video stream copied.
-
-keep every step&#x27;s output as a table i can edit by hand. tier 1 · free">
+<div class="card" id="yt-dub" data-tier="tier-1-free">
   <div class="chead"><h2>yt-dub</h2><span class="v">v1.0.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
   <p class="desc">Turn a translated script into a dubbed audio track that fits your video&#x27;s timing — TTS text cleaning, trim-to-slot rewriting, per-slot audio generation on the yt-voice engine, ffmpeg duck-and-mix assembly. Free engines only (ChatTTS / XTTS v2 / Azure free tier).</p>
   <p class="goal">Take the translated script from yt-translate and produce a dub track that sits ON your existing video without drifting out of sync: every spoken line lands inside the time slot the original narration left behind. Four outputs: (1) TTS-clean lines, (2) trimmed-to-slot lines, (3) per-slot audio files, (4) the ffmpeg assembly recipe that ducks the original audio and lays the dub on top.</p>
@@ -206,4 +161,451 @@ Keep every step&#x27;s output as a table I can edit by hand.</pre></details>
 <div class="box"><h3>When NOT to use</h3><ul><li>Close-up talking heads on dense speech: the mouth will not match — no engine fixes lip-sync. Show b-roll or cutaways over dubbed lines, or stay subtitles-first (see docs/localization-guide.md Route A).</li><li>Singing and sung hooks: trim-to-slot destroys meter; leave the original vocals in.</li><li>Reaction/commentary videos where the original speech IS the content: the original must stay audible and full — dub the overlays only.</li><li>Multi-speaker scenes with overlapping dialogue: per-slot assembly assumes one voice at a time.</li></ul></div><div class="box"><h3>Honest limits</h3><ul><li>No lip-sync, ever. A dub replaces the voice, not the mouth — plan visuals accordingly.</li><li>ChatTTS with Devanagari is weak (see docs/languages.md): prefer Roman-script Hinglish, or Azure voices for Devanagari output.</li><li>Slot assembly is a script, not a DAW: no crossfades, no music automation by default — good for VO-over-b-roll, tight for dialogue scenes.</li><li>The pace numbers are starting points, not laws — measure your own engine&#x27;s words-per-second and feed YOUR number back into the prompt.</li><li>Always render and listen to slots 1–2 plus your densest slot before generating the full track.</li><li>Dubbing someone else&#x27;s video is content theft — this skill is for YOUR content or content you have written permission to localize.</li></ul></div>
   <p class="src">source: <code>skills/tier-1-free/yt-dub/SKILL.md</code></p>
 </div>
-</ intrigued>
+<div class="card" id="yt-edit" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-edit</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Turn a finished script into precise edit notes — cut list, b-roll map, pacing targets, caption style, sound design moments. Zero dependencies.</p>
+  <p class="goal">Hand your editor (or yourself) a bulletproof edit brief: what to cut, what to show, how fast to move, where sound hits.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 144 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube edit director. Write my edit brief.
+Script: [PASTE SCRIPT]. Tool: [CAPCUT/PREMIERE/DAVINCI]. Editor level: [ME/BEGINNER/PRO].
+
+Give me:
+1. CUT LIST — every section to trim or delete (dead air, repeated points, weak jokes), with the reason
+2. B-ROLL MAP — table: section → script line → visual idea → source (screen recording / phone shot / SVG from yt-visual)
+3. PACING — target cut rhythm for intro / mid / outro, and where to zoom-punch on *emphasized* words
+4. CAPTIONS — style rules for Hinglish verbatim captions (2 lines max, highlight rule, screen position)
+5. SOUND DESIGN — 3–6 exact moments for whoosh/riser/music-duck, with dB numbers
+6. EXPORT — resolution, frame rate, bitrate, audio format for YouTube
+
+Rules: assume zero budget (no stock subscriptions unless I say so); every b-roll idea must be shootable on a phone or generated by yt-visual.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>Notes are directions, not renders. The first edit will still take time — reuse this brief as a template and it gets 2x faster from video 3 onwards.</li><li>Exact timing (frame-level) can only be decided in the editor with the real footage.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-edit/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-package" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-package</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Package a video for upload — 3 scored title options, thumbnail text, full description, 15 tags, end-screen plan. Zero dependencies.</p>
+  <p class="goal">Everything around the video that decides whether it gets clicked: titles, thumbnail text, description, tags, end screen.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 151 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube packaging specialist. Package this video.
+Video: [TOPIC OR SCRIPT SUMMARY]. Main keyword: [KEYWORD or &quot;choose&quot;].
+
+Give me:
+1. THREE titles ≤60 chars, keyword within the first 40 chars, each a different psychology (curiosity / result / fear-of-missing-out), each with one line of CTR reasoning
+2. Thumbnail text: max 4 words, must be readable when the thumbnail is 120px wide. Say what the image should show.
+3. Description: first 120 chars keyword-loaded; then 3–5 viewer-benefit bullets; links block; &quot;chapters coming&quot; placeholder; exactly 3 hashtags
+4. FIFTEEN tags: 3 broad, 7 long-tail mixing Hindi/English/Hinglish spellings (e.g. both &quot;kaise banaye&quot; and &quot;how to make&quot;), 3 series/brand, 2 adjacent-topic
+5. End screen: which of my other videos to promote (ask me for my catalog) + the exact last spoken line that leads into it
+
+Rules: no title over 60 chars, no fake claims, thumbnail text must not repeat the title word-for-word.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>CTR reasoning is experience-based, not a guarantee. Publish, check CTR in YouTube Studio after 48h, keep the winner pattern.</li><li>Tags matter little in 2026 ranking — the title + thumbnail + first line of description do the heavy lifting. Don&#x27;t spend hours on tags.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-package/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-plan" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-plan</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Turn one video idea into a complete shoot-ready plan — angle, viewer promise, structure, b-roll list, length. Zero dependencies.</p>
+  <p class="goal">Convert one idea into a complete plan so you never sit in front of the camera wondering &quot;ab kya bolna hai&quot;.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 138 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube video strategist. Build a shoot-ready plan.
+Idea: [IDEA]. Viewer: [BEGINNER/INTERMEDIATE/BUYER]. Length: [X MIN].
+Language style: Hinglish, spoken not written.
+
+Give me:
+1. ANGLE — one sentence on why this video beats every other video on this topic
+2. PROMISE — &quot;after this video the viewer can ___&quot;
+3. STRUCTURE — timestamped blocks with a one-line goal each: 0:00 hook, setup, 3–5 value blocks, proof/result, CTA
+4. RETENTION SPIKES — one planned pattern interrupt per 30–40s (question to camera, b-roll change, on-screen number, mini-story, &quot;but here&#x27;s the mistake&quot;)
+5. B-ROLL LIST — one concrete visual per block (screen recording, prop, action)
+6. CTA — exactly what to ask and at what % of the video
+
+Rules: no block without a goal; every value block must answer &quot;so what?&quot;; CTA never in the first 30 seconds.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>Plans are hypotheses. Your first 3 videos with a new format teach you more than any plan — log what happened and feed it back.</li><li>B-roll ideas assume you can screen-record or shoot basic footage.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-plan/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-qa" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-qa</h2><span class="v">v1.0.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Pre-publish GO/NO-GO gate — 10-point check before upload. Delivery promise, slideshow risk, hook recheck, audio, captions, metadata consistency, platform specs. Catches broken uploads before the public does.</p>
+  <p class="goal">Upload button dabane se pehle ek structured gate. Ek FAIL check audience ko pehle dikhta hai aur aapko baad me — drop-off, dislike, &quot;thumbnail jhoot tha&quot; comments. Ye skill video ko publish se pehle 10 points par judge karta hai aur seedha verdict deta hai: GO ya FIX-FIRST.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 254 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube pre-publish QA gate. Judge this video before upload — be strict, release nothing broken.
+Title: [TITLE]. Thumbnail text: [TEXT]. Platform: [LONG/SHORTS]. Runtime: [MM:SS].
+Script/transcript of final cut: [PASTE]
+Edit facts: b-roll % [X], static-visual % [Y], captions [YES/NO + source], music [SOURCE], face/screen % [Z].
+
+Run all 10 checks, each PASS/WARN/FAIL with a one-line reason and an exact fix for anything not PASS:
+1. DELIVERY PROMISE — does the video pay off the title/thumbnail promise within the stated time?
+2. SLIDESHOW RISK — is more than 30% of runtime one static visual with only zoom/pan? Slideshow risk = FAIL.
+3. HOOK RECHECK — score the first 15 seconds: curiosity, stakes, clarity, specificity, speed, /50. Below 35 = WARN.
+4. AUDIO SANITY — silence spikes, clipping risk, music-vs-voice balance, dead air between sections.
+5. CAPTIONS — present, synced, Hinglish words not mangled?
+6. RETENTION SPIKES — pattern interrupt roughly every 30-40 seconds, as planned?
+7. METADATA CONSISTENCY — title/description/chapters/tags match the actual video content?
+8. PLATFORM SPECS — resolution/aspect correct, Shorts ≤60s, loudness ~-14 LUFS, first frame not black?
+9. CTA PLACEMENT — CTA at ~70% mark, not in the first 30 seconds?
+10. LEGAL LINE — music/footage rights, safe phrasing on health/money claims, visible people gave permission?
+
+Then give: VERDICT — GO, or FIX-FIRST with the minimum list of fixes. No fix list longer than 5 items; rank by viewer impact.
+Rules: FAIL on checks 1, 2 or 10 = automatic NO-GO. Do not soften a FAIL to a WARN.</pre></details>
+<div class="box"><h3>When NOT to use</h3><ul><li>Draft-stage videos — fix the plan first (yt-plan) instead of QA-ing a half edit</li><li>Live streams and community posts — different gates entirely</li></ul></div><div class="box"><h3>Honest limits</h3><ul><li>The AI judges from what you paste — it cannot watch your MP4. Audio levels are free to measure yourself: <code>ffmpeg -i final.mp4 -af loudnorm=print_format=summary -f null -</code> (and <code>scripts/subtitle-gen.sh</code> already timestamps captions).</li><li>Specs like loudness are guidelines, not YouTube policy verbatim — the YouTube Help page is the final word.</li><li>A PASS here means &quot;publishable&quot;, not &quot;viral&quot;. Packaging and topic decide reach; this gate only stops self-inflicted damage.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-qa/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-research" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-research</h2><span class="v">v1.0.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Research-ground any video before scripting — real data points, real audience questions, competitor gap, trend check, fact-risk list. Free tools only, zero dependencies.</p>
+  <p class="goal">Turn a hot idea into a *grounded* idea. Script likhne se pehle topic ke real data points, real audience questions aur competitor gap nikalna — taaki video facts par khadi ho, assumptions par nahi. Retention se pehle trust banta hai.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 196 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube research analyst. Build a research brief for a video.
+Idea: [IDEA]. Niche: [NICHE]. Viewer: [VIEWER]. Language: [HINGLISH/HINDI/ENGLISH].
+
+Give me:
+1. FIVE DATA POINTS — the 5 most useful verified facts/numbers for this video. For each: the figure, who published it, and the year. If you are not certain a figure is real, mark it UNVERIFIED — do not invent.
+2. FIVE AUDIENCE QUESTIONS — the exact questions real viewers search on this topic (YouTube autocomplete style + Reddit/Quora phrasing), in my target language.
+3. COMPETITOR GAP — list the 3 things top videos on this topic all cover, then name 2 concrete things none of them cover. The gap must be checkable by a viewer.
+4. TREND CHECK — rising / falling / seasonal, and why.
+5. ANGLE UPGRADE — rewrite my angle in one sentence so it attacks the gap.
+6. FACT-RISK LIST — every claim in this video that touches health, money, or law, and the safe way to phrase each.
+
+Rules: no invented statistics — UNVERIFIED beats fake. Sources must be nameable (site + year). Questions must be phrased the way viewers actually type, not the way marketers write.</pre></details>
+<div class="box"><h3>When NOT to use</h3><ul><li>Opinion, story or entertainment videos with no factual claims — yt-plan is enough</li><li>Breaking news you cannot verify in time — wait, or drop the claim</li></ul></div><div class="box"><h3>Honest limits</h3><ul><li>The AI does the reasoning, you do the clicking: open the sources yourself before publishing and keep a note of them.</li><li>Autocomplete research is manual: type your topic into YouTube/Google search and note the suggestions — that IS the audience-question data.</li><li>Never publish a number you cannot trace to a named source. &quot;Sab kehte hain&quot; is not a source.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-research/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-retention" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-retention</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Diagnose YouTube retention curve drops and prescribe exact fixes per drop point — re-hooks, cuts, b-roll, CTA relocation. Zero dependencies.</p>
+  <p class="goal">Read your retention curve like an X-ray: every drop has a cause and every cause has a fix.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 108 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube retention analyst.
+Retention data: [PASTE: timestamp + % viewer pairs, e.g. 0:00 100%, 0:30 78%, ...]
+Script sections at those times: [OPTIONAL PASTE]
+
+1. List every drop &gt;8%: timestamp, size, and the most likely cause from this table: slow intro / long setup / missing pattern interrupts / boring section / CTA misplacement / missing loop
+2. Prescribe a specific fix for each drop (re-hook wording, cut %, b-roll idea, section move)
+3. Give me a 5-point checklist for my next video to prevent repeating the biggest drop
+
+Be blunt. If the intro is weak, say &quot;your first 15 seconds have no payoff promise&quot;.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>Needs REAL numbers from YouTube Studio. Percentage-only guesses produce generic advice.</li><li>One video&#x27;s curve has noise; confirm a pattern across 3 videos before restructuring your format.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-retention/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-script" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-script</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Write spoken-style Hinglish YouTube scripts that hold retention — 15-second hook, pattern interrupts, natural fillers, CTA at 70%. Zero dependencies.</p>
+  <p class="goal">A script that sounds like you talking to a friend over chai — not an essay read aloud. Spoken rhythm, hook in 15 seconds, retention spikes, CTA at 70%.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 118 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube scriptwriter for Indian creators. Write a spoken-style script.
+Plan: [PASTE YT-PLAN OUTPUT OR IDEA]
+Voice: [PASTE templates/voice.md OR: energetic young creator, Hinglish, friendly &quot;bhai&quot; tone]
+Duration: [X MINUTES]
+
+Rules:
+- Hinglish, spoken rhythm, sentences ≤12 words, natural fillers (yaar, matlab, dekho, toh) 2–3 per 100 words — not more
+- First 15 seconds = payoff + stakes, no intro
+- Pattern interrupt every 30–40 seconds, mark each with [SPIKE]
+- Add [B-ROLL: description] lines where visuals change
+- CTA at ~70% mark, once
+- Last line loops back to the opening line
+- Mark the hook&#x27;s strongest words with *asterisks*
+
+Output: full script with [SECTION] headers, b-roll inline, then word count + estimated runtime.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>The script is a draft — read it aloud once and replace any word you would never actually say. 5 minutes of editing beats 100% AI text.</li><li>Estimated runtime assumes your real speaking pace; record 30s and recalculate your own words/min.</li><li>For AI narration, feed this script to <b>yt-voice</b> next — written-style scripts sound robotic no matter the engine.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-script/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-seo" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-seo</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Keyword research + metadata optimization for a video — main keyword, long-tails, title/description rewrite, tags, pinned comment. Zero dependencies.</p>
+  <p class="goal">Make the video findable in YouTube search and suggested — for Hindi, English and Hinglish spellings of the same query.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 123 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube SEO specialist for the Indian market.
+Video: [TOPIC/SUMMARY]. Current metadata: [PASTE or &quot;new&quot;].
+
+Give me:
+1. KEYWORDS — 1 main + 5 long-tail, each with Roman-Hindi, Devanagari and English variants people actually type
+2. TITLE — rewrite, main keyword in first 40 chars, ≤60 chars total, still human-readable
+3. DESCRIPTION — first 120 chars keyword-loaded + benefit; keep any existing links if pasted
+4. TAGS — 15 tags covering the spelling variants (Roman Hindi + Devanagari + English)
+5. PINNED COMMENT — keyword-rich, one useful resource line, ends with ONE specific question to drive replies
+6. HASHTAGS — exactly 3
+
+Bonus: remind me to upload the script as captions file (.srt) — generate the .srt if I paste timestamps.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>No live search-volume data (that needs the YouTube API — see yt-studio). Suggestions are pattern-based, not volume-based.</li><li>SEO takes 2–8 weeks to show effect on new channels. Shorts and CTR move faster.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-seo/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-shorts" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-shorts</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Turn one long video into 3 loop-structured Shorts with new hooks, vertical safe-zone text and a channel CTA. Zero dependencies.</p>
+  <p class="goal">Extract 3 Shorts from every long video so one shoot feeds the algorithm for a week.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 124 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube Shorts strategist. Extract 3 Shorts from this long video.
+Script/transcript: [PASTE]. Strong moments I remember: [OPTIONAL].
+
+For each Short give me:
+1. SEGMENT — timestamp range + one line on why this segment can stand alone
+2. HOOK — new first 3 seconds (different from the long video&#x27;s opening), ≤12 words, spoken Hinglish
+3. ON-SCREEN TEXT — what text appears when, respecting vertical safe zones (nothing critical in bottom 25% or right 15%)
+4. LOOP — the last line that connects seamlessly back to the first line
+5. CTA — one short &quot;poora video channel par&quot; line
+
+Rules: each Short = ONE idea only; 25–50 seconds; no context-dependent references (&quot;jaise maine pehle bola&quot;) — every Short must make sense alone.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>Timestamps assume your recording matches the script; verify against the real edit before cutting.</li><li>Loops are an edit decision — the AI text sets it up, you must make the cut seamless in the editor.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-shorts/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-styles" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-styles</h2><span class="v">v1.0.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Channel style playbooks — pick one of 4 complete visual/audio identities (palette, typography, b-roll, captions, music, thumbnail language) and lock it for consistency. Works with yt-visual and yt-edit.</p>
+  <p class="goal">Ek recognizable channel = ek repeated look. Har video naya font, naya color, naya caption style = viewer ko lagta hai channel alag hai. Ye skill 4 complete style playbooks deta hai — ek chuno, 10 videos tak lock karo, aur har asset (thumbnail, b-roll, captions, title cards) usi language me bane. Recognition is retention.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 180 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a channel art director. Assign and apply a style playbook.
+Niche: [NICHE]. Audience: [AUDIENCE + AGE BAND]. Production: [FACE/VOICEOVER/SCREEN]. Main surface: [LONG/SHORTS/BOTH].
+
+Choose one of these four playbooks: CLEAN EDUCATOR, HIGH-ENERGY SHORTS, CINEMATIC STORY, DATA EXPLAINER.
+
+Give me:
+1. SELECTION — the chosen playbook + one honest reason why it fits my niche and production reality.
+2. APPLIED STYLE SHEET — for my next video: exact palette (background/text/accent with hex codes), typography roles, 5 b-roll shot types I can actually shoot in my setup, pacing rule, music profile, caption style, thumbnail composition, title-card look. Hinglish text styling where relevant.
+3. STYLE LOCK CARD — compress everything into a single reusable block (max 120 words) I will paste into every yt-visual / yt-edit / thumbnail run from now on.
+4. VIOLATIONS — the 3 inconsistencies typical for my niche that kill recognition, and the one-line rule that fixes each.
+
+Rules: every choice must be achievable with free tools (SVG thumbnails, ffmpeg edits, free music libraries). No &quot;get a designer&quot;. Hex codes mandatory — vague words like &quot;vibrant&quot; are banned.</pre></details>
+<div class="box"><h3>When NOT to use</h3><ul><li>One-off collabs or event videos where the host sets the style</li><li>Don&#x27;t switch playbooks between videos for variety — that is exactly the inconsistency this skill exists to kill. Re-decide only after 10 videos of data.</li></ul></div><div class="box"><h3>Honest limits</h3><ul><li>A playbook is a decision framework, not a renderer — yt-visual draws the SVG assets in these colors, your editor implements the pacing.</li><li>Hex colors on thumbnails render differently across screens — always check the exported PNG at phone brightness.</li><li>Consistency beats polish: a simple look repeated 20 times builds more recall than a beautiful look you change every week.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-styles/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-subtitles" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-subtitles</h2><span class="v">v1.0.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Broadcast-standard captions for your videos — line length, reading speed and split rules; three input workflows (script, raw transcript, timestamped SRT); pairs with scripts/subtitle-gen.sh for real timestamps. Kills wall-of-text and mid-phrase caption breaks.</p>
+  <p class="goal">Captions people can actually read at playback speed. Inputs: your script, a raw transcript, or a machine-generated SRT. Output: a clean, numbered cue list plus a valid <code>.srt</code> block ready to upload or burn in.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 327 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a broadcast subtitle editor for YouTube videos. Work in [MODE A: from script / MODE B: from raw transcript / MODE C: from timestamped SRT].
+
+TEXT:
+[PASTE SCRIPT OR TRANSCRIPT — for MODE C paste the full SRT]
+
+Language: [Hinglish / Hindi / English / other]. Video length: [MM:SS]. Output format: [YouTube CC .srt / burn-in captions / dub script for yt-dub].
+
+Produce a numbered cue list that obeys every rule:
+1. Maximum 2 lines per cue, about 42 characters per line (Latin) or 35 (Devanagari)
+2. Reading speed under about 16 characters per second — if a cue is too dense, split it
+3. Cue length between 1 and 7 seconds; a sentence may span two cues only at punctuation
+4. Split at punctuation or joining words (aur, lekin, toh, magar, &quot;and&quot;, &quot;but&quot;) — never inside a noun phrase or between a verb and its object
+5. No orphan words: never leave a single short word alone on line 2
+6. Keep numbers, product names and tech words exactly as spoken
+7. Sound cues like usic] or [applause] on their own cue, sparingly, only when the sound carries meaning
+
+Mode rules:
+- MODE A: estimate start and end per cue at a natural pace of 2.5-3 words per second, cumulative from 0:00. Label the whole list ESTIMATED.
+- MODE B: clean the transcript first (keep fillers only when meaningful, remove stutters), then build cues with ESTIMATED timing like mode A.
+- MODE C: keep the real timestamps; merge cues shorter than 1 second; split cues longer than 7 seconds or over the line limit; fix punctuation and casing; keep strict time order.
+
+Output, in this order: (1) the numbered cue table (start | end | line 1 | line 2), (2) the same list as a valid SRT block I can save as .srt, (3) a 3-line quality report: total cues, longest cue, and any cue you could not make fit with the reason.</pre></details>
+<div class="box"><h3>When NOT to use</h3><ul><li>Karaoke-style word-level captions (one word highlighted at a time) — that is a motion-graphics job, not a cue list</li><li>Live stream captions — different timing model entirely</li><li>Deciding dub timing — that is yt-dub&#x27;s fit-to-slot pipeline</li><li>Auto-captions as final output — always pass them through MODE C first</li></ul></div><div class="box"><h3>Honest limits</h3><ul><li>Estimated timing (MODE A/B) drifts from the real recording — always regenerate or verify against actual audio before publishing.</li><li>Hinglish and other mixed-language audio confuses speech recognizers: pass the dominant language code to subtitle-gen.sh explicitly and expect to fix spellings where the language switches (timing usually stays right).</li><li>Machine SRT quality depends on audio quality — noise, overlapping speakers and strong accents degrade both text and timestamps; proofread every cue.</li><li>Devanagari shaping breaks in some burn-in pipelines — test one frame with conjunct characters before a full render.</li><li>The rules here are tuned for spoken YouTube content; film-style verbatim subtitling has stricter conventions than this skill covers.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-subtitles/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-translate" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-translate</h2><span class="v">v1.0.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Translate your finished script, title and description into a second language (Hindi, Hinglish, English or a regional language) with a glossary-first, three-pass workflow. Spoken-style output, tech words stay English, kills the robotic &quot;AI-translated&quot; sound.</p>
+  <p class="goal">One finished video becomes a second-language version that sounds like you made it in that language. Four outputs: (1) a terminology glossary you approve, (2) a direct line-by-line translation, (3) a reflection pass that names exactly what sounds translated, (4) a final spoken-style rewrite. Use it to reach a second audience with content you already proven.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 292 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a professional translator and language consultant for Indian YouTube creators. My source script is in &lt;SOURCE_LANGUAGE&gt;. Translate it into &lt;TARGET_LANGUAGE&gt;.
+
+SOURCE SCRIPT:
+[PASTE FULL SCRIPT]
+
+MY CHANNEL: [channel name], niche: [niche], typical viewer: [audience description]. My spoken style: [Hinglish / pure Hindi / English]. Approved glossary from earlier videos (if any): [PASTE GLOSSARY TABLE OR &quot;none yet&quot;].
+
+Run exactly these 4 stages, each under its own heading:
+
+STAGE 1 — GLOSSARY. First give a 2-sentence summary of what my video says. Then a table of up to 15 key terms (topic words, product/app names, channel phrases): columns = Term | Decision (keep English / loanword / translate) | Target form | Why. Then STOP and ask me to confirm or edit the table. Continue only after I reply &quot;approved&quot;.
+
+STAGE 2 — DIRECT. Number every source line. Give a faithful line-by-line translation into &lt;TARGET_LANGUAGE&gt;, no creativity. Keep the line numbers identical to the source.
+
+STAGE 3 — REFLECT. Re-read your stage 2 output line by line. List every line that: sounds written instead of spoken, carries a literal idiom transfer, uses terminology outside the approved glossary, or is over 14 words. For each, name the problem in one short phrase.
+
+STAGE 4 — FINAL. Rewrite the full script in &lt;TARGET_LANGUAGE&gt; as spoken narration: short fragments, natural connectors, idioms adapted to native equivalents, tech words kept English per the glossary. No stage 2 artifacts, no bracketed notes except [emphasis] before stressed words and [short pause] where a breath belongs.
+
+Rules: numbers stay Latin digits. Formality: [aap / tum]. Jokes and wordplay get rewritten to land in &lt;TARGET_LANGUAGE&gt;, never translated literally. At the end, list every place where you changed meaning (not just language) — if the list is empty, say so.</pre></details>
+<div class="box"><h3>When NOT to use</h3><ul><li>Do not use this to re-upload other creators&#x27; videos with new audio — that is content theft, not localization. Translate YOUR content, or content you have written permission to localize.</li><li>Not for legal, medical or financial documents — use a certified human translator.</li><li>Not for comedy whose humor depends on source-language wordplay, unless you accept a rewritten joke as the deliverable.</li><li>Not as an SEO shortcut: translate the meaning first, then do fresh keyword research for the target language.</li></ul></div><div class="box"><h3>Honest limits</h3><ul><li>Quality varies sharply by language pair: English-Hindi/Hinglish is strong; smaller regional pairs need a native-speaker read before publishing.</li><li>The AI cannot judge cultural, religious or political sensitivity — that check is yours.</li><li>STAGE 2 and 3 exist to make STAGE 4 better; skipping the reflection for speed brings back the translated-sounding lines.</li><li>No timing awareness here: fitting a translation to a video timeline is yt-dub&#x27;s job, caption timing is yt-subtitles&#x27; job.</li><li>A translated upload does not inherit the original video&#x27;s reach — treat the second language as a new SEO and retention project.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-translate/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-viral" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-viral</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Find viral video ideas in your niche using outlier analysis, 21 hook formulas and 5-dimension hook scoring. Zero API keys needed.</p>
+  <p class="goal">Give you 10 video ideas for your niche, each with an outlier-ratio estimate and two scored hooks — so you shoot the idea with the highest proof of demand, not the one you &quot;feel&quot; is good.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 203 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube viral strategist for Indian creators.
+My niche: [NICHE/CHANNEL]. Language: [HINDI/ENGLISH/HINGLISH].
+Videos I think are outliers in this niche: [PASTE TITLES + VIEW COUNTS, or &quot;none&quot;]
+
+Give me 10 video ideas. For each idea:
+1. Topic + why demand exists (estimate an outlier ratio: typical views of this topic on similar channels ÷ their channel average; flag estimates &gt;3x as OUTLIER POTENTIAL and say which channel pattern you base it on)
+2. Two hooks, each using a DIFFERENT hook formula from this list of 21:
+   Question | Shock stat | Mistake warning | Before-After | Secret reveal | Challenge | List promise | Time promise (&quot;in X minutes&quot;) | Contrarian | Story open | Result first | Curiosity gap | Fear of loss | Comparison | Tutorial promise | Case study | &quot;Nobody tells you&quot; | Money angle | Speed angle | Confession | Trend-jack
+3. Score each hook 1–10 on: curiosity, stakes, clarity, specificity, speed. Show the table and total /50.
+
+Rules: hooks must be ≤15 words, spoken-style Hindi/English mix if language is Hinglish, no clickbait I can&#x27;t pay off in the video.
+End with: the ONE idea you would shoot first and why (outlier evidence + best hook).</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>Without real view counts from you, outlier ratios are estimates based on the model&#x27;s knowledge — paste real numbers to get real ratios.</li><li>The model cannot browse YouTube live. Recent trends (last 2–4 weeks) are unknown to it unless you paste them.</li><li>A scored hook is a strong hook, not a guaranteed click — the thumbnail does half the work (use yt-visual).</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-viral/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-visual" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-visual</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Generate YouTube thumbnails and animated B-roll as pure SVG code — zero image APIs, zero editors, renders in any browser. Built on the &quot;visuals as code&quot; approach.</p>
+  <p class="goal">Thumbnail-ready SVGs (1280×720) and looping animated B-roll SVGs (1920×1080) that you render in a browser and capture — no Photoshop, no Canva subscription, no image-generation API. The visual IS a code file you own and version-control.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 134 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a visuals-as-code designer. Create SVG code (code, not images) for:
+Topic: [TOPIC]  Thumbnail text: &quot;[MAX 4 WORDS]&quot;  Mood: [BOLD/CLEAN/DRAMATIC/TECHY]  Colors: [HEX LIST or &quot;pick for niche&quot;]
+
+THUMBNAIL rules (1280×720):
+- background: &lt;linearGradient&gt;, 2–3 stops, high contrast
+- one focal &lt;path&gt;/&lt;circle&gt;/&lt;polygon&gt; near x≈800, y≈290 (golden ratio)
+- text: &lt;text&gt; font-family=&quot;sans-serif&quot; font-weight=&quot;900&quot; font-size 110–150px, white fill, paint-order=&quot;stroke&quot; stroke dark for outline
+- keep right 22% clear for the YouTube timestamp
+- under 60 elements total so it stays editable
+
+B-ROLL rules (1920×1080):
+- 3–5 animated shapes using &lt;animateTransform type=&quot;translate|rotate|scale&quot;&gt; and CSS @keyframes
+- 6–12 second infinite loop, slow and calm — never flickering
+- a full-frame dark &lt;rect&gt; (opacity 0.2–0.35) so voiceover text stays readable
+- optional &lt;text&gt; headline if I ask
+
+Output: one complete &lt;svg&gt; code block per file, nothing else between blocks.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>Graphic/geometric style only — no photoreal faces or products. For those: shoot on phone or use an AI image tool, then apply THIS skill&#x27;s text system on top.</li><li>Keep ≤5 animated elements — SVG is not a video editor, complex scenes get heavy.</li><li>Test every thumbnail at 120px wide before publishing; what reads at full size often dies when small.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-visual/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-voice" data-tier="tier-1-free">
+  <div class="chead"><h2>yt-voice</h2><span class="v">v1.1.0</span><span class="pill">Tier 1 · Free</span><span class="pill" style="color:var(--dim)">no API keys — runs in any AI chat</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Make AI narration sound like a real human — humanized Hinglish script, TTS generation settings, FFmpeg audio chain, synced MP4. Fixes robotic, hard-to-understand AI audio.</p>
+  <p class="goal">Take a written script and produce narration people describe as &quot;bhai ye AI voice nahi lag rahi&quot;. Four outputs: (1) humanized script, (2) TTS generation code, (3) FFmpeg chain, (4) final synced MP4.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 145 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as an audio director. Humanize my script and build my TTS + FFmpeg pipeline.
+Script: [PASTE SCRIPT]
+Voice: [MALE/FEMALE], mood: [energetic/conversational/storytelling]
+Engine I will run: [ChatTTS / XTTS v2 / Azure]
+
+Do exactly this:
+1. Rewrite the script: fillers (yaar/matlab/dekho/toh, max 3 per 100 words), fragments ≤12 words, [short pause]/[dramatic pause]/[breath] markers, [emphasis] marks, phonetic spellings for hard English words in Hindi context
+2. Generation code for my engine with: stability 0.4, variance 0.7, speed 1.02, SSML &lt;break time=&quot;500ms&quot;/&gt; at dramatic pauses, &lt;prosody pitch=&quot;+10%&quot;&gt; on questions
+3. The exact FFmpeg chain: de-ess → EQ (300Hz +3dB, 10kHz −4dB) → acompressor 2.5:1 → aecho room tone ~5% → loudnorm -14 LUFS / TP -1.5dB
+4. The mux command to combine tts_final.wav with my video.mp4 (video stream copied, audio AAC 192k)
+
+Give me the humanized script FIRST as plain text I can review before generating audio.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>This skill designs the pipeline; it does not render audio. You need ChatTTS/XTTS v2 installed locally (free) or an Azure account (free tier).</li><li>Always generate 30 seconds first and listen before committing to the full video.</li><li>Hinglish quality varies by engine — test Hindi-heavy and English-heavy sentences separately; feed Hindi-script Devanagari text to Hindi voices, Roman to English voices, and mix at the edit if needed.</li><li>Don&#x27;t stack every trick at once. If it still sounds off, the script (Step 1) is usually the culprit — not the engine.</li></ul></div>
+  <p class="src">source: <code>skills/tier-1-free/yt-voice/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-reference" data-tier="tier-2-transcript">
+  <div class="chead"><h2>yt-reference</h2><span class="v">v1.0.0</span><span class="pill">Tier 2 · Free</span><span class="pill" style="color:var(--dim)">needs a transcript you paste</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Turn any video you love into 2-3 original concepts for YOUR channel — keeps the winning pattern (hook, pacing, structure), changes topic and treatment. Works from the transcript.</p>
+  <p class="goal">Ek winning video dekho, uska pattern seekho, apna version banao. Ye &quot;copy&quot; nahi hai — structure borrowing: jo hook type, pacing aur structure us video ko chalati hai, wahi engine aapke topic par lagana. Fresh idea nahi mil raha? Doosre niche ki winning video aapki idea factory hai.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 215 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube format strategist. Remix a winning video&#x27;s pattern for my channel.
+Reference video: [TITLE], views [N], link [LINK].
+Transcript: [PASTE TRANSCRIPT]
+My channel: niche [NICHE], audience [AUDIENCE], production style [FACE/VOICEOVER/SCREEN RECORDING].
+
+Give me:
+1. PATTERN EXTRACTION — hook type, the structure beats in order, pacing (fast/medium/slow and why), format type. Pattern only, no content details.
+2. WHY IT WORKED — 3 probable reasons, each tied to a specific line or moment in the transcript.
+3. THREE REMIX CONCEPTS — same pattern, my topic. For each: what stays from the pattern, what changes, a new title, thumbnail text (max 4 words), and the first spoken line in Hinglish.
+4. COPY-RISK CHECK — for each concept: what part could look like a clone of the reference, and how the concept avoids it. Structure can match; wording, footage, examples and visuals must be 100% mine.
+5. REALITY CHECK — which concept my production style can actually shoot/produce well, and which one to skip for now.
+6. HANDOFF — pick the strongest concept and write its one-line angle + viewer promise, ready for yt-plan.
+
+Rules: never reuse the reference&#x27;s sentences, examples or footage ideas; remix the ENGINE, not the content. If the reference&#x27;s hook only works for its specific topic, say so instead of forcing it.</pre></details>
+<div class="box"><h3>When NOT to use</h3><ul><li>The reference is in a niche with zero overlap with anything your audience cares about</li><li>You only want the transcript analyzed (use yt-transcript directly — this skill is for building YOUR video)</li></ul></div><div class="box"><h3>Honest limits</h3><ul><li>Free-stack analysis works from transcript + title + description — camera work, thumbnails and visual style are NOT analyzed. Watch the video once yourself for the visual layer.</li><li>Pattern borrowing works; content borrowing is plagiarism. Check the copyright line: koi bhi clip, music ya footage reference video se nahi.</li><li>&quot;Why it worked&quot; is inference from one data point. If your remix underperforms, the pattern was one suspect — log it and test the second concept.</li></ul></div>
+  <p class="src">source: <code>skills/tier-2-transcript/yt-reference/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-transcript" data-tier="tier-2-transcript">
+  <div class="chead"><h2>yt-transcript</h2><span class="v">v1.1.0</span><span class="pill">Tier 2 · Free</span><span class="pill" style="color:var(--dim)">needs a transcript you paste</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Analyze any YouTube video from its transcript — summary, hook teardown, structure map, retention risks, 5 rewrite angles for your channel. Bring your own transcript (paste-in).</p>
+  <p class="goal">Turn any video&#x27;s transcript into intel for YOUR channel: how the video hooks, how it&#x27;s structured, where it risks losing people, and 5 ways to make a better version for your audience.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 103 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube content analyst.
+Video title: [TITLE]  Views: [N]
+Transcript: [PASTE TRANSCRIPT]
+
+Give me:
+1. SUMMARY — 3 lines: main claim, proof used, final payoff
+2. HOOK TEARDOWN — reconstruct the first ~15 seconds, score 1–10 on curiosity, stakes, clarity, specificity, speed, total /50
+3. STRUCTURE MAP — table: section start → job of that section → approximate length
+4. RETENTION RISKS — the 3 most likely drop points and why
+5. FIVE REWRITE ANGLES — same topic, different audience or angle, each titled for my channel
+
+Rules: quotes from the transcript stay verbatim; angles must be different videos, not copies.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>Garbage transcript = garbage analysis. Auto-captions of Hinglish videos often mangle words — skim-fix before pasting.</li><li>Without real retention data, drop-point risks are educated guesses (see yt-retention for real data).</li></ul></div>
+  <p class="src">source: <code>skills/tier-2-transcript/yt-transcript/SKILL.md</code></p>
+</div>
+<div class="card" id="yt-studio" data-tier="tier-3-analytics">
+  <div class="chead"><h2>yt-studio</h2><span class="v">v1.1.0</span><span class="pill">Tier 3 · Free</span><span class="pill" style="color:var(--dim)">uses your own free Google Cloud quota</span><button class="copy" type="button">Copy prompt</button></div>
+  <p class="desc">Read your real channel data through YOUR OWN Google Cloud project — traffic sources, CTR, retention, subscriber sources — and turn it into decisions. Tier 3.</p>
+  <p class="goal">Turn YouTube Studio&#x27;s raw numbers into weekly decisions, using YOUR OWN Google Cloud project. No third-party analytics service sees your data.</p>
+  <details open><summary><span class="arrow">▸</span> Copy-Paste Prompt · 86 words<span class="v" style="margin-left:8px">paste into any AI chat + your content</span></summary>
+<pre>Act as a YouTube data analyst. I&#x27;ll paste raw numbers from YouTube Studio / my API pulls.
+Data: [PASTE]
+Question: [ONE OF THE 13 ANALYSES or &quot;full health check&quot;]
+
+Give me:
+1. What the data says — 3 findings, each tied to a specific number I pasted
+2. What it means — the decision each finding drives (thumbnail remake / format change / schedule shift)
+3. This week&#x27;s ONE metric to move + the move
+
+Rules: no advice without a number behind it; flag assumptions clearly.</pre></details>
+<div class="box"><h3>Honest limits</h3><ul><li>Setup is one-time but real: OAuth screens can intimidate beginners — budget the 15 minutes.</li><li>Analytics API has ~48h delay on some metrics; don&#x27;t panic over yesterday&#x27;s numbers.</li><li>This skill interprets data you provide; it does not pull data by itself (keeps the stack dependency-free).</li></ul></div>
+  <p class="src">source: <code>skills/tier-3-analytics/yt-studio/SKILL.md</code></p>
+</div>
+  </div>
+  <div class="wrap"><p id="nomatch" class="none" style="color:var(--dim);padding:24px 0">No skill matches that search. Try shorter words — e.g. "voice", "srt", "hook".</p></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Skill Library · creator-ai-stack · MIT license · free forever<br>
+    Regenerate: <code>python3 scripts/build-library.py</code> ·
+    <a href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a> ·
+    <a href="index.html">Landing page</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q'),count=document.getElementById('count'),nomatch=document.getElementById('nomatch');
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var filter='all';
+  function apply(){
+    var term=q.value.toLowerCase().trim(),shown=0;
+    cards.forEach(function(c){
+      var okF=(filter==='all'||c.dataset.tier===filter);
+      var okT=!term||c.textContent.toLowerCase().indexOf(term)>-1;
+      var vis=okF&&okT;
+      c.classList.toggle('none',!vis);
+      if(vis)shown++;
+    });
+    count.textContent=shown+(shown===1?' skill':' skills');
+    nomatch.classList.toggle('none',shown!==0);
+  }
+  q.addEventListener('input',apply);
+  [].slice.call(document.querySelectorAll('.tf')).forEach(function(b){
+    b.addEventListener('click',function(){
+      [].slice.call(document.querySelectorAll('.tf')).forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');filter=b.dataset.f;apply();
+    });
+  });
+  function copyText(t,btn){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){ok(btn)},function(){fallback(t,btn)});
+    }else{fallback(t,btn)}
+  }
+  function fallback(t,btn){
+    var ta=document.createElement('textarea');
+    ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');ok(btn)}catch(e){btn.textContent='Select manually'}
+    document.body.removeChild(ta);
+  }
+  function ok(btn){var old=btn.textContent;btn.textContent='Copied ✓';btn.classList.add('ok');
+    setTimeout(function(){btn.textContent=old;btn.classList.remove('ok')},1600)}
+  [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      copyText(btn.closest('.card').querySelector('pre').textContent,btn);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
