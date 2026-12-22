@@ -63,7 +63,7 @@
     <span class="kicker">Video Kaise Banaye</span>
     <h1>40 Ready-Made<br><span>Video Examples</span></h1>
     <p class="sub">Har example ek pura recipe hai — niche, format (Long/Shorts), duration, kaunse skills lagenge, aur ek copy-ready prompt jo pura pipeline chala dega. Ek recipe uthao, prompt copy karo, video banao. Ye page save kar lo — offline bhi waise ka waisa chalta hai.</p>
-    <a class="cta" href="skills.html">Skill Library — 18 free prompts</a>
+    <a class="cta" href="skills.html">Skill Library — 22 free prompts</a>
     <a class="cta ghost" href="index.html">Home</a>
     <a class="cta ghost" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a>
   </div>
@@ -76,12 +76,12 @@
     <p class="lead">Ye hi loop har niche me chalta hai — example badle, process same. Shuruat ke liye 5 skills kaafi hain: viral, plan, script, package, edit — wahi 90% value dete hain.</p>
     <div class="grid steps">
       <div class="card"><span class="stepnum">1</span><b>yt-viral</b><small>Idea + outlier angle + 3 scored hooks. 5 min</small></div>
-      <div class="card"><span class="stepnum">2</span><b>yt-plan</b><small>Hook, structure, retention spikes, b-roll map. 5 min</small></div>
+      <div class="card"><span class="stepnum">2</span><b>yt-research → yt-plan</b><small>Data videos: facts + competitor gap first, phir plan: hook, structure, retention spikes. 10 min</small></div>
       <div class="card"><span class="stepnum">3</span><b>yt-script</b><small>Spoken Hinglish script with [SPIKE] markers. 10 min</small></div>
       <div class="card"><span class="stepnum">4</span><b>yt-voice</b><small>Human-sounding TTS + room-tone chain. 10 min</small></div>
       <div class="card"><span class="stepnum">5</span><b>yt-visual</b><small>SVG thumbnail + animated B-roll, pure code. 10 min</small></div>
       <div class="card"><span class="stepnum">6</span><b>yt-edit · yt-shorts</b><small>Edit checklist + 3 vertical cuts from every video. 15 min</small></div>
-      <div class="card"><span class="stepnum">7</span><b>yt-package · yt-seo · yt-chapters</b><small>Titles, tags, description, validated chapters. 5 min</small></div>
+      <div class="card"><span class="stepnum">7</span><b>yt-qa → yt-package · yt-seo · yt-chapters</b><small>GO/NO-GO gate, phir titles, tags, description, validated chapters. 10 min</small></div>
       <div class="card"><span class="stepnum">8</span><b>yt-subtitles · yt-translate · yt-dub</b><small>Captions + second-language reach. Optional</small></div>
     </div>
     <div class="note">Publish ke baad ka loop: yt-comment (first-hour replies) → yt-retention (48-hour drop diagnosis) → yt-audit (7-day channel review). Guarantee koi nahi deta — packaging aur retention wahi measurable improvements hain.</div>
@@ -94,7 +94,7 @@
     <h2>Pehla video — 10 minute setup</h2>
     <div class="card code" style="margin-top:24px">
       <b>Option A — CLI (recommended)</b>
-      <pre>python3 cli/creator-ai run --idea "aapka topic" --steps viral,plan,script,package</pre>
+      <pre>python3 cli/creator-ai run --idea "aapka topic" --steps viral,research,plan,script,package,qa</pre>
       <small>output/&lt;topic&gt;/RUN.md banata hai — prompt #1 kisi bhi free AI chat me paste karo, answer matching file me save karo, next prompt repeat. Config pehle: cp cli/config.example.yaml config.yaml (niche, channel, language, audience).</small>
       <b>Option B — zero setup, sirf browser</b>
       <pre>skills.html kholo → yt-viral ka Copy-Paste Prompt → &lt;idea&gt; replace karo → paste</pre>
@@ -193,7 +193,7 @@ function buildPrompt(e){
 }
 function drawChips(){
   document.getElementById("niches").innerHTML=NL.map((x,i)=>'<button class="chip'+(i===ni?" on":"")+'" onclick="setN('+i+')">'+esc(x)+'</button>').join("");
-  document.getElementById("fmts").innerHTML=FL.map((x,i)=>'<button class="chip'+(i===fi?" on":"")+'" onclick="setF('+i+')">'+(x==="Long"?"Long-form":x)+'</button>').join("");
+  document.getElementById("fmts").innerHTML=FL.map((x,i)=>'<button class="chip'+(i===fi?" on":"")+ '" onclick="setF('+i+')">'+(x==="Long"?"Long-form":x)+'</button>').join("");
 }
 function setN(i){ni=i;drawChips();render()}
 function setF(i){fi=i;drawChips();render()}
