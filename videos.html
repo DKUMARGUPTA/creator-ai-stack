@@ -193,7 +193,7 @@ function buildPrompt(e){
   "Config — niche: "+e.n+" | audience: Indian YouTube viewers | language: Hinglish (Roman script) | target length: "+e.d;
 }
 function drawChips(){
-  document.getElementById("niches").innerHTML=NL.map((x,i)=>'<button class="chip'+(i===ni?" on":"")+"' onclick='setN("+i+')">'+esc(x)+'</button>').join("");
+  document.getElementById("niches").innerHTML=NL.map((x,i)=>'<button class="chip'+(i===ni?" on":"")+'" onclick="setN('+i+')">'+esc(x)+'</button>').join("");
   document.getElementById("fmts").innerHTML=FL.map((x,i)=>'<button class="chip'+(i===fi?" on":"")+ '" onclick="setF('+i+')">'+(x==="Long"?"Long-form":x)+'</button>').join("");
 }
 function setN(i){ni=i;drawChips();render()}
