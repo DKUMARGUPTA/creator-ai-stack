@@ -236,7 +236,7 @@ __CARDS__
     var term=q.value.toLowerCase().trim(),shown=0;
     cards.forEach(function(c){
       var okF=(filter==='all'||c.dataset.tier===filter);
-      var okT=!term||(c.dataset.search.indexOf(term)>-1);
+      var okT=!term||c.textContent.toLowerCase().indexOf(term)>-1;
       var vis=okF&&okT;
       c.classList.toggle('none',!vis);
       if(vis)shown++;
@@ -289,13 +289,9 @@ def card_html(s, index):
         limits = '<div class="box"><h3>Honest limits</h3><ul>%s</ul></div>' % "".join(
             "<li>%s</li>" % rich(x) for x in s["limits"]
         )
-    search_blob = html.escape(
-        " ".join([s["name"], s["description"], s["goal"], s["prompt"], s["tier"]]).lower(),
-        quote=True,
-    )
     words = len(s["prompt"].split())
     return (
-        '<div class="card" id="%s" data-tier="%s" data-search="%s">\n'
+        '<div class="card" id="%s" data-tier="%s">\n'
         '  <div class="chead"><h2>%s</h2><span class="v">v%s</span>'
         '<span class="pill">%s</span><span class="pill" style="color:var(--dim)">%s</span>'
         '<button class="copy" type="button">Copy prompt</button></div>\n'
@@ -310,7 +306,6 @@ def card_html(s, index):
     ) % (
         s["name"],
         s["tier_dir"],
-        search_blob,
         html.escape(s["name"]),
         html.escape(s["version"]),
         s["tier"],

@@ -14,6 +14,7 @@ All notable changes to creator-ai-stack.
 
 ### Changed
 - `skills.html` regenerated via `scripts/build-library.py`: 22 cards.
+- `build-library.py` output compacted: the per-card `data-search` blob (each card's full content duplicated as an HTML attribute, ~43 KB total) is gone — search now runs on the card's own text via JS `textContent`. Library file 97 KB → 65 KB; identical search behaviour, offline single-file promise unchanged.
 - Landing page (`index.html`): count updated in title, meta description, OG/Twitter tags and both JSON-LD blocks; hero paragraph now names the research brief, QA gate and style playbooks; The-Stack grid gains yt-research / yt-qa / yt-styles cards and pairs yt-transcript with yt-reference (Tier 2).
 - `videos.html`: header CTA count, the 7-step loop now shows yt-research inside step 2 and the yt-qa gate inside step 7, CLI quickstart upgraded to `--steps viral,research,plan,script,package,qa`.
 - README: "The 22 Skills" table (4 new rows), pipeline line and Proven Workflow (yt-research after the idea, yt-qa before packaging, yt-styles as one-time setup, yt-reference lane), `llms.txt` row in the box table, 22-count in the online/offline section.
