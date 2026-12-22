@@ -1,0 +1,48 @@
+# creator-ai-stack
+
+> Free, open-source AI skill stack for YouTube creators — built for Indian creators, works in Hinglish. 22 copy-paste-ready skills run the full YouTube pipeline: viral ideas → research → plan → script → voice → visuals → edit → QA gate → package → SEO → shorts → comments → retention → audit → translation → subtitles → dubbing. 100% self-owned (no forks, no external skill repos), zero API keys to start, MIT licensed, completely free forever — no paid tiers, no paywalls, no contact funnel. Also usable fully offline.
+
+Core facts:
+
+- Author: Deepak Kumar. Repo: https://github.com/DKUMARGUPTA/creator-ai-stack
+- Live site: https://creatorhub-flame.vercel.app (landing page + Skill Library + 40 video examples, all static, no login)
+- License: MIT. Cost: ₹0 for everything, always.
+- Skills are markdown files with a Copy-Paste Prompt each: paste into any AI chat (Claude, ChatGPT, Gemini free tiers) with your topic — no install required.
+- Tiers: Tier 1 (19 skills, zero API keys) · Tier 2 (2 skills, paste-in transcript: yt-transcript, yt-reference) · Tier 3 (1 skill, your own free Google Cloud quota: yt-studio).
+- Zero-dependency CLI: `python3 cli/creator-ai run --idea "topic" --steps viral,research,plan,script,package,qa`
+- Local free tooling: ChatTTS voice setup, SVG thumbnails/B-roll (visuals as code), whisper captions, ffmpeg dubbing.
+- Skill Library (web + offline single file): https://creatorhub-flame.vercel.app/skills.html
+- 40 ready-made video recipes ("Video kaise banaye" guide + niche/format/skill-chain for each): https://creatorhub-flame.vercel.app/videos.html
+- Honest limits: skills are process + prompts, not magic; yt-visual makes graphic/geometric visuals (not photoreal); no view guarantees — packaging and retention are the measurable improvements.
+
+## Skills
+
+- [yt-viral](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-viral): outlier-based viral idea finder, 21 hook formulas, 5-dimension hook scoring
+- [yt-research](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-research): research brief before scripting — data points, audience questions, competitor gap, fact-risk list
+- [yt-plan](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-plan): shoot-ready plan — angle, structure, retention spikes, b-roll list
+- [yt-script](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-script): spoken-style Hinglish scripts that hold retention
+- [yt-voice](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-voice): human-sounding AI voice — humanized script, TTS settings, FFmpeg room-tone chain
+- [yt-visual](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-visual): thumbnails + animated B-roll as pure SVG code
+- [yt-styles](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-styles): 4 channel style playbooks — palette, typography, b-roll, captions, thumbnail language
+- [yt-edit](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-edit): edit brief — cut list, b-roll map, pacing
+- [yt-qa](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-qa): pre-publish GO/NO-GO gate — 10 checks including delivery promise and slideshow risk
+- [yt-package](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-package): titles, thumbnail text, description, tags, end screens
+- [yt-seo](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-seo): keyword research + metadata optimization
+- [yt-chapters](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-chapters): validated chapters (0:00 start, ≥3, each ≥10s)
+- [yt-shorts](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-shorts): long video → 3 looped Shorts scripts
+- [yt-comment](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-comment): comment reply system + pinned comment + community posts
+- [yt-retention](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-retention): retention drop diagnosis + fixes
+- [yt-audit](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-audit): 10-point scored channel audit
+- [yt-translate](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-translate): glossary-first three-pass translation into a second Indian language
+- [yt-subtitles](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-subtitles): broadcast-standard captions (42 chars/line, reading-speed rules)
+- [yt-dub](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-1-free/yt-dub): fit-to-slot dubbing with FFmpeg mix over ducked original
+- [yt-transcript](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-2-transcript/yt-transcript): transcript teardown — hook, structure, retention risks, 5 rewrite angles
+- [yt-reference](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-2-transcript/yt-reference): winning-video remix — keep the pattern, build 2-3 original concepts for your channel
+- [yt-studio](https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/skills/tier-3-analytics/yt-studio): real channel analytics via your own Google Cloud OAuth project
+
+## Optional
+
+- [START_HERE](https://github.com/DKUMARGUPTA/creator-ai-stack/blob/main/START_HERE.md): 10-minute first win guide
+- [Skill Library](https://creatorhub-flame.vercel.app/skills.html): all 22 prompts, searchable, one offline-capable file
+- [Video examples](https://creatorhub-flame.vercel.app/videos.html): 40 ready recipes across 12 niches
+- [Changelog](https://github.com/DKUMARGUPTA/creator-ai-stack/blob/main/CHANGELOG.md): release history
