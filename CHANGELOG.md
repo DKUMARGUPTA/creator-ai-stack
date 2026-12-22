@@ -2,6 +2,19 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.8.1] - 2026-12-22
+
+### Fixed
+- **AI Studio generate no longer hangs ("same jagah atka hua" bug).** The old `generate()` fired a plain `fetch` with no timeout, no progress and no cancel — on a busy free model (GLM 5.3 can take 60-120s) the status line stayed frozen at "AI likh raha hai…" forever, so the page looked broken. Step 4 was rebuilt around streaming:
+  - **Live streaming output (`stream: true`)** — the OpenAI-SSE response is parsed line-by-line into the output box, so text starts appearing in ~10-40s instead of a blank wait; partial SSE lines split across network chunks are buffered until complete; `data:` events, `[DONE]` and non-stream full-JSON responses all handled (graceful fallback for providers that ignore `stream`).
+  - **Hard 180s timeout** via `AbortController` — the request can never stall silently again; on timeout the user gets a plain-language message suggesting a faster `:free` model (Lightning / LFM3).
+  - **Cancel button** — the Generate button flips to "Cancel karo" while running; cancel keeps any partial output (with copy action) instead of throwing it away; accidental double-click cancels are ignored within the first 2 seconds.
+  - **Live elapsed timer** — status shows "12 sec — AI connect ho raha hai…" then "…AI likh raha hai…", plus a 45-second no-token hint pointing at the Cancel button and a different model. Mid-stream `error` events map to the same plain-language error table as HTTP errors.
+- Preset dropdown renamed to tool-style labels a non-technical user recognizes (Script Writer / Idea Generator / Title + Description + Tags Generator / Thumbnail Designer / Voice-over Writer / Content Planner / Custom).
+
+### Verified
+- Rebuilt inline JS passes `node --check`; SSE parser simulation tested against 4 cases (normal stream with awkward chunk splits, mid-stream error event, non-stream full-JSON fallback, JSON token split across chunks) — all pass; OpenRouter models API re-verified live on 2026-12-22: all 9 curated `:free` IDs still valid (14 `:free` models total); `access-control-allow-origin: *` confirmed on the chat-completions endpoint; zero CDN / phone-number / hardcoded-key residue re-checked.
+
 ## [1.8.0] - 2026-12-22
 
 ### Added
