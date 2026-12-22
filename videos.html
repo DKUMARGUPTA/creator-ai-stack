@@ -64,6 +64,7 @@
     <h1>40 Ready-Made<br><span>Video Examples</span></h1>
     <p class="sub">Har example ek pura recipe hai — niche, format (Long/Shorts), duration, kaunse skills lagenge, aur ek copy-ready prompt jo pura pipeline chala dega. Ek recipe uthao, prompt copy karo, video banao. Ye page save kar lo — offline bhi waise ka waisa chalta hai.</p>
     <a class="cta" href="skills.html">Skill Library — 22 free prompts</a>
+    <a class="cta ghost" href="ai.html">Free AI APIs</a>
     <a class="cta ghost" href="index.html">Home</a>
     <a class="cta ghost" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a>
   </div>
@@ -125,7 +126,7 @@
 </section>
 
 <footer>
-  <div class="wrap">creator-ai-stack · MIT license · 100% free · <a href="index.html">Home</a> · <a href="skills.html">Skill Library</a> · <a href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a></div>
+  <div class="wrap">creator-ai-stack · MIT license · 100% free · <a href="index.html">Home</a> · <a href="skills.html">Skill Library</a> · <a href="ai.html">Free AI APIs</a> · <a href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a></div>
 </footer>
 
 <script>
@@ -192,7 +193,7 @@ function buildPrompt(e){
   "Config — niche: "+e.n+" | audience: Indian YouTube viewers | language: Hinglish (Roman script) | target length: "+e.d;
 }
 function drawChips(){
-  document.getElementById("niches").innerHTML=NL.map((x,i)=>'<button class="chip'+(i===ni?" on":"")+'" onclick="setN('+i+')">'+esc(x)+'</button>').join("");
+  document.getElementById("niches").innerHTML=NL.map((x,i)=>'<button class="chip'+(i===ni?" on":"")+"\" onclick=\"setN("+i+')">'+esc(x)+'</button>').join("");
   document.getElementById("fmts").innerHTML=FL.map((x,i)=>'<button class="chip'+(i===fi?" on":"")+ '" onclick="setF('+i+')">'+(x==="Long"?"Long-form":x)+'</button>').join("");
 }
 function setN(i){ni=i;drawChips();render()}
