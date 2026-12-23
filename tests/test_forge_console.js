@@ -134,6 +134,24 @@ const { chromium } = require("/home/z/.npm-global/lib/node_modules/playwright");
   await page.waitForTimeout(250);
   await page.screenshot({ path: "/tmp/render/forge-console.png" });
 
+  // 15. hardening round (2026-12-23): hook scorer, echo sanitizer, worker tick, live title, bar sync
+  await page.reload({ waitUntil: "load" });
+  t("hook scorer: statistic formula scores", await page.evaluate(() => vfHookScore("97% log ye galti karte hain aur 6 mahine me sab badal jata hai").score >= 20));
+  t("hook scorer: intro-style penalized", await page.evaluate(() => vfHookScore("Dosto, aaj hum baat karenge earbuds ke bare me").score <= 5));
+  t("hook scorer: short flagged", await page.evaluate(() => vfHookScore("hi").short === true));
+  t("stripEcho: fence + label + echo", await page.evaluate(() => stripEcho("```html\nx\n```") === "x" && stripEcho("Assistant: b") === "b" && stripEcho("You are the engine. c") === "c"));
+  t("ocParseJSON: echo-wrapped JSON", await page.evaluate(() => { const j = ocParseJSON('thinking {"title":"X","scenes":[{"narration":"kuch line yahan","img":"b"}]} done'); return j && j.scenes.length === 1; }));
+  t("worker tick created (background-safe)", await page.evaluate(() => new Promise((res) => { const w = vfWorkerTick(30, () => { w.terminate(); res(true); }); if (!w) res(false); setTimeout(() => res(false), 2000); })));
+  await page.evaluate(() => ocOpen(3));
+  await page.evaluate(() => ocSet(46, "Step 3/4 — scene 2/3 ki AI image ban rahi hai…"));
+  t("ocSet mirrors to console bar + title", await page.evaluate(() => document.getElementById("ocbar2").style.width === "46%" && document.getElementById("ocpct").textContent === "46%" && document.title.includes("46%")));
+  await page.evaluate(() => ocDone());
+  t("done: tab title shows ready", await page.evaluate(() => document.title.includes("Video ready")));
+  t("pipeline table is horizontally scrollable (no 375px overflow)", await page.$eval("table", (el) => getComputedStyle(el).overflowX === "auto"));
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForTimeout(200);
+  t("no page-level h-overflow at 375px", await page.evaluate(() => document.documentElement.scrollWidth <= 375));
+
   console.log("page errors: " + (errors.length ? "\n" + errors.join("\n") : "none"));
   if (errors.length) process.exitCode = 1;
   await browser.close();

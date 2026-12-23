@@ -176,6 +176,10 @@
   .ocw .barwrap i{display:block;height:100%;width:0%;border-radius:99px;background:var(--grad);transition:width .45s;position:relative}
   .ocw .barwrap i::after{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(115deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%);background-size:220% 100%;animation:ocshine 1.4s linear infinite}
   @keyframes ocshine{0%{background-position:120% 0}100%{background-position:-120% 0}}
+  .ocw.fin .barwrap i{background:linear-gradient(115deg,#3ddc97,#56ccf2)}
+  .ocw.fin .barwrap i::after{display:none}
+  .ocw.fail .barwrap i{background:linear-gradient(115deg,#ff8a8a,#fbbf24)}
+  .ocw.fail .barwrap i::after{display:none}
   .ocw .pct{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10.5px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);letter-spacing:.5px}
   .ocw .now{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:14px;color:var(--txt);font-weight:600;line-height:1.5}
   .ocw .spin{width:15px;height:15px;border-radius:50%;border:2.5px solid rgba(255,180,84,.25);border-top-color:var(--acc);animation:ocspin .8s linear infinite;flex:none}
@@ -227,7 +231,7 @@
   #mpt code{font-family:var(--mono);background:rgba(255,255,255,.06);border-radius:5px;padding:1px 6px;font-size:12.5px}
 
   /* table, details, pre */
-  table{width:100%;border-collapse:separate;border-spacing:0;margin-top:24px;font-size:14px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin-top:24px;font-size:14px;background:var(--surface2);border:1px solid var(--line);border-radius:14px}
   th,td{border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top}
   tr:last-child td{border-bottom:none}
   th{background:rgba(255,255,255,.04);color:var(--txt);font-size:13px;letter-spacing:.4px;text-transform:uppercase}
@@ -299,6 +303,7 @@
         <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Key sirf aapke browser me</span>
         <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Streaming output — live likhta hai</span>
         <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EK CLICK video — script + voice + file</span>
+        <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Hook scorer + background-safe recording</span>
         <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zero-key image generator</span>
       </div>
       <div class="ctas">
@@ -540,7 +545,7 @@
           <div class="row">
             <button class="btn go" id="ocbtn" onclick="oneClick()">🎬 EK CLICK me video banao</button>
           </div>
-          <div class="stat-line" id="ocstat">Ready — topic likho aur button dabao. Poora video ~3-6 minute me banta hai; chalte waqt neeche <b>Forge Live console</b> me har scene ka progress, timer aur live log dikhega.</div>
+          <div class="stat-line" id="ocstat">Ready — topic likho aur button dabao. Poora video ~3-6 minute me banta hai; chalte waqt neeche <b>Forge Live console</b> me har scene ka progress, timer, ETA aur live log dikhega — tab switch karo to browser tab ke title me live % dikhega (background me recording safe hai).</div>
           <div id="ocbar" style="display:none;height:8px;border-radius:99px;background:rgba(151,168,205,.16);margin-top:12px;overflow:hidden"><i id="ocbari" style="display:block;height:100%;width:0%;background:linear-gradient(115deg,#ffc46a,#ff8a4c 48%,#ff5e62);border-radius:99px;transition:width .4s"></i></div>
         </div>
         <details class="adv" id="fmanual" style="margin-top:16px">
@@ -820,13 +825,15 @@ var LIVE=false;
 function loadLive(manual){
   var st=document.getElementById("mstat");
   if(manual)st.textContent="Live list la raha hoon…";
-  fetch(OR_BASE+"/models").then(function(r){return r.json()}).then(function(d){
+  var _c=new AbortController();var _to=setTimeout(function(){ctrlAbort(_c)},15000);
+  fetch(OR_BASE+"/models",{signal:_c.signal}).then(function(r){clearTimeout(_to);return r.json()}).then(function(d){
     var fr=(d.data||[]).filter(function(m){return m.id.slice(-5)===":free"&&m.id.charAt(0)!=="~"});
     if(!fr.length)throw new Error("empty");
     var list=fr.map(function(m){return {id:m.id,label:(m.name||m.id).replace(" (free)",""),ctx:m.context_length}}).sort(function(a,b){return (b.ctx||0)-(a.ctx||0)});
     fillModels(list);LIVE=true;
     st.textContent="Live list aayi — "+fr.length+" :free models (abhi OpenRouter se).";
   }).catch(function(){
+    clearTimeout(_to);
     if(manual)st.textContent="Live list fail hui (offline ya busy) — default verified list use ho rahi hai.";
   });
 }
@@ -842,8 +849,10 @@ function keyStat(){
 function saveKeyUI(){
   var k=cleanKey(document.getElementById("skey").value),st=document.getElementById("keystat");
   if(!k){st.textContent="Pehle key paste karo — input khali hai.";st.className="stat-line warn";return}
+  var _bEl=document.getElementById("sbase");
+  var _isOR=((_bEl&&_bEl.value.trim())||OR_BASE).indexOf("openrouter.ai")>=0;
   if(k.indexOf("sk-or-")!==0){
-    st.textContent="Ye OpenRouter key jaisa nahi lag raha (wo sk-or-v1-… se shuru hoti hai). Doosri provider ki key hai? Wo upar Studio ke Advanced base URL se hi chalegi. OpenRouter free key chahiye to Step 1 me diya link se banao — verify ka result abhi dikhega.";
+    st.textContent=_isOR?"Ye OpenRouter key jaisa nahi lag raha (wo sk-or-v1-… se shuru hoti hai). Doosri provider ki key hai? Wo upar Studio ke Advanced base URL se hi chalegi. OpenRouter free key chahiye to Step 1 me diya link se banao — verify ka result abhi dikhega.":"Ye OpenRouter pattern (sk-or-v1-…) me nahi hai — par Advanced me doosre provider ka Base URL set hai, to shayad wahi provider ki key hai (Groq gsk_…, Z.ai …). Generate karke confirm ho jayega.";
     st.className="stat-line warn";
   }else{
     st.textContent="Key save ho gayi — OpenRouter se verify kar raha hoon…";st.className="stat-line ok";
@@ -860,6 +869,11 @@ function clearKeyUI(){
 function ctrlAbort(c){try{c.abort()}catch(e){}}
 function verifyKey(k){
   var st=document.getElementById("keystat");
+  var _b=document.getElementById("sbase");
+  var _base=((_b&&_b.value.trim())||OR_BASE).replace(/\/+$/,"");
+  if(_base.indexOf("openrouter.ai")<0){
+    st.textContent="Key save ho gayi — custom provider Base URL ("+_base+") set hai. Doosre providers ka verify button nahi hota — 'Generate karo' dabake confirm kar lo.";st.className="stat-line ok";return;
+  }
   var c=new AbortController();var to=setTimeout(function(){ctrlAbort(c)},15000);
   fetch(OR_BASE+"/key",{headers:{Authorization:"Bearer "+k},signal:c.signal}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(res){
     clearTimeout(to);
@@ -940,6 +954,14 @@ function mapErr(s,em){
   if(s===400)return "Request me problem hai — mostly purana model ID. Live list refresh karo aur doosra :free model chuno."+extra;
   if(s>=500)return "OpenRouter ya server busy hai — 1-2 minute baad try karo. Doosra model bhi chal sakta hai."+extra;
   return "Generate nahi hua (HTTP "+s+")."+extra;
+}
+/* output sanitizer — model ke echo/instruction-remnants hatao */
+function stripEcho(t){
+  var s=String(t||"");
+  s=s.replace(/^\s*```[a-z]*\s*/i,"").replace(/```\s*$/,"");
+  s=s.replace(/^\s*(assistant|output|response|answer|AI)\s*[:：]\s*/i,"");
+  s=s.replace(/^\s*(you are|you're)\b[^.\n]{0,140}[.:]\s*/i,"");
+  return s.trim();
 }
 var GEN=null,GENT0=0;
 function stopGen(why){if(GEN){GEN._why=why||"user";try{GEN.abort()}catch(e){}}}
@@ -1025,8 +1047,12 @@ function generate(){
       var txt=(ch&&ch.content&&String(ch.content).trim())||(ch&&ch.reasoning&&String(ch.reasoning).trim())||"";
       if(txt){acc=txt;out.textContent=txt;out.style.display="block"}
     }
-    if(acc){done();out.style.display="block";act.style.display="flex";
-      st.textContent="Ho gaya — "+secs+" sec. Output live likha gaya, neeche hai — Copy dabao. Pasand nahi? Doosra model chun ke dobara try karo.";st.className="stat-line ok";
+    if(acc){done();
+      var fin=stripEcho(acc);if(fin&&fin!==acc){acc=fin;out.textContent=fin}
+      out.style.display="block";act.style.display="flex";
+      st.textContent="Ho gaya — "+secs+" sec. Output live likha gaya, neeche hai — Copy dabao. Pasand nahi? Doosra model chun ke dobara try karo.";
+      if(pid==="script"){var _fl=acc.split("\n").map(function(x){return x.trim()}).filter(function(x){return x.length>10})[0]||"";if(_fl)st.textContent+=" · 🎯 Hook check: "+vfHookMsg(_fl)}
+      st.className="stat-line ok";
       return}
     done();st.textContent="Model ne khali jawab bheja — Step 2 me doosra :free model chuno aur dobara Generate dabao.";st.className="stat-line err";
   })
@@ -1036,11 +1062,17 @@ function generate(){
     done();
     if(acc){ /* partial output survived */
       out.style.display="block";act.style.display="flex";
-      st.textContent=(ctrl._why==="timeout"?"3 minute ho gaye — AI ruk gaya":"Aapne cancel kiya — "+secs+" sec")+". Itna likha ban gaya tha (neeche) — Copy kar sakte ho, ya doosre model se dobara Generate karo.";st.className="stat-line warn";
+      var _why=(ctrl._why==="timeout"?"3 minute ho gaye — AI ruk gaya":(ctrl._why==="user"?"Aapne cancel kiya":"Network beech me toot gaya"))+" — "+secs+" sec";
+      st.textContent=_why+". Itna likha ban gaya tha (neeche) — Copy kar sakte ho, ya doosre model se dobara Generate karo.";st.className="stat-line warn";
       return}
     if(e&&e.http){st.textContent=mapErr(e.http,e.msg);st.className="stat-line err";return}
     if(ctrl._why==="timeout"){st.textContent="3 minute me jawab nahi aaya — free model bahut busy tha. Step 2 me doosra :free model chuno (Lightning ya LFM3 fast hote hain) aur dobara try karo.";st.className="stat-line err";return}
     if(ctrl._why==="user"){st.textContent="Aapne cancel kar diya — kuch bhi generate nahi hua. Dobara try karo.";st.className="stat-line";return}
+    if(!generate._lastRetry||Date.now()-generate._lastRetry>30000){
+      generate._lastRetry=Date.now();
+      st.textContent="Network glitch mila — 2.5 sec me ek baar automatic retry kar raha hoon…";st.className="stat-line warn";
+      setTimeout(function(){try{generate()}catch(e2){}},2500);return;
+    }
     diagFail(base,key,e);
   });
 }
@@ -1119,6 +1151,7 @@ function forgeDraw(ctx,img,caption,idx,prog,w2,h2,tot){
 }
 function forgeFinish(msg,cls){
   FORGE=null;
+  vfTitleReset();
   var btn=document.getElementById("fbtn");btn.textContent="Video banao";btn.classList.add("go");
   var st=document.getElementById("fstat");st.textContent=msg;st.className="stat-line "+(cls||"ok");
 }
@@ -1178,17 +1211,22 @@ async function forge(){
   rec.start(500);
   var total=scenes.length*secs*1000,t0=Date.now()+(ms?1500:0),lastS=-1;
   await new Promise(function(res){
-    (function loop(){
-      var el=Date.now()-t0;
-      if(FORGE.cancel||el>=total){res();return}
-      if(el<0){forgeDraw(ctx,imgs[0],scenes[0],0,0,w,h,scenes.length);requestAnimationFrame(loop);return}
-      var si=Math.min(scenes.length-1,Math.floor(el/(secs*1000)));
-      var prog=(el%(secs*1000))/(secs*1000);
-      forgeDraw(ctx,imgs[si],scenes[si],si,prog,w,h,scenes.length);
-      var s=Math.ceil((total-el)/1000);
-      if(s!==lastS){lastS=s;st.textContent="Recording… "+s+" sec baaki — preview dekho"+(ms?", apni voice bolo!":".")}
-      requestAnimationFrame(loop);
-    })();
+    var fin=false,wk=null;
+    function step(){
+      if(fin)return;
+      try{
+        var el=Date.now()-t0;
+        if(FORGE.cancel||el>=total){fin=true;if(wk){try{wk.terminate()}catch(e2){}wk=null}res();return}
+        if(el<0){forgeDraw(ctx,imgs[0],scenes[0],0,0,w,h,scenes.length);return}
+        var si=Math.min(scenes.length-1,Math.floor(el/(secs*1000)));
+        var prog=(el%(secs*1000))/(secs*1000);
+        forgeDraw(ctx,imgs[si],scenes[si],si,prog,w,h,scenes.length);
+        var s=Math.ceil((total-el)/1000);
+        if(s!==lastS){lastS=s;st.textContent="Recording… "+s+" sec baaki — preview dekho"+(ms?", apni voice bolo!":".");vfTitle(Math.round(100*el/total),"Recording… "+s+" sec baaki")}
+      }catch(e3){fin=true;if(wk){try{wk.terminate()}catch(e4){}wk=null}res()}
+    }
+    wk=vfWorkerTick(33,step); /* background-tab safe recording */
+    if(!wk){(function loop(){step();if(!fin)requestAnimationFrame(loop)})()}
   });
   await new Promise(function(res){setTimeout(res,350)});
   try{rec.stop()}catch(e){}
@@ -1204,7 +1242,7 @@ async function forge(){
   var row=document.createElement("div");row.style.cssText="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap";
   var a=document.createElement("a");a.href=url;a.download="creator-ai-video-"+Date.now()+"."+ext;a.className="btn go";a.textContent="Download video (."+ext+")";
   row.appendChild(a);box.appendChild(row);
-  forgeFinish("Ho gaya! "+scenes.length+" scenes · "+Math.round(total/1000)+" sec · ."+ext+" file (YouTube direct upload hota hai)."+(miss?" "+miss+" scene pe image nahi bani thi — gradient dikha.":"")+" Pasand nahi? Script badlo aur dobara banao — har baar fresh images aati hain.","ok");
+  forgeFinish("Ho gaya! "+scenes.length+" scenes · "+Math.round(total/1000)+" sec · ."+ext+" file (YouTube direct upload hota hai)."+(miss?" "+miss+" scene pe image nahi bani thi — gradient dikha.":"")+" 🎯 Hook (S1): "+vfHookMsg(scenes[0])+". Pasand nahi? Script badlo aur dobara banao — har baar fresh images aati hain.","ok");
 }
 
 /* ---------- One-Click Video: topic → script → images → voice → file ---------- */
@@ -1216,13 +1254,15 @@ var OC_LAST=null,EL_STORE="cas_el_key";
 function ocGetEl(){try{return cleanKey(localStorage.getItem(EL_STORE)||"")}catch(e){return ""}}
 function ocPutEl(v){try{localStorage.setItem(EL_STORE,v)}catch(e){}}
 function ocSet(pct,msg,cls){
+  OCUI.lastMsg=msg||"";
   var st=document.getElementById("ocstat"),bar=document.getElementById("ocbar"),fill=document.getElementById("ocbari");
   if(st){st.textContent=msg;st.className="stat-line "+(cls||"")}
   if(bar){bar.style.display=pct==null?"none":"block";fill.style.width=(pct==null?0:Math.round(pct))+"%"}
+  if(pct!=null)ocPct(pct); /* console ka bada bar + ETA ab har phase me live update hote hain */
 }
 function ocBtnReset(){var b=document.getElementById("ocbtn");if(b){b.textContent="🎬 EK CLICK me video banao";b.classList.add("go")}}
 /* ---------- forge live console ---------- */
-var OCUI={t0:0,timer:null,tipTimer:null,tipI:-1};
+var OCUI={t0:0,timer:null,tipTimer:null,tipI:-1,etaHint:null,etaFixed:null,sceneT:[],imgT:[],imgAvg:0,lastMsg:""};
 var OC_TIPS=[
   "AI image me exact text weak hota hai — thumbnail ka text baad me kisi editor me overlay karo (Skill Library ka yt-visual dekho).",
   "Pehle 3 second ka hook sabse zyada important hai — script ka pehla scene wahi hona chahiye jo viewer ko rok de.",
@@ -1233,9 +1273,54 @@ var OC_TIPS=[
   "Video banne ke baad use khud 1 baar dekho — narration ka pace natural lagna chahiye, warna Manual mode me edit karke dobara banao.",
   "Har scene ki image 10-30 sec leti hai — isliye poora video ~3-6 minute. Tab band mat karo, file ready hote hi Download button milega.",
   "End me hamesha CTA — subscribe + ek comment question. Skill Library ka yt-script ready format deta hai.",
-  "Recording ke dauran ye tab open rakhna zaroori hai — browser background me canvas se frames draw karta hai.",
-  "Free TTS proxy down mila? Voice mode 'Meri mic voice' 100% reliable hai — recording ke waqt script padho, aur ye content original bhi banta hai."
+  "Recording ke dauran tab switch bhi chalega — frames background me bhi bante hain, aur progress ab browser tab ke title me (%) dikhta hai.",
+  "Free TTS proxy down mila? Voice mode 'Meri mic voice' 100% reliable hai — recording ke waqt script padho, aur ye content original bhi banta hai.",
+  "Scene 1 ka Hook check console me score dikhata hai (0-50) — number, sawaal ya warning wali opening retention badhati hai; 'aaj hum baat karenge' type intro sabse weak hota hai."
 ];
+/* ---------- forge helpers: live tab-title status + background-safe recording (worker tick) + hook scorer (yt-script ka regex port) ---------- */
+var VF_TITLE0=(document.title||"AI Studio");
+function vfTitleReset(){try{document.title=VF_TITLE0}catch(e){}}
+function vfTitle(pct,msg){
+  try{
+    if(pct==null){vfTitleReset();return}
+    var lab=String(msg||"").split("—")[0].replace(/…$/,"").trim().slice(0,44)||"Video Forge";
+    document.title=Math.round(pct)+"% · "+lab;
+  }catch(e){}
+}
+function vfWorkerTick(ms,cb){
+  try{
+    var src="var t=null;onmessage=function(e){if(e.data&&e.data.go){if(!t)t=setInterval(function(){postMessage(1)},"+ms+')}else{if(t)clearInterval(t);close()}}';
+    var u=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));
+    var wk=new Worker(u);wk.onmessage=function(){cb()};wk.onerror=function(){};
+    wk.postMessage({go:1});return wk;
+  }catch(e){return null}
+}
+var HOOK_RULES=[
+  {n:"Statistic",r:/\b\d+(\.\d+)?\s?%|\b\d+ (out of|in) \d+\b|\b\d{1,3}(,\d{3})+\b/},
+  {n:"Mistake",r:/\b(galti|mistake|galat|wrong|bhool|error|bachke|avoid)\b/i},
+  {n:"Time Claim",r:/\b\d+ ?(din|days|minutes|seconds|month|months|week|weeks|hafte|ghante|hours|mahine|min|sec)\b/i},
+  {n:"Big Number",r:/\b(lakh|crore|hazar|thousand|million|billion)\b|\b\d+k\b/i},
+  {n:"Direct Address",r:/\b(aap|aapke|aapki|tum|tumhara|tumhari|you|your)\b/i},
+  {n:"Curiosity Gap",r:/\?|\b(sach|truth|reality|asli|koi nahi batata|secret|nobody|raaz)\b/i},
+  {n:"Warning",r:/\b(ruk jao|stop|dhyan|warning|khabardar|pehle ye|wait|before you)\b/i},
+  {n:"Proof/Result",r:/\b(tested|tried|result|proof|experience|explain|maine khud)\b/i},
+  {n:"Comparison",r:/\b(best|worst|sabse|number 1|no\.? ?1|top \d+|versus|cheap(est)?)\b|\bvs\b/i},
+  {n:"Goal/Challenge",r:/\b(challenge|target|goal|sapna|dream|banane ka tarika)\b/i}
+];
+function vfHookScore(t){
+  t=String(t||"").trim();
+  if(t.length<20)return{score:0,hits:[],short:true};
+  var hits=[];
+  for(var i=0;i<HOOK_RULES.length;i++)if(HOOK_RULES[i].r.test(t))hits.push(HOOK_RULES[i].n);
+  var score=Math.min(50,hits.length*10+(/\d/.test(t)?5:0)+(t.length>45?3:0));
+  if(/^(namaste|hello|hi guys|sabko namaskar|dosto, aaj hum|aaj hum baat karenge)\b/i.test(t))score=Math.max(0,score-12);
+  return{score:score,hits:hits,short:false};
+}
+function vfHookMsg(t){
+  var s=vfHookScore(t);
+  if(s.short)return"scene chhota hai — hook 20+ characters ka hona chahiye";
+  return s.score+"/50"+(s.hits.length?" ("+s.hits.slice(0,3).join(" + ")+")":" — koi classic hook formula match nahi hua; number ya sawaal jodo");
+}
 function ocFmt(ms){var s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+":"+String(s%60).replace(/^(\d)$/,"0$1")}
 function ocChip(i,st){var c=document.getElementById("occh"+i);if(c)c.className="chip"+(st?" "+st:"")}
 function ocLog(msg,cls){
@@ -1278,8 +1363,11 @@ function ocTick(){var el=document.getElementById("ocel");if(el)el.textContent=oc
 function ocETA(p){
   var e=document.getElementById("oceta");if(!e)return;
   if(p>=100){e.textContent="ho gaya ✓";return}
-  if(p<=6){e.textContent="~3-6 min baaki";return}
-  var rem=(Date.now()-OCUI.t0)*(100-p)/Math.max(p,1);
+  var rem=null;
+  if(OCUI.etaFixed!=null)rem=OCUI.etaFixed;
+  else if(OCUI.etaHint!=null)rem=Math.max(5000,OCUI.etaHint*1000);
+  else if(p>6)rem=(Date.now()-OCUI.t0)*(100-p)/Math.max(p,1);
+  if(rem==null){e.textContent="~3-6 min baaki";return}
   if(rem<45000){e.textContent="~1 min se kam baaki";return}
   e.textContent="~"+ocFmt(rem)+" baaki";
 }
@@ -1294,6 +1382,7 @@ function ocPct(p){
   p=Math.max(0,Math.min(100,p));
   if(b)b.style.width=p+"%";
   if(t)t.textContent=Math.round(p)+"%";
+  vfTitle(p,OCUI.lastMsg);
   ocETA(p);
 }
 function ocNow(m){var e=document.getElementById("ocnow");if(e)e.textContent=m}
@@ -1301,6 +1390,8 @@ function ocOpen(n){
   var w=document.getElementById("ocw");if(!w)return;
   w.hidden=false;w.classList.remove("fin","fail");
   OCUI.t0=Date.now();OCUI.tipI=-1;
+  OCUI.etaHint=null;OCUI.etaFixed=null;OCUI.sceneT=[];OCUI.imgT=[];OCUI.imgAvg=0;OCUI.lastMsg="";
+  vfTitleReset();
   ocChip(0,"");ocChip(1,"");ocChip(2,"");ocChip(3,"");
   document.getElementById("ocbar2").style.width="0%";
   document.getElementById("ocpct").textContent="0%";
@@ -1323,9 +1414,11 @@ function ocDone(){
   ocTick();ocETA(100);
   ocChip(0,"done");ocChip(1,"done");ocChip(2,"done");ocChip(3,"done");
   ocPct(100);ocNow("Video ready — upar preview aur Download button dekho. Pasand aayi? Doosra topic likhke turant next banao.");
+  try{document.title="✅ Video ready — Video Forge"}catch(e){}
 }
 function ocFail(msg){
   ocConsoleStop();
+  vfTitleReset();
   var w=document.getElementById("ocw");if(w){w.classList.add("fail");w.classList.remove("fin")}
   ocNow(msg||"Ruk gaya.");
 }
@@ -1412,8 +1505,10 @@ function ocLLMScript(topic,lang,n){
     .then(function(d){
       clearTimeout(to);
       var ch=d&&d.choices&&d.choices[0]&&d.choices[0].message;
-      var txt=((ch&&ch.content)||"")+((ch&&ch.reasoning)?"\n"+ch.reasoning:"");
-      res(ocParseJSON(txt));
+      var txt=(ch&&ch.content)||"";
+      var j=ocParseJSON(txt); /* echo fix: pehle content se JSON nikaalo — reasoning field sirf last-resort */
+      if(!j&&ch&&ch.reasoning)j=ocParseJSON(String(ch.reasoning));
+      res(j);
     }).catch(function(){clearTimeout(to);res(null)});
   });
 }
@@ -1563,6 +1658,7 @@ async function oneClick(){
   else{script=ocTemplate(topic,lang,n);ocSet(9,"AI script nahi ban payi (key nahi ya busy) — DEMO template script use ho rahi hai: ye sirf structure dikhata hai, isme ASLI facts/naam/keematein NAHI hain. Upload se pehle Manual mode me apna content jodo, ya free OpenRouter key (2 min, openrouter.ai/keys) daal ke dobara banao.","warn");ocChip(0,"warn");ocLog("⚠ DEMO script: AI key nahi thi — built-in template lines use hui (sirf demo structure, asli facts nahi). Free key 2 min me: openrouter.ai/keys","warn")}
   var narrs=script.scenes.map(function(s){return s.narration});
   var speaks=script.scenes.map(function(s){return (s.tts&&String(s.tts).trim())||s.narration});
+  ocLog("🎯 Hook check (scene 1): "+vfHookMsg(narrs[0]||"")+" — scene 1 hi 3-second hook hai");
   /* step 2: voice */
   var actx=null,audios=[],micTrack=null;
   if(vmode==="mic"){
@@ -1591,7 +1687,11 @@ async function oneClick(){
       ocSet(12+Math.round(28*(i/narrs.length)),"Step 2/4 — voice ban rahi hai (scene "+(i+1)+"/"+narrs.length+")…"+(elkey?" (ElevenLabs key mila)":" (free Google TTS — Hindi voice, 10-20 sec per scene)"));
       ocNow("Voice synth chal raha hai — scene "+(i+1)+"/"+narrs.length+" ("+(elkey?"ElevenLabs HD":"free Google TTS, Hindi voice")+")…");
       ocLog("🎙️ Scene "+(i+1)+" ki voice ban rahi hai…");
+      var _tv=Date.now();
       var r=await ocSceneAudio(actx,speaks[i],elkey,acs,lang);
+      OCUI.sceneT.push(Math.max(.5,(Date.now()-_tv)/1000));
+      var _va=OCUI.sceneT.reduce(function(x,y){return x+y},0)/OCUI.sceneT.length;
+      OCUI.etaHint=Math.max(10,(narrs.length-i-1)*_va+script.scenes.length*(OCUI.imgAvg||20)+narrs.length*6);
       audios.push(r);
       if(r){okv++;if(!voiceSrc)voiceSrc=r.src;ocBadge(i,"🎙");ocLog("✓ Scene "+(i+1)+" voice ready ("+r.src+")","ok")}
       else{ocLog("⚠ Scene "+(i+1)+" voice fail — ye scene captions ke saath silent chalega","warn")}
@@ -1615,13 +1715,14 @@ async function oneClick(){
     ocNow("Aapki photos load ho rahi hain…");
     for(var fu=0;fu<nup;fu++){
       if(FORGE.cancel){ocFinishCancel();return}
+      ocSet(40+Math.round(3*(fu+1)/Math.max(nup,1)),"Aapki photos load ho rahi hain ("+(fu+1)+"/"+nup+")…");
       ups[fu]=await new Promise(function(res){
         var fr=new FileReader();
         fr.onload=function(){var iv=new Image();iv.onload=function(){res(iv)};iv.onerror=function(){res(null)};iv.src=fr.result};
         fr.onerror=function(){res(null)};
         fr.readAsDataURL(fin.files[fu]);
       });
-      if(ups[fu])ocLog("✓ Photo "+(fu+1)+" load ho gayi (Scene "+(fu+1)+" pe lagegi)","ok");
+      if(ups[fu]){ocLog("✓ Photo "+(fu+1)+" load ho gayi (Scene "+(fu+1)+" pe lagegi)","ok");ocBadge(fu,"📸")}
       else ocLog("⚠ Photo "+(fu+1)+" load nahi hui — Scene "+(fu+1)+" pe AI image use hogi","warn");
     }
   }
@@ -1641,13 +1742,18 @@ async function oneClick(){
       var ip=((sc.img?sc.img+", ":"")+document.getElementById("fstyle").value);
       im=await forgeLoadImg(ocImgURL(ip,i2,size),45000);
       if(!im){ocLog("Pehli koshish ruk gayi — dobara try kar rahe hain…","warn");im=await forgeLoadImg(ocImgURL(ip,i2,size),45000)}
-      if(im){ocThumb(i2,im);ocCell(i2,"done");ocLog("✓ Scene "+(i2+1)+" image aa gayi ("+((Date.now()-_timg)/1000).toFixed(1)+"s) — thumbnail console me dekho","ok")}
+      var _ti=Math.max(.5,(Date.now()-_timg)/1000);
+      OCUI.imgT.push(_ti);
+      OCUI.imgAvg=OCUI.imgT.reduce(function(x,y){return x+y},0)/OCUI.imgT.length;
+      OCUI.etaHint=Math.max(8,(script.scenes.length-i2-1)*OCUI.imgAvg+8);
+      if(im){ocThumb(i2,im);ocCell(i2,"done");ocBadge(i2,_ti.toFixed(1)+"s");ocLog("✓ Scene "+(i2+1)+" image aa gayi ("+_ti.toFixed(1)+"s) — thumbnail console me dekho","ok")}
       else{ocCell(i2,"fail");miss++;ocLog("⚠ Scene "+(i2+1)+" image nahi bani — video me gradient background dikhega","warn")}
     }
     imgs.push(im);
   }
   if(FORGE.cancel){ocFinishCancel();return}
   /* step 4: compose + record */
+  OCUI.etaHint=null;OCUI.etaFixed=null;
   ocSet(82,"Step 4/4 — compose + recording shuru…");
   ocChip(3,"on");ocNow("Scenes ko video me joda ja raha hai — captions, zoom, voice track mix…");ocLog("🎞️ Compose shuru — "+script.scenes.length+" scenes ko ek video me jod rahe hain…");
   var dst=null,hasAudio=false;
@@ -1711,19 +1817,24 @@ async function oneClick(){
   for(var q=0;q<durs.length;q++){cum.push(cc);cc+=durs[q]}
   var totalMs=cc*1000,lastP=-1;
   await new Promise(function(res){
-    (function loop(){
-      var el=Date.now()-t0;
-      if(FORGE.cancel||el>=totalMs){res();return}
-      if(el<0){forgeDraw(ctx,imgs[0],narrs[0],0,0,w,h,script.scenes.length);if(script.title)ocDrawTitle(ctx,script.title,w,h);requestAnimationFrame(loop);return}
-      var es=el/1000;
-      var si=0;while(si<cum.length-1&&es>=cum[si+1])si++;
-      var prog=(es-cum[si])/durs[si];
-      forgeDraw(ctx,imgs[si],narrs[si],si,prog,w,h,script.scenes.length);
-      if(si===0&&es<1.8&&script.title)ocDrawTitle(ctx,script.title,w,h);
-      var p=82+Math.round(16*es*1000/totalMs);
-      if(p!==lastP){lastP=p;var rsec=Math.ceil((totalMs-el)/1000);ocSet(p,"Recording… "+rsec+" sec baaki — preview dekho, tab open rakho.");ocPct(p);ocNow("Record ho raha hai — "+rsec+" sec baaki. "+(vmode==="mic"?"Apni narration bolte raho! ":"")+"Preview live chal raha hai, dekhte raho!")}
-      requestAnimationFrame(loop);
-    })();
+    var fin=false,wk=null;
+    function step(){
+      if(fin)return;
+      try{
+        var el=Date.now()-t0;
+        if(FORGE.cancel||el>=totalMs){fin=true;if(wk){try{wk.terminate()}catch(e2){}wk=null}res();return}
+        if(el<0){forgeDraw(ctx,imgs[0],narrs[0],0,0,w,h,script.scenes.length);if(script.title)ocDrawTitle(ctx,script.title,w,h);return}
+        var es=el/1000;
+        var si=0;while(si<cum.length-1&&es>=cum[si+1])si++;
+        var prog=(es-cum[si])/durs[si];
+        forgeDraw(ctx,imgs[si],narrs[si],si,prog,w,h,script.scenes.length);
+        if(si===0&&es<1.8&&script.title)ocDrawTitle(ctx,script.title,w,h);
+        var p=82+Math.round(16*es*1000/totalMs);
+        if(p!==lastP){lastP=p;var rsec=Math.ceil((totalMs-el)/1000);OCUI.etaFixed=rsec*1000;ocSet(p,"Recording… "+rsec+" sec baaki — tab switch bhi chalega, title me % dikhta hai.");ocPct(p);ocNow("Record ho raha hai — "+rsec+" sec baaki. "+(vmode==="mic"?"Apni narration bolte raho! ":"")+"Preview live chal raha hai, dekhte raho!")}
+      }catch(e3){fin=true;if(wk){try{wk.terminate()}catch(e4){}wk=null}res()}
+    }
+    wk=vfWorkerTick(33,step); /* background-tab safe: worker tick rAF freeze ko bypass karta hai — tab switch me bhi frames bante rahenge */
+    if(!wk){(function loop(){step();if(!fin)requestAnimationFrame(loop)})()}
   });
   await new Promise(function(r){setTimeout(r,350)});
   try{rec.stop()}catch(e){}

@@ -2,6 +2,31 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.9.2] - 2026-12-23
+
+### Hardening round — AI Studio P0 fixes + Video Forge background-safe engine
+
+Research base: reverse-engineered [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) (progress-phase model, per-scene timing, provider-retry patterns) and [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) (21-hook formula scorer, hook-first script rules). Both MIT. Everything re-implemented from scratch in vanilla JS for the browser — no code copied.
+
+### Added (ai.html)
+- **Hook scorer (`vfHookScore`) — yt-script ka browser port.** 10 classic hook formulas (Statistic, Mistake, Time Claim, Big Number, Direct Address, Curiosity Gap, Warning, Proof/Result, Comparison, Goal/Challenge) matched by regex on scene 1 / first output line; 0-50 score with an intro-style penalty ("dosto, aaj hum baat karenge" type openings = dead hook). Surfaces in three places: Forge Live console log after the script lands ("🎯 Hook check (scene 1): 38/50 (Statistic + Time Claim)"), AI Studio's Script Writer stat line after generate, and the manual-forge finish message.
+- **Live tab-title status.** Browser tab shows `46% · Step 3/4 — Video Forge` through every phase, `✅ Video ready — Video Forge` on completion; original title restored on fail/cancel. Users can switch tabs and still track the run.
+- **Adaptive per-scene ETA.** The console ETA no longer uses the naive elapsed-ratio formula: voice and image loops record completed-scene durations (`OCUI.sceneT` / `OCUI.imgT`), then ETA = remaining scenes × running average (+ fixed record tail); recording phase shows the exact countdown (`OCUI.etaFixed`).
+- **Per-scene time badges.** Every AI-image cell shows its fetch duration in seconds (e.g. `14.2s`), uploaded photos get a 📸 badge; photo loading now also moves the progress bar.
+
+### Fixed (ai.html)
+- **Background-tab recording freeze — the big one.** Both recording loops (One-Click and manual forge) were `requestAnimationFrame`-driven; switching tabs froze canvas frames while the scheduled WebAudio track kept playing → frozen video / desync. Both loops now run on a **Blob-URL Web Worker tick** (`vfWorkerTick`, 33 ms — worker timers are not background-throttled) with an rAF fallback for browsers that block blob workers. Tab switch mid-recording is now safe, and the tips/notes copy was updated to say so.
+- **Console progress bar was dead for ~90% of the pipeline.** `ocSet()` only updated the thin inline bar; the big console bar + % + ETA only moved during the record phase. `ocSet(pct,…)` now mirrors into `ocPct()` so Script/Voice/Images phases drive the console bar, % label, tab title and ETA live.
+- **One-Click LLM prompt-echo bug.** `ocLLMScript()` appended the model's `reasoning` field to the content before JSON parsing — reasoning models' chain-of-thought (with echoed prompt fragments) poisoned `ocParseJSON`'s brace extraction and pushed good scripts to the DEMO-template fallback. Content is parsed first now; `reasoning` is only consulted as a last resort.
+- **Studio output echo.** `stripEcho()` sanitizes the final streamed output: strips wrapping code fences, leading `Assistant:/Output:` labels and "You are …" instruction echoes before the Copy-able box is finalized.
+- **Custom-provider keys mis-verified.** Saving a Groq/Z.ai key with an Advanced Base URL still ran OpenRouter's `/key` verify → scary "key ACCEPT NAHI KI" error for a valid key. `verifyKey()` now checks the configured base: non-OpenRouter bases skip `/key` and tell the user to confirm via Generate; `saveKeyUI()`'s sk-or- warning also adapts.
+- **Network glitch = dead run.** A transient fetch failure in Studio generate went straight to the diagnostic message. Now one automatic retry after 2.5 s (30 s cooldown), and the mid-stream drop message no longer claims "Aapne cancel kiya" when the network actually broke ("Network beech me toot gaya").
+- **Live model list could hang forever** — `/models` fetch now has a 15 s AbortController like every other call.
+- **Page-level horizontal overflow at 375 px.** The Video Mapping table (430 px wide) pushed the whole page sideways on phones. Tables are now `display:block; overflow-x:auto` — they scroll inside their own box instead.
+
+### Verified
+- Headless-Chrome suite (`tests/test_forge_console.js`) extended to 47 asserts, all green, zero page errors: the original 37 plus hook-scorer scoring/penalty/short-flag, stripEcho (fence/label/echo), echo-wrapped JSON parse, blob-worker tick creation, ocSet→console-bar/title mirroring, done-title, table scrollability and the 375 px no-overflow check. Unit-tested `vfHookScore`/`stripEcho`/`ocParseJSON` in Node as well.
+
 ## [1.9.1] - 2026-12-23
 
 ### Added
