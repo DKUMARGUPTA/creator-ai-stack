@@ -1705,7 +1705,7 @@ async function oneClick(){
   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
   var stopped=new Promise(function(res){rec.onstop=res});
   rec.start(500);
-  ocLog("🔴 Recording live — "+Math.round(cc)+" sec ka video, preview right side me dekho!");
+  ocLog("🔴 Recording live — "+Math.round(durs.reduce(function(x,y){return x+y},0))+" sec ka video, preview right side me dekho!");
   var t0=hasAudio?Date.now()+Math.round((startAt-actx.currentTime)*1000):Date.now();
   var cum=[],cc=0;
   for(var q=0;q<durs.length;q++){cum.push(cc);cc+=durs[q]}
