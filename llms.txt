@@ -12,7 +12,7 @@ Core facts:
 - Zero-dependency CLI: `python3 cli/creator-ai run --idea "topic" --steps viral,research,plan,script,package,qa`
 - Local free tooling: ChatTTS voice setup, SVG thumbnails/B-roll (visuals as code), whisper captions, ffmpeg dubbing.
 - Skill Library (web + offline single file): https://creatorhub-flame.vercel.app/skills.html
-- AI Studio (generate scripts/ideas/SEO/voice/plans on the site with a free OpenRouter key — streaming output, key stays in browser; plus zero-signup image generator and 15 verified free AI APIs): https://creatorhub-flame.vercel.app/ai.html
+- AI Studio (generate scripts/ideas/SEO/voice/plans on the site with a free OpenRouter key — streaming output, key verified on save and stays in browser, live failure diagnosis; plus Video Forge: in-browser video FILE generator — script scenes → AI images → captions + mic voice → downloadable WebM/MP4; plus MoneyPrinterTurbo full-automation guide, zero-signup image generator and 15 verified free AI APIs): https://creatorhub-flame.vercel.app/ai.html
 - 40 ready-made video recipes ("Video kaise banaye" guide + niche/format/skill-chain for each): https://creatorhub-flame.vercel.app/videos.html
 - Honest limits: skills are process + prompts, not magic; yt-visual makes graphic/geometric visuals (not photoreal); no view guarantees — packaging and retention are the measurable improvements.
 

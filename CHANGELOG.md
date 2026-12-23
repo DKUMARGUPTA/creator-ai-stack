@@ -2,6 +2,27 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.9.0] - 2026-12-22
+
+### Fixed
+- **THE "Network fail hua (internet chalu hai)" bug — root cause found and killed.** The v1.8.1 streaming parser called `dec.decode(v, …)` on the whole reader result object instead of `v.value` — every response (even a perfectly successful one) threw `TypeError: Failed to execute 'decode' on 'TextDecoder'` on the first chunk, landed in the generic catch and showed "Network fail hua — internet check karo" while the internet (and the model!) were fine. One word (`v.value`) was the entire bug. Reproduced in a real headless-Chrome session before and after the fix: SSE chunks now stream into the output box, and a 401 lands on the precise "Key galat" message instead of the fake network error.
+- **Failure diagnosis replaces dead-end errors.** When a generate still fails at the network level, the new `diagFail()` engine runs a live self-test and reports the actual cause in Hinglish: wrong provider Base URL in Advanced (with a one-click "Abhi reset karo" button — Z.ai/Groq bases block browser calls, which looks exactly like "network fail"), key invalid per OpenRouter's own `/key` endpoint, or a genuine ad-blocker/VPN/antivirus block of `openrouter.ai` (with a 3-step fix list). The raw browser error text is surfaced for real debugging.
+
+### Added
+- **Key verification on save.** "Key save karo" now pings OpenRouter's `/key` endpoint and answers immediately: "Key VERIFIED hai — Free tier active — ~50 requests/din" or "OpenRouter ne key ACCEPT NAHI ki (reason) — fresh copy karo". Non-OpenRouter keys (not starting `sk-or-`) get a warning instead of a silent later failure. Paste hygiene: `cleanKey()` strips surrounding quotes, backticks, commas, periods and a leading `Bearer ` from copied keys.
+- **Video Forge (`#forge` on `ai.html`) — the site now generates actual video files, in the browser.** "output bas prompt milta hai, video generate nahi karta" answered head-on:
+  - Each line of the scenes textarea = one scene (1-12). "AI Studio output se laao" imports a generated script (timestamps/`[SPIKE]` stripped, short lines filtered). Styles: Cinematic / Bold thumbnail / Flat illustration / Product shot; formats: Shorts 9:16 (720×1280), 16:9 (1280×720), square 1:1 (1080×1080); 3-6 s per scene.
+  - Per scene, a Pollinations image (no key, `crossOrigin=anonymous` — verified `access-control-allow-origin: *`) is generated with one retry; a failed image degrades to a gradient background instead of hanging.
+  - The recording pipeline is fully client-side: canvas render loop with Ken Burns zoom + alternating pan, caption overlay (word-wrapped, 3 lines max, scene counter chip), `canvas.captureStream(30)` + `MediaRecorder` (VP9/opus → VP8 → MP4 fallback with matching file extension), optional **mic voice-over** mixed into the same recording via WebAudio; 1.5 s speak-first lead-in when the mic is on. Output: inline preview + one-click download (`.webm`/`.mp4`), YouTube-uploadable.
+  - Verified end-to-end in headless Chrome: 1-scene 3-s render → 793 KB VP9 720×1280 WebM, full `ffmpeg` decode pass, 90 packets at 30 fps, EBML/WebM magic bytes confirmed.
+- **MoneyPrinterTurbo section (`#mpt` in the API store + Video Mapping row + Quickstart entry).** harry0703/MoneyPrinterTurbo — the free open-source full-video automation app (topic → script via your existing OpenRouter key → free Pexels/Pixabay stock footage → free Edge TTS voice-over → subtitles + music → HD MP4 in 9:16/16:9/1:1) — documented with the three zero-drama ways to run it: Desktop app download, Google Colab, or `pip install mpt` → `mpt webui` (Python 3.11+), with honest limits (4-8 GB RAM, stock-footage key, 10-15 min first setup) and the browser-only alternative (Video Forge) linked.
+
+### Changed
+- "14 :free models" hero stat corrected to the re-verified live count (12 on 2026-12-22) with the source note updated; AI Studio Step 4 now states explicitly that the Studio generates TEXT (scripts/ideas/SEO) and points to Video Forge for video files — closing the "I asked for a video and got text" expectation gap.
+
+### Verified
+- `ai.html` inline JS passes `node --check`; headless-Chrome live session tests all green: page loads with zero console errors, streaming stub test ("Namaste dosto! Ye streaming test hai." assembled from 2 SSE chunks), real 401 → "Key galat … Server ne kaha: User not found.", diagFail key-invalid path, Video Forge full render + valid WebM, zero-key image generator still works, `forgeFromStudio()` empty-output guard works; OpenRouter `/key` endpoint confirmed live (401 + CORS on bad key); Pollinations image CORS confirmed. Zero CDN / zero phone-number / zero hardcoded keys.
+
 ## [1.8.1] - 2026-12-22
 
 ### Fixed

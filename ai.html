@@ -136,15 +136,16 @@
   <div class="wrap">
     <span class="kicker">AI Studio + Free AI APIs</span>
     <h1>Apni free AI team —<br><span>key paste karo, kaam turant</span></h1>
-    <p class="sub">Aapne jo <b>OpenRouter key</b> generate ki hai, wo ab isi page par kaam karti hai — neeche <b>AI Studio</b> me paste karo aur video script, 10 viral ideas, SEO pack, voice-over script — sab yahin generate karo. <b>Koi coding nahi, koi terminal nahi</b> — 4 steps, bas. Key nahi hai? 2 minute me free ban jati hai (guide andar hai). Plus: bina key wala image generator aur 15 verified free APIs.</p>
+    <p class="sub">Aapne jo <b>OpenRouter key</b> generate ki hai, wo ab isi page par kaam karti hai — neeche <b>AI Studio</b> me paste karo aur video script, 10 viral ideas, SEO pack, voice-over script — sab yahin generate karo. <b>Koi coding nahi, koi terminal nahi</b> — 4 steps, bas. Key nahi hai? 2 minute me free ban jati hai (guide andar hai). Plus: <b>Video Forge</b> — browser me hi asli <b>video file</b> banata hai (script → AI images → Short/Long video, download ready), aur bina key wala image generator + 15 verified free APIs.</p>
     <div class="stats">
       <div class="stat"><b>142</b>verified free services</div>
       <div class="stat"><b>851</b>$0 model endpoints</div>
-      <div class="stat"><b>14</b>:free models — live verified</div>
+      <div class="stat"><b>12</b>:free models — live verified aaj</div>
       <div class="stat"><b>₹0</b>forever · no paywall</div>
     </div>
     <div class="ctas">
       <a class="cta" href="#studio">AI Studio kholo — key paste karo</a>
+      <a class="cta" href="#forge">Video banao — browser me hi</a>
       <a class="cta ghost" href="#instant">Bina key — image banao</a>
       <a class="cta ghost" href="#apis">15 Free APIs dekho</a>
       <a class="cta ghost" href="index.html">Home</a>
@@ -230,7 +231,7 @@
           <button class="btn go" onclick="copyOut(this)">Copy output</button>
           <button class="btn" onclick="generate()">Dobara — model badal ke try karo</button>
         </div>
-        <p class="tiny">Generate dabate hi output <b>live likhta dikhega</b> (streaming) — pehla text 10-40 sec me aata hai. Zyada der kuch na aaye to <b>Cancel</b> dabao aur Step 2 me doosra :free model chuno — ya wahi model dobara try karo. Output aage kahan jayega: script copy karke <a href="skills.html">Skill Library</a> ke yt-script prompt ke saath polish karo, ya <a href="videos.html">Video Examples</a> ka recipe prompt paste karke pura pipeline chalao. Duration script me chahiye to idea me likh do — e.g. "8-10 minute ka video".</p>
+        <p class="tiny">Generate dabate hi output <b>live likhta dikhega</b> (streaming) — pehla text 10-40 sec me aata hai. Zyada der kuch na aaye to <b>Cancel</b> dabao aur Step 2 me doosra :free model chuno — ya wahi model dobara try karo. Output aage kahan jayega: script copy karke <a href="skills.html">Skill Library</a> ke yt-script prompt ke saath polish karo, ya <a href="videos.html">Video Examples</a> ka recipe prompt paste karke pura pipeline chalao. Duration script me chahiye to idea me likh do — e.g. "8-10 minute ka video". <b>Yaad rakho: AI Studio TEXT banata hai</b> (script, ideas, SEO pack) — asli <b>video file</b> ke liye neeche <a href="#forge">Video Forge</a> kholo.</p>
       </div>
     </div>
 
@@ -284,6 +285,55 @@
   </div>
 </section>
 
+<section id="forge" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">Video Forge</span>
+    <h2>Video FILE banao — browser me hi, script se Short tak</h2>
+    <p class="note">Ye asli video file banata hai (YouTube/Shorts dono accept karte hain): <b>har line = ek scene</b>, har scene ki AI image (Pollinations — bina key) + caption overlay + slow zoom motion + aapki mic voice (optional). Koi install nahi, koi server nahi — recording aapke browser me hoti hai. Poora automation (stock video clips + TTS voice + HD MP4) chahiye to neeche <a href="#mpt">MoneyPrinterTurbo</a> dekho.</p>
+    <div class="gen">
+      <div class="card">
+        <b>1 — Script scenes likho (ek line = ek scene)</b>
+        <textarea id="fscript" placeholder="Har line ek scene banegi. e.g.
+Dosto aaj batata hoon 2000 ke andar best earbuds
+Pehle battery life dekhte hain — 40 ghante ka claim
+Ye 3 earbuds India me sabse zyada bikte hain
+Antim verdict — paisa vasool kaun hai" aria-label="Video scenes"></textarea>
+        <div class="row">
+          <button class="btn" onclick="forgeFromStudio()">AI Studio output se laao</button>
+          <span class="tiny" style="margin:0">(ya khud likho — 1 se 12 lines)</span>
+        </div>
+        <b>2 — Style, format, voice</b>
+        <div class="row">
+          <select id="faspect" style="max-width:280px">
+            <option value="720x1280">Shorts 9:16 — 720x1280</option>
+            <option value="1280x720">Landscape 16:9 — 1280x720</option>
+            <option value="1080x1080">Square 1:1 — 1080x1080</option>
+          </select>
+          <select id="fstyle" style="max-width:280px">
+            <option value="cinematic b-roll still, dramatic lighting, film look">Cinematic look</option>
+            <option value="bright YouTube thumbnail style, bold colors, high contrast">Bold thumbnail look</option>
+            <option value="flat vector illustration, minimal, clean, orange and teal">Flat illustration</option>
+            <option value="realistic product photography, studio lighting">Product shot</option>
+          </select>
+        </div>
+        <div class="row">
+          <label style="font-size:13px;color:var(--dim)">Har scene: <select id="fdur" style="width:auto;margin-top:0;display:inline-block"><option>3</option><option selected>4</option><option>5</option><option>6</option></select> sec</label>
+          <label style="font-size:13px;color:var(--dim)"><input type="checkbox" id="fmic" style="width:auto;margin-top:0;display:inline-block"> Mic voice bhi record karo</label>
+        </div>
+        <div class="row">
+          <button class="btn go" id="fbtn" onclick="forge()">Video banao</button>
+          <span class="stat-line" id="fstat" style="margin-top:0">Ready — scenes likho aur dabao.</span>
+        </div>
+        <p class="tiny">Mic checkbox pe tick kiya to browser permission maangega (sirf pehli baar). Recording live preview me dikhegi — usi waqt apni narration bolo. Video ready hote hi neeche preview + Download button. 12 scenes × 4 sec = ~48 second ka Short.</p>
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:center">
+        <div id="fbox" style="width:100%;text-align:center"><span style="color:var(--dim);font-size:14px">Video preview yahan aayegi<br>9:16 · 16:9 · 1:1 — jo select kiya</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Honest limits: ye slideshow-style video hai (AI images + zoom motion + captions + aapki voice) — real video footage nahi. File WebM format me aati hai (YouTube/Shorts direct upload; MP4 converter ki zaroorat Instagram/TikTok pe ho sakti hai). Har scene ki image 10-30 sec leti hai — 12 scenes me 3-5 minute. Offline me ye section nahi chalega. Page https se khula ho tabhi mic chalega.</p>
+  </div>
+</section>
+
 <section id="apis" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <span class="kicker">Free API Store</span>
@@ -301,6 +351,16 @@
     </div>
     <div id="grid"></div>
     <p class="note" id="cnt" style="margin-top:14px"></p>
+    <div class="card" id="mpt" style="margin-top:18px">
+      <span class="pill free">100% open source</span><span class="pill noc">Laptop / Colab — asli MP4</span><b>MoneyPrinterTurbo — poora video automation ek tool me</b>
+      <div class="what">Topic likho, ye khud: script banata hai (apni <b>OpenRouter key wahi chalti hai</b>), <a href="https://www.pexels.com/api/" target="_blank" rel="noopener">Pexels</a>/<a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener">Pixabay</a> se <b>free stock video footage</b> laata hai, <b>Edge TTS</b> se free voice-over lagata hai (koi API key nahi), subtitles + background music khud jodta hai, aur final <b>HD MP4</b> (9:16 / 16:9 / 1:1) export karta hai. 3 tarike: <b>Desktop app</b> download (sabse aasan) · <b>Google Colab</b> (kuch install nahi) · Python 3.11+ pe <code>pip install mpt</code> → <code>mpt webui</code>.</div>
+      <div class="lim">Honest limits: laptop pe chalta hai (4-8GB RAM better; GPU zaroori nahi); stock footage ke liye free Pexels/Pixabay key chahiye; script ke liye koi bhi LLM provider (OpenRouter free chalega); pehli baar setup 10-15 minute. Browser-only video chahiye to upar <a href="#forge">Video Forge</a> — zero install.</div>
+      <div class="acts">
+        <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a href="https://github.com/harry0703/MoneyPrinterTurbo/releases/latest" target="_blank" rel="noopener">Desktop app download ↗</a>
+        <a href="https://colab.research.google.com/github/harry0703/MoneyPrinterTurbo/blob/main/docs/MoneyPrinterTurbo.ipynb" target="_blank" rel="noopener">Colab me chalao ↗</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -315,6 +375,7 @@
       <tr><td><b>Thumbnail concept + text</b></td><td>AI Studio ka Thumbnail preset · Gemini · GLM Flash</td><td>yt-package · yt-visual</td></tr>
       <tr><td><b>Thumbnail / B-roll images</b></td><td>Pollinations (no key, upar) · Gemini image · Flux (Vercel GW)</td><td>yt-visual</td></tr>
       <tr><td><b>AI video clips (t2v / i2v)</b></td><td>WAN 3.0 · Kling · Veo 3.1 fast — Vercel GW credits</td><td>yt-visual (photoreal: limits padho)</td></tr>
+      <tr><td><b>Poora video ek jagah (script se file tak)</b></td><td><b>Video Forge</b> (browser, upar — zero install) · <b>MoneyPrinterTurbo</b> (laptop/Colab — stock footage + TTS voice + MP4)</td><td>yt-viral → yt-script → yt-voice → yt-visual</td></tr>
       <tr><td><b>Voice / narration</b></td><td>AI Studio ka Voice-over preset → TTS · Local TTS (stack, offline) · ElevenLabs · Cartesia</td><td>yt-voice</td></tr>
       <tr><td><b>Captions / subtitles</b></td><td>Stack whisper (offline) · AssemblyAI · Deepgram</td><td>yt-subtitles</td></tr>
       <tr><td><b>Dub + translate</b></td><td>AI Studio (Translate wala custom prompt) + koi bhi TTS</td><td>yt-translate → yt-dub</td></tr>
@@ -341,6 +402,7 @@
     <div class="row"><button class="btn" onclick="copycurl(this)">Copy curl example</button></div>
     </details>
     <details><summary>API key nahi chahiye — sirf chat se kaam chahiye?</summary><p style="color:var(--dim);margin-top:8px">Skill Library kholo → kisi bhi skill ka Copy-Paste Prompt copy karo → Gemini ya kisi bhi free AI chat me paste karo. Zero setup. API keys automation aur is Studio ke liye hain.</p></details>
+    <details><summary>Video FILE banani hai — Short ya Long?</summary><p style="color:var(--dim);margin-top:8px">Do free raste: <b>Video Forge</b> (#forge, upar) — browser me script → AI images → video, zero install, 5 minute. Ya <b>MoneyPrinterTurbo</b> — laptop app / Colab, topic se poora MP4: script + stock video footage + free Edge TTS voice + subtitles + music. Details <a href="#mpt">#apis section</a> ke end me.</p></details>
   </div>
 </section>
 
@@ -352,7 +414,7 @@
       <span class="pill free">Verified data</span><b>KhairallahA/awesome-free-ai (MIT)</b>
       <p class="what" style="color:var(--dim);font-size:14px;margin-top:6px">Is page ke peeche <a href="https://github.com/KhairallahA/awesome-free-ai" target="_blank" rel="noopener">awesome-free-ai</a> ka verified dataset hai: 142 free services, 94 free LLM APIs aur 851 model endpoints — har free-claim <b>2026-12-15</b> ko provider ke apne pricing page se cross-checked. Humne usi dataset se video-banane ke liye best 15 picks chune, Hinglish guide banayi aur apne skills se map kiya. Full list chahiye to unka README kholo.</p>
     </div>
-    <details><summary>Studio ke model IDs kahan se aaye?</summary><p style="color:var(--dim);margin-top:8px">AI Studio ke default :free model IDs <b>2026-12-22 ko OpenRouter ke public models API se live verify</b> kiye gaye the (14 :free models mile the). Free list roz thodi badalti hai — isliye Studio me <b>Live list refresh</b> button hai jo abhi ki list seedha OpenRouter se laata hai. Card pe likhe model IDs reference hain, guarantee nahi.</p></details>
+    <details><summary>Studio ke model IDs kahan se aaye?</summary><p style="color:var(--dim);margin-top:8px">AI Studio ke default :free model IDs <b>2026-12-22 ko OpenRouter ke public models API se live verify</b> kiye gaye the (pehli baar 14 the, ab 12 — list har hafte badalti hai). Free list roz thodi badalti hai — isliye Studio me <b>Live list refresh</b> button hai jo abhi ki list seedha OpenRouter se laata hai. Card pe likhe model IDs reference hain, guarantee nahi.</p></details>
     <details><summary>Free tiers badal sakte hain — verify kar lo</summary><p style="color:var(--dim);margin-top:8px">Providers apne free plans kabhi bhi badal sakte hain. Har card pe <b>proof</b> link diya hai — provider ka apna pricing page. Use se pehle ek baar check kar lo. One-time credits ("trial") khatam ho sakte hain; "Always free" tier permanently chalte hain par rate-limited hote hain.</p></details>
     <details><summary>Offline kya chalega, kya nahi?</summary><p style="color:var(--dim);margin-top:8px">Ye page save karke offline khol sakte ho (Ctrl+S) — poora data, filters aur copy buttons bina internet ke chalenge. AI calls khud obviously internet maangti hain. 100% offline kaam ke liye: Offline wale cards (Ollama/LM Studio) + stack ka local pipeline — TTS, captions, thumbnails sab bina internet.</p></details>
     <details><summary>Kya ye sach me sab free hai — catch kya hai?</summary><p style="color:var(--dim);margin-top:8px">Catch rate limits hain, paisa nahi: free tiers per-day/per-minute caps rakhte hain (har card pe likha hai). Free-tier traffic se providers models improve karte hain (Gemini me likha hai) — sensitive data chat me mat daalo. Video-gen credits mehenge hote hain ($5/month se kuch clips hi banti hain) — clips ke liye flash/turbo variants use karo.</p></details>
@@ -446,13 +508,14 @@ function copylink(btn){copyText(imgUrl(),btn)}
 var OR_BASE="https://openrouter.ai/api/v1";
 var K_STORE="cas_or_key", M_STORE="cas_or_model";
 var MEMK="";
-function getK(){try{return localStorage.getItem(K_STORE)||MEMK}catch(e){return MEMK}}
+function cleanKey(v){return String(v||"").trim().replace(/^Bearer\s+/i,"").replace(/^["'`]+|["'`,.]+$/g,"")}
+function getK(){try{return cleanKey(localStorage.getItem(K_STORE)||MEMK)}catch(e){return cleanKey(MEMK)}}
 function putK(v){MEMK=v;try{localStorage.setItem(K_STORE,v);return true}catch(e){return false}}
 function delK(){MEMK="";try{localStorage.removeItem(K_STORE)}catch(e){}}
 function getM(){try{return localStorage.getItem(M_STORE)||""}catch(e){return ""}}
 function putM(v){try{localStorage.setItem(M_STORE,v)}catch(e){}}
 
-/* default curated list — live-verified against OpenRouter public models API on 2026-12-22 (14 :free models) */
+/* default curated list — live-verified against OpenRouter public models API, re-checked 2026-12-22 (live list me 12 :free the; niche ke 9 sab live hain) */
 var DEF_MODELS=[
   {id:"z-ai/glm-5.3:free",label:"Z.ai GLM 5.3 — best default, Hinglish strong",ctx:1048576},
   {id:"google/gemma-4-31b-it:free",label:"Google Gemma 4 31B (multimodal)",ctx:262144},
@@ -494,16 +557,81 @@ function keyStat(){
   else{st.textContent="Key abhi save nahi hai — paste karke Save dabao.";st.className="stat-line"}
 }
 function saveKeyUI(){
-  var k=document.getElementById("skey").value.trim(),st=document.getElementById("keystat");
+  var k=cleanKey(document.getElementById("skey").value),st=document.getElementById("keystat");
   if(!k){st.textContent="Pehle key paste karo — input khali hai.";st.className="stat-line warn";return}
+  if(k.indexOf("sk-or-")!==0){
+    st.textContent="Ye OpenRouter key jaisa nahi lag raha (wo sk-or-v1-… se shuru hoti hai). Doosri provider ki key hai? Wo upar Studio ke Advanced base URL se hi chalegi. OpenRouter free key chahiye to Step 1 me diya link se banao — verify ka result abhi dikhega.";
+    st.className="stat-line warn";
+  }else{
+    st.textContent="Key save ho gayi — OpenRouter se verify kar raha hoon…";st.className="stat-line ok";
+  }
   var ok=putK(k);
-  st.textContent=ok?"Key save ho gayi (sirf aapke browser me) — ab Step 2 se aage badho.":"Key session ke liye set hai (browser ne save nahi kiya — private/incognito ho sakta hai). Page band karne se pehle output copy kar lo.";
-  st.className="stat-line ok";
+  if(!ok){st.textContent="Key session ke liye set hai (browser ne save nahi kiya — private/incognito ho sakta hai). Page band karne se pehle output copy kar lo.";st.className="stat-line ok"}
   document.getElementById("skey").value="";
+  verifyKey(k);
 }
 function clearKeyUI(){
   delK();keyStat();
   var st=document.getElementById("keystat");st.textContent="Key delete ho gayi — browser me ab koi key nahi.";
+}
+function ctrlAbort(c){try{c.abort()}catch(e){}}
+function verifyKey(k){
+  var st=document.getElementById("keystat");
+  var c=new AbortController();var to=setTimeout(function(){ctrlAbort(c)},15000);
+  fetch(OR_BASE+"/key",{headers:{Authorization:"Bearer "+k},signal:c.signal}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(res){
+    clearTimeout(to);
+    if(res.ok&&res.d&&res.d.data){
+      var extra="";
+      if(res.d.data.is_free_tier===true)extra=" Free tier active — ~50 requests/din.";
+      if(res.d.data.limit_remaining!==null&&res.d.data.limit_remaining!==undefined)extra=" Credit baaki: "+res.d.data.limit_remaining+".";
+      st.textContent="Key VERIFIED hai — OpenRouter ne accept ki."+extra+" Ab Step 2 se aage badho.";st.className="stat-line ok";
+    }else{
+      var em=res.d&&res.d.error&&res.d.error.message?res.d.error.message:"invalid key";
+      st.textContent="DHYAN DO — OpenRouter ne key ACCEPT NAHI ki ("+String(em).slice(0,90)+"). Fix: openrouter.ai/keys kholo → key copy (poori, sk-or-v1-… se shuru) → Step 1 me paste → Save. Copy me extra space/quotes na aaye.";st.className="stat-line err";
+    }
+  }).catch(function(){
+    clearTimeout(to);
+    st.textContent="Key save ho gayi, par abhi verify nahi ho paya (internet ya busy). Generate karte waqt waise hi chal jayegi.";st.className="stat-line warn";
+  });
+}
+function diagFail(base,key,rawErr){
+  var st=document.getElementById("gstat");
+  var raw=(rawErr&&rawErr.message)?" Browser ne kaha: \""+String(rawErr.message).slice(0,80)+"\"":"";
+  var isOR=base.indexOf("openrouter.ai")>=0;
+  st.textContent="Diagnose kar raha hoon — asli problem dhund raha hoon…";st.className="stat-line";
+  var c=new AbortController();var to=setTimeout(function(){ctrlAbort(c)},15000);
+  fetch(base+"/models",{signal:c.signal}).then(function(r){
+    clearTimeout(to);
+    if(!isOR){
+      st.innerHTML="MIL GAYA — aapka <b>Base URL doosre provider</b> ka hai ("+esc(base)+") aur Generate usi pe jata hai. Kai providers (Z.ai/Groq) browser se seedhi calls block karte hain — isi se ‘Network fail’ dikhta hai jab internet theek hai. <b>Fix:</b> Base URL wapas OpenRouter karo — <button class=\"btn\" style=\"padding:3px 10px;font-size:11px\" onclick=\"resetBase()\">Abhi reset karo</button>";st.className="stat-line warn";
+      return;
+    }
+    if(key){
+      var c2=new AbortController();var to2=setTimeout(function(){ctrlAbort(c2)},15000);
+      fetch(OR_BASE+"/key",{headers:{Authorization:"Bearer "+key},signal:c2.signal}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(res){
+        clearTimeout(to2);
+        if(res.ok&&res.d&&res.d.data){
+          st.innerHTML="Network sahi hai, <b>key bhi valid hai</b> — par Generate request fail hui."+esc(raw)+" <b>Fix:</b> bas dobara <b>Generate karo</b> dabao (network glitch ho sakta hai). Baar-baar hua to Step 2 me doosra :free model chuno.";st.className="stat-line warn";
+        }else{
+          var em=res.d&&res.d.error&&res.d.error.message?res.d.error.message:"invalid key";
+          st.innerHTML="MIL GAYA — <b>key OpenRouter ne accept nahi ki</b> ("+esc(String(em).slice(0,90))+"). <b>Fix:</b> openrouter.ai/keys kholo → key copy (poori line, sk-or-v1-… se shuru, extra space/quotes nahi) → Step 1 me paste → Save dubara.";st.className="stat-line err";
+        }
+      }).catch(function(){clearTimeout(to2);st.innerHTML="Network glitch lag raha hai."+esc(raw)+" <b>Fix:</b> dobara Generate dabao; dobara fail ho to doosra :free model chuno.";st.className="stat-line warn"});
+    }else{
+      st.innerHTML="Network sahi hai — par request fail hui."+esc(raw)+" <b>Fix:</b> dobara Generate dabao.";st.className="stat-line warn";
+    }
+  }).catch(function(){
+    clearTimeout(to);
+    if(!isOR){
+      st.innerHTML="<b>Base URL ("+esc(base)+") browser se pahunch nahi raha</b> — provider down hai ya browser calls block hain. <b>Fix:</b> Base URL wapas OpenRouter karo — <button class=\"btn\" style=\"padding:3px 10px;font-size:11px\" onclick=\"resetBase()\">Abhi reset karo</button>";st.className="stat-line err";
+      return;
+    }
+    st.innerHTML="<b>OpenRouter tak request hi nahi pahunch rahi</b> (internet chalu hone ke bawajood) — ye aksar ad-blocker, VPN/proxy ya antivirus web-shield openrouter.ai block karte waqt hota hai. <b>Fix (30 sec):</b> 1) ad-blocker me openrouter.ai allow karo ya extension off karo, 2) VPN/proxy off karke try karo, 3) doosre browser/network se kholo. Browser error:"+esc(raw);st.className="stat-line err";
+  });
+}
+function resetBase(){
+  var b=document.getElementById("sbase");if(b)b.value=OR_BASE;
+  var st=document.getElementById("gstat");st.innerHTML="Base URL reset ho gaya — ab <b>Generate karo</b> dobara dabao.";st.className="stat-line ok";
 }
 /* presets — yt-* skill engines */
 var PRESETS={
@@ -578,7 +706,7 @@ function generate(){
       function pump(){
         rd.read().then(function(v){
           if(v.done){res("stream");return}
-          var chunk=dec.decode(v,{stream:true});
+          var chunk=dec.decode(v.value,{stream:true});
           rawAll+=chunk;buf+=chunk;
           var lines=buf.split("\n");buf=lines.pop();
           for(var i=0;i<lines.length;i++){
@@ -630,10 +758,169 @@ function generate(){
     if(e&&e.http){st.textContent=mapErr(e.http,e.msg);st.className="stat-line err";return}
     if(ctrl._why==="timeout"){st.textContent="3 minute me jawab nahi aaya — free model bahut busy tha. Step 2 me doosra :free model chuno (Lightning ya LFM3 fast hote hain) aur dobara try karo.";st.className="stat-line err";return}
     if(ctrl._why==="user"){st.textContent="Aapne cancel kar diya — kuch bhi generate nahi hua. Dobara try karo.";st.className="stat-line";return}
-    st.textContent="Network fail hua — internet check karo. Ye page offline khulta hai, par AI generation ke liye internet chahiye. (Local models ke liye Advanced me localhost base URL daal sakte ho.)";st.className="stat-line err";
+    diagFail(base,key,e);
   });
 }
 function copyOut(btn){copyText(document.getElementById("sout").textContent,btn)}
+
+/* ---------- Video Forge ---------- */
+var FORGE=null;
+function forgeScenes(){
+  return document.getElementById("fscript").value.split("\n").map(function(s){return s.trim()}).filter(function(s){return s.length>0}).slice(0,12);
+}
+function forgeFromStudio(){
+  var st=document.getElementById("fstat"),o=document.getElementById("sout").textContent;
+  if(!o.trim()){st.textContent="AI Studio ka output khali hai — pehle Step 1-4 me kuch generate karo (Script Writer preset best hai).";st.className="stat-line warn";return}
+  var lines=o.replace(/\*\*/g,"").replace(/^#+\s*/gm,"").split("\n")
+    .map(function(s){return s.trim().replace(/^\[[^\]]*\]\s*/,"").replace(/\[SPIKE\]/gi,"").trim()})
+    .filter(function(s){return s.length>15}).slice(0,12);
+  if(!lines.length){st.textContent="Output me koi scene-worthy line nahi mili — khud scenes likh lo (ek line = ek scene).";st.className="stat-line warn";return}
+  document.getElementById("fscript").value=lines.join("\n");
+  st.textContent=lines.length+" scenes AI Studio output se aa gaye — khud edit kar lo.";st.className="stat-line ok";
+}
+function forgeImgURL(text,idx,size){
+  var p=text+", "+document.getElementById("fstyle").value;
+  return "https://image.pollinations.ai/prompt/"+encodeURIComponent(p)+"?width="+size[0]+"&height="+size[1]+"&seed="+(Math.floor(Math.random()*99999)+idx)+"&nologo=true";
+}
+function forgeLoadImg(u,ms){
+  return new Promise(function(res){
+    var im=new Image();im.crossOrigin="anonymous";
+    var t=setTimeout(function(){im.onload=im.onerror=null;res(null)},ms||45000);
+    im.onload=function(){clearTimeout(t);res(im)};
+    im.onerror=function(){clearTimeout(t);res(null)};
+    im.src=u;
+  });
+}
+function forgeWrap(ctx,text,maxw){
+  var words=String(text).split(/\s+/),lines=[],cur="";
+  for(var i=0;i<words.length;i++){
+    var t=cur?cur+" "+words[i]:words[i];
+    if(ctx.measureText(t).width>maxw&&cur){lines.push(cur);cur=words[i]}else{cur=t}
+  }
+  if(cur)lines.push(cur);
+  return lines.slice(0,3);
+}
+function forgeRound(ctx,x,y,w2,h2,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w2,y,x+w2,y+h2,r);ctx.arcTo(x+w2,y+h2,x,y+h2,r);ctx.arcTo(x,y+h2,x,y,r);ctx.arcTo(x,y,x+w2,y,r);ctx.closePath();ctx.fill()}
+function forgeDraw(ctx,img,caption,idx,prog,w2,h2,tot){
+  ctx.fillStyle="#0d1320";ctx.fillRect(0,0,w2,h2);
+  if(img){
+    try{
+      var z=1+0.09*prog,iw=img.naturalWidth,ih=img.naturalHeight;
+      var s=Math.max(w2/iw,h2/ih)*z,dw=iw*s,dh=ih*s;
+      var dx=(w2-dw)*0.5+((idx%2===0?1:-1)*0.018*w2*prog),dy=(h2-dh)*0.5;
+      ctx.drawImage(img,dx,dy,dw,dh);
+    }catch(e){img=null}
+  }
+  if(!img){
+    var g=ctx.createLinearGradient(0,0,w2,h2);g.addColorStop(0,"#16233d");g.addColorStop(1,"#3a2416");
+    ctx.fillStyle=g;ctx.fillRect(0,0,w2,h2);
+  }
+  var gr=ctx.createLinearGradient(0,h2*0.55,0,h2);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,0.82)");
+  ctx.fillStyle=gr;ctx.fillRect(0,h2*0.55,w2,h2*0.45);
+  var fs=Math.round(w2*0.052);
+  ctx.font="700 "+fs+"px system-ui,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif";
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";
+  var lines=forgeWrap(ctx,caption,w2*0.86),lh=Math.round(fs*1.28);
+  var y=h2-Math.round(h2*0.07)-(lines.length-1)*lh;
+  ctx.shadowColor="rgba(0,0,0,0.95)";ctx.shadowBlur=Math.round(fs*0.3);
+  ctx.fillStyle="#ffffff";
+  for(var i=0;i<lines.length;i++)ctx.fillText(lines[i],w2/2,y+i*lh);
+  ctx.shadowBlur=0;
+  var cs=Math.round(w2*0.03);
+  ctx.font="700 "+cs+"px system-ui,sans-serif";ctx.textAlign="left";
+  ctx.fillStyle="rgba(0,0,0,0.55)";forgeRound(ctx,Math.round(w2*0.035),Math.round(h2*0.035),cs*3.2,cs*1.9,cs*0.55);
+  ctx.fillStyle="#ffb454";
+  ctx.fillText((idx+1)+"/"+tot,Math.round(w2*0.035)+cs*0.6,Math.round(h2*0.035)+cs*1.4);
+}
+function forgeFinish(msg,cls){
+  FORGE=null;
+  var btn=document.getElementById("fbtn");btn.textContent="Video banao";btn.classList.add("go");
+  var st=document.getElementById("fstat");st.textContent=msg;st.className="stat-line "+(cls||"ok");
+}
+async function forge(){
+  var st=document.getElementById("fstat"),btn=document.getElementById("fbtn"),box=document.getElementById("fbox");
+  var scenes=forgeScenes();
+  if(!scenes.length){st.textContent="Pehle scenes likho — har line ek scene banegi (min 1, max 12).";st.className="stat-line warn";return}
+  if(FORGE){FORGE.cancel=true;return}
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){st.textContent="Ye browser video recording support nahi karta — Chrome, Edge ya Firefox ka latest version use karo.";st.className="stat-line err";return}
+  var size=document.getElementById("faspect").value.split("x").map(Number);
+  var w=size[0],h=size[1],secs=parseInt(document.getElementById("fdur").value,10)||4;
+  var micOn=document.getElementById("fmic").checked&&!!navigator.mediaDevices;
+  FORGE={cancel:false};btn.classList.remove("go");btn.textContent="Cancel karo";
+  var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+  canvas.style.cssText="max-width:100%;max-height:440px;border-radius:10px;border:1px solid var(--line);display:block;margin:0 auto;background:#0d1320";
+  var ctx=canvas.getContext("2d");
+  box.innerHTML="";box.appendChild(canvas);
+  forgeDraw(ctx,null,scenes[0],0,0,w,h,scenes.length);
+  var imgs=[],miss=0;
+  for(var i=0;i<scenes.length;i++){
+    if(FORGE.cancel){forgeFinish("Cancel kar diya — video bana nahi.");return}
+    st.textContent="Scene "+(i+1)+"/"+scenes.length+" ki AI image ban rahi hai… (10-30 sec per image)";st.className="stat-line";
+    var im=await forgeLoadImg(forgeImgURL(scenes[i],i,size));
+    if(!im)im=await forgeLoadImg(forgeImgURL(scenes[i],i,size));
+    if(!im)miss++;
+    imgs.push(im);
+    forgeDraw(ctx,im,scenes[i],i,0.5,w,h,scenes.length);
+  }
+  if(FORGE.cancel){forgeFinish("Cancel kar diya — video bana nahi.");return}
+  if(miss){st.textContent=miss+" scene"+(miss>1?"s":"")+" ki image nahi bani (API busy) — un scenes pe gradient background chalega.";st.className="stat-line warn"}
+  var stream=null;
+  try{stream=canvas.captureStream(30)}
+  catch(e){forgeFinish("Browser ne canvas recording block kar di — page ko https://creatorhub-flame.vercel.app/ai.html pe khol ke try karo (file:// pe recording block hoti hai).","err");return}
+  var actx=null,ms=null;
+  if(micOn){
+    try{
+      ms=await navigator.mediaDevices.getUserMedia({audio:true});
+      actx=new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.resume)try{actx.resume()}catch(e){}
+      var src=actx.createMediaStreamSource(ms),dst=actx.createMediaStreamDestination();
+      src.connect(dst);
+      var trs=dst.stream.getAudioTracks();
+      for(var t2=0;t2<trs.length;t2++)stream.addTrack(trs[t2]);
+      st.textContent="Mic chalu — recording ke waqt apni narration bolo!";st.className="stat-line ok";
+    }catch(e){ms=null;actx=null;st.textContent="Mic nahi mila ("+String(e.message||e).slice(0,60)+") — bina voice banata hoon.";st.className="stat-line warn"}
+  }else{
+    st.textContent="Images ready — recording shuru hoti hai…";st.className="stat-line";
+  }
+  var mime="",ext="webm";
+  var cands=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4"];
+  for(var c2=0;c2<cands.length;c2++){if(MediaRecorder.isTypeSupported(cands[c2])){mime=cands[c2];ext=cands[c2].indexOf("mp4")>=0?"mp4":"webm";break}}
+  var rec;
+  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4000000}:{})}catch(e){if(ms){try{ms.getTracks().forEach(function(t){t.stop()})}catch(e2){}}forgeFinish("Recorder start nahi hua: "+String(e.message||e).slice(0,80),"err");return}
+  var chunks=[];
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  var stopped=new Promise(function(res){rec.onstop=res});
+  rec.start(500);
+  var total=scenes.length*secs*1000,t0=Date.now()+(ms?1500:0),lastS=-1;
+  await new Promise(function(res){
+    (function loop(){
+      var el=Date.now()-t0;
+      if(FORGE.cancel||el>=total){res();return}
+      if(el<0){forgeDraw(ctx,imgs[0],scenes[0],0,0,w,h,scenes.length);requestAnimationFrame(loop);return}
+      var si=Math.min(scenes.length-1,Math.floor(el/(secs*1000)));
+      var prog=(el%(secs*1000))/(secs*1000);
+      forgeDraw(ctx,imgs[si],scenes[si],si,prog,w,h,scenes.length);
+      var s=Math.ceil((total-el)/1000);
+      if(s!==lastS){lastS=s;st.textContent="Recording… "+s+" sec baaki — preview dekho"+(ms?", apni voice bolo!":".")}
+      requestAnimationFrame(loop);
+    })();
+  });
+  await new Promise(function(res){setTimeout(res,350)});
+  try{rec.stop()}catch(e){}
+  await stopped;
+  if(ms){try{ms.getTracks().forEach(function(t){t.stop()})}catch(e){}}
+  if(actx){try{actx.close()}catch(e){}}
+  if(FORGE.cancel){forgeFinish("Cancel kar diya — recording hata di. Dobara try karo.","warn");return}
+  var blob=new Blob(chunks,{type:mime||"video/webm"});
+  var url=URL.createObjectURL(blob);
+  box.innerHTML="";
+  var vid=document.createElement("video");vid.src=url;vid.controls=true;vid.style.cssText="max-width:100%;max-height:440px;border-radius:10px;border:1px solid var(--line);display:block;margin:0 auto";
+  box.appendChild(vid);
+  var row=document.createElement("div");row.style.cssText="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap";
+  var a=document.createElement("a");a.href=url;a.download="creator-ai-video-"+Date.now()+"."+ext;a.className="btn go";a.textContent="Download video (."+ext+")";
+  row.appendChild(a);box.appendChild(row);
+  forgeFinish("Ho gaya! "+scenes.length+" scenes · "+Math.round(total/1000)+" sec · ."+ext+" file (YouTube direct upload hota hai)."+(miss?" "+miss+" scene pe image nahi bani thi — gradient dikha.":"")+" Pasand nahi? Script badlo aur dobara banao — har baar fresh images aati hain.","ok");
+}
 
 /* ---------- init ---------- */
 render();
