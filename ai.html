@@ -249,16 +249,16 @@
     <div>
       <span class="kicker"><i class="dot"></i>AI Studio + Free AI APIs</span>
       <h1>Apni free AI team<br><span class="grad">key paste karo, kaam turant</span></h1>
-      <p class="lede">Apni <b>OpenRouter key</b> paste karo — video script, 10 viral ideas, SEO pack, voice-over sab <b>isi page par</b> generate hota hai. Koi coding nahi, koi terminal nahi — <b>4 steps</b>. Key nahi hai? 2 minute me free ban jati hai (guide andar hai).</p>
+      <p class="lede"><b>Ek line likho — poora video paao:</b> topic → script → images → voice → video file, sab <b>ek click</b> me (neeche One-Click Video Forge). Aur apni <b>OpenRouter key</b> se script, ideas, SEO pack bhi isi page par generate hota hai — 4 steps me, koi coding nahi.</p>
       <div class="checks">
         <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Key sirf aapke browser me</span>
         <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Streaming output — live likhta hai</span>
-        <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Video Forge — browser me video file</span>
+        <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EK CLICK video — script + voice + file</span>
         <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zero-key image generator</span>
       </div>
       <div class="ctas">
-        <a class="btn go" href="#studio">AI Studio kholo — key paste karo</a>
-        <a class="btn" href="#forge">🎬 Video FILE banao</a>
+        <a class="btn go" href="#forge">🎬 EK CLICK me video banao</a>
+        <a class="btn" href="#studio">AI Studio — script + ideas</a>
         <a class="btn" href="#instant">🖼️ Bina key — image</a>
         <a class="btn" href="#apis">🏪 15 Free APIs</a>
       </div>
@@ -287,9 +287,9 @@
 </header>
 
 <div class="jumps">
+  <a class="j" href="#forge"><span>🎬</span>EK CLICK Video</a>
   <a class="j" href="#studio"><span>⚡</span>AI Studio</a>
   <a class="j" href="#instant"><span>🖼️</span>Image — bina key</a>
-  <a class="j" href="#forge"><span>🎬</span>Video Forge</a>
   <a class="j" href="#apis"><span>🏪</span>15 Free APIs</a>
   <a class="j" href="#pipeline"><span>🗺️</span>Video Mapping</a>
   <a class="j" href="#how"><span>🚀</span>Quickstart</a>
@@ -430,50 +430,88 @@
 
 <section id="forge" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <span class="kicker">Video Forge</span>
-    <h2>Video FILE banao — browser me hi, script se Short tak</h2>
-    <p class="note">Ye asli video file banata hai (YouTube/Shorts dono accept karte hain): <b>har line = ek scene</b>, har scene ki AI image (Pollinations — bina key) + caption overlay + slow zoom motion + aapki mic voice (optional). Koi install nahi, koi server nahi — recording aapke browser me hoti hai. Poora automation (stock video clips + TTS voice + HD MP4) chahiye to neeche <a href="#mpt">MoneyPrinterTurbo</a> dekho.</p>
+    <span class="kicker">One-Click Video Forge</span>
+    <h2>EK CLICK me video FILE — topic likho, baaki sab automatic</h2>
+    <p class="note">Topic ek line me do → button dabao → <b>AI script</b> (key hai to LLM se, warna built-in template) → <b>har scene ki AI image</b> (Pollinations — bina key) → <b>AI voiceover</b> (free Google TTS best-effort, ya optional ElevenLabs free key) → captions + slow zoom + soft music → <b>asli video file download</b> (YouTube/Shorts direct accept karte hain). Koi install nahi, koi server nahi — sab aapke browser me banata hai. Zyada control chahiye to <b>Manual mode</b> kholo. Laptop pe real footage + HD MP4 automation chahiye to <a href="#mpt">MoneyPrinterTurbo</a> dekho.</p>
     <div class="gen">
-      <div class="card">
-        <b>1 — Script scenes likho (ek line = ek scene)</b>
-        <textarea id="fscript" placeholder="Har line ek scene banegi. e.g.
+      <div>
+        <div class="card">
+          <div class="shead"><span class="stepnum">1</span><b>Topic ek line me</b></div>
+          <input type="text" id="octopic" placeholder="e.g. 2000 rupaye ke andar best earbuds kaunsa hai" aria-label="Video topic" style="margin-top:12px">
+          <div class="row">
+            <select id="oclang" aria-label="Script language" style="max-width:250px">
+              <option value="hinglish">Script: Hinglish (Roman)</option>
+              <option value="hindi">Script: Hindi (Devanagari)</option>
+              <option value="english">Script: English</option>
+            </select>
+            <select id="occount" aria-label="Scenes count" style="max-width:190px">
+              <option value="4">4 scenes (~25 sec)</option>
+              <option value="5" selected>5 scenes (~35 sec)</option>
+              <option value="6">6 scenes (~45 sec)</option>
+              <option value="8">8 scenes (~60 sec)</option>
+            </select>
+          </div>
+          <div class="row">
+            <label style="font-size:13px;color:var(--dim)"><input type="checkbox" id="ocvoice" style="width:auto;margin-top:0;display:inline-block" checked> AI voiceover chahiye</label>
+            <label style="font-size:13px;color:var(--dim)"><input type="checkbox" id="ocmusic" style="width:auto;margin-top:0;display:inline-block" checked> Soft background music</label>
+          </div>
+          <div class="keyrow">
+            <input type="password" id="ocelkey" placeholder="Optional: ElevenLabs free key (sk_…) — voice HD + reliable, 10k chars/mo free" autocomplete="off" aria-label="ElevenLabs API key">
+            <button class="btn" onclick="ocVoiceTest(this)">Voice test</button>
+          </div>
+          <p class="tiny">Bina key bhi voice aati hai — <b>free Google TTS</b> (open proxy se, best-effort: kabhi kabhi fail hota hai, tab wo scene captions ke saath silent rahega). ElevenLabs free key (<a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">yahan se lo ↗</a>) daala to voice <b>reliable + HD</b> hogi — key sirf aapke browser me save hoti hai. Pehle <b>Voice test</b> dabake sun lo.</p>
+          <div class="shead" style="margin-top:20px"><span class="stepnum">2</span><b>Format + look</b></div>
+          <div class="row">
+            <select id="faspect" aria-label="Aspect" style="max-width:280px">
+              <option value="720x1280">Shorts 9:16 — 720x1280</option>
+              <option value="1280x720">Landscape 16:9 — 1280x720</option>
+              <option value="1080x1080">Square 1:1 — 1080x1080</option>
+            </select>
+            <select id="fstyle" aria-label="Style" style="max-width:280px">
+              <option value="cinematic b-roll still, dramatic lighting, film look">Cinematic look</option>
+              <option value="bright YouTube thumbnail style, bold colors, high contrast">Bold thumbnail look</option>
+              <option value="flat vector illustration, minimal, clean, orange and teal">Flat illustration</option>
+              <option value="realistic product photography, studio lighting">Product shot</option>
+            </select>
+          </div>
+          <div class="row">
+            <button class="btn go" id="ocbtn" onclick="oneClick()">🎬 EK CLICK me video banao</button>
+          </div>
+          <div class="stat-line" id="ocstat">Ready — topic likho aur button dabao. Poora video ~3-6 minute me banta hai (images + voice banne me time lagta hai), tab tak ye tab open rakhho.</div>
+          <div id="ocbar" style="display:none;height:8px;border-radius:99px;background:rgba(151,168,205,.16);margin-top:12px;overflow:hidden"><i id="ocbari" style="display:block;height:100%;width:0%;background:linear-gradient(115deg,#ffc46a,#ff8a4c 48%,#ff5e62);border-radius:99px;transition:width .4s"></i></div>
+        </div>
+        <details class="adv" id="fmanual" style="margin-top:16px">
+          <summary>Manual mode — apne scenes likho (ya Studio output se laao) · mic voice option</summary>
+          <div class="card" style="margin-top:14px">
+            <b>1 — Script scenes likho (ek line = ek scene)</b>
+            <textarea id="fscript" placeholder="Har line ek scene banegi. e.g.
 Dosto aaj batata hoon 2000 ke andar best earbuds
 Pehle battery life dekhte hain — 40 ghante ka claim
 Ye 3 earbuds India me sabse zyada bikte hain
 Antim verdict — paisa vasool kaun hai" aria-label="Video scenes"></textarea>
-        <div class="row">
-          <button class="btn" onclick="forgeFromStudio()">AI Studio output se laao</button>
-          <span class="tiny" style="margin:0">(ya khud likho — 1 se 12 lines)</span>
-        </div>
-        <b>2 — Style, format, voice</b>
-        <div class="row">
-          <select id="faspect" style="max-width:280px">
-            <option value="720x1280">Shorts 9:16 — 720x1280</option>
-            <option value="1280x720">Landscape 16:9 — 1280x720</option>
-            <option value="1080x1080">Square 1:1 — 1080x1080</option>
-          </select>
-          <select id="fstyle" style="max-width:280px">
-            <option value="cinematic b-roll still, dramatic lighting, film look">Cinematic look</option>
-            <option value="bright YouTube thumbnail style, bold colors, high contrast">Bold thumbnail look</option>
-            <option value="flat vector illustration, minimal, clean, orange and teal">Flat illustration</option>
-            <option value="realistic product photography, studio lighting">Product shot</option>
-          </select>
-        </div>
-        <div class="row">
-          <label style="font-size:13px;color:var(--dim)">Har scene: <select id="fdur" style="width:auto;margin-top:0;display:inline-block"><option>3</option><option selected>4</option><option>5</option><option>6</option></select> sec</label>
-          <label style="font-size:13px;color:var(--dim)"><input type="checkbox" id="fmic" style="width:auto;margin-top:0;display:inline-block"> Mic voice bhi record karo</label>
-        </div>
-        <div class="row">
-          <button class="btn go" id="fbtn" onclick="forge()">Video banao</button>
-          <span class="stat-line" id="fstat" style="margin-top:0">Ready — scenes likho aur dabao.</span>
-        </div>
-        <p class="tiny">Mic checkbox pe tick kiya to browser permission maangega (sirf pehli baar). Recording live preview me dikhegi — usi waqt apni narration bolo. Video ready hote hi neeche preview + Download button. 12 scenes × 4 sec = ~48 second ka Short.</p>
+            <div class="row">
+              <button class="btn" onclick="forgeFromStudio()">AI Studio output se laao</button>
+              <button class="btn" onclick="ocToManual()">One-Click ka script yahan laao</button>
+              <span class="tiny" style="margin:0">(1 se 12 lines)</span>
+            </div>
+            <b>2 — Voice aur scene length</b>
+            <div class="row">
+              <label style="font-size:13px;color:var(--dim)">Har scene: <select id="fdur" style="width:auto;margin-top:0;display:inline-block"><option>3</option><option selected>4</option><option>5</option><option>6</option></select> sec</label>
+              <label style="font-size:13px;color:var(--dim)"><input type="checkbox" id="fmic" style="width:auto;margin-top:0;display:inline-block"> Mic voice bhi record karo</label>
+            </div>
+            <div class="row">
+              <button class="btn go" id="fbtn" onclick="forge()">Video banao (apne scenes se)</button>
+              <span class="stat-line" id="fstat" style="margin-top:0">Ready — scenes likho aur dabao.</span>
+            </div>
+            <p class="tiny">Mic tick kiya to browser permission maangega — recording ke waqt apni narration bolo (live record hoti hai). One-Click wali auto voice yahan nahi chalti — manual me mic ya silent captions hote hain. 12 scenes × 4 sec = ~48 second ka Short.</p>
+          </div>
+        </details>
       </div>
       <div class="card" style="display:flex;align-items:center;justify-content:center">
         <div id="fbox" style="width:100%;text-align:center"><span style="color:var(--dim);font-size:14px">Video preview yahan aayegi<br>9:16 · 16:9 · 1:1 — jo select kiya</span></div>
       </div>
     </div>
-    <p class="note" style="margin-top:14px">Honest limits: ye slideshow-style video hai (AI images + zoom motion + captions + aapki voice) — real video footage nahi. File WebM format me aati hai (YouTube/Shorts direct upload; MP4 converter ki zaroorat Instagram/TikTok pe ho sakti hai). Har scene ki image 10-30 sec leti hai — 12 scenes me 3-5 minute. Offline me ye section nahi chalega. Page https se khula ho tabhi mic chalega.</p>
+    <p class="note" style="margin-top:14px">Honest limits: ye <b>slideshow-style video</b> hai (AI images + zoom motion + captions + AI voice) — real video footage nahi. File WebM format me aati hai (YouTube/Shorts direct upload hota hai; MP4 converter ki zaroorat Instagram/TikTok pe ho sakti hai). Free Google TTS ek open proxy (allorigins.win) se jata hai — ye kabhi kabhi down hota hai; tab video captions ke saath ban jayegi (voice skip). Roman Hinglish pe voice English TTS accent me padhega — pure Hindi voice chahiye to Script: Hindi (Devanagari) chuno. Har scene ki image 10-30 sec leti hai — poora video ~3-6 minute. Offline me ye section nahi chalega. Page https pe kholna zaroori hai (file:// pe recording block hoti hai).</p>
   </div>
 </section>
 
@@ -519,7 +557,7 @@ Antim verdict — paisa vasool kaun hai" aria-label="Video scenes"></textarea>
       <tr><td><b>Thumbnail / B-roll images</b></td><td>Pollinations (no key, upar) · Gemini image · Flux (Vercel GW)</td><td>yt-visual</td></tr>
       <tr><td><b>AI video clips (t2v / i2v)</b></td><td>WAN 3.0 · Kling · Veo 3.1 fast — Vercel GW credits</td><td>yt-visual (photoreal: limits padho)</td></tr>
       <tr><td><b>Poora video ek jagah (script se file tak)</b></td><td><b>Video Forge</b> (browser, upar — zero install) · <b>MoneyPrinterTurbo</b> (laptop/Colab — stock footage + TTS voice + MP4)</td><td>yt-viral → yt-script → yt-voice → yt-visual</td></tr>
-      <tr><td><b>Voice / narration</b></td><td>AI Studio ka Voice-over preset → TTS · Local TTS (stack, offline) · ElevenLabs · Cartesia</td><td>yt-voice</td></tr>
+      <tr><td><b>Voice / narration</b></td><td>One-Click Forge auto voice (upar — free best-effort, ElevenLabs key se HD) · AI Studio Voice-over preset → TTS · Local TTS (stack, offline) · Cartesia</td><td>yt-voice</td></tr>
       <tr><td><b>Captions / subtitles</b></td><td>Stack whisper (offline) · AssemblyAI · Deepgram</td><td>yt-subtitles</td></tr>
       <tr><td><b>Dub + translate</b></td><td>AI Studio (Translate wala custom prompt) + koi bhi TTS</td><td>yt-translate → yt-dub</td></tr>
       <tr><td><b>SEO + chapters</b></td><td>AI Studio ka SEO pack preset · Groq (fast + free)</td><td>yt-seo · yt-chapters</td></tr>
@@ -545,7 +583,7 @@ Antim verdict — paisa vasool kaun hai" aria-label="Video scenes"></textarea>
     <div class="row"><button class="btn" onclick="copycurl(this)">Copy curl example</button></div>
     </details>
     <details><summary>API key nahi chahiye — sirf chat se kaam chahiye?</summary><p style="color:var(--dim);margin-top:8px">Skill Library kholo → kisi bhi skill ka Copy-Paste Prompt copy karo → Gemini ya kisi bhi free AI chat me paste karo. Zero setup. API keys automation aur is Studio ke liye hain.</p></details>
-    <details><summary>Video FILE banani hai — Short ya Long?</summary><p style="color:var(--dim);margin-top:8px">Do free raste: <b>Video Forge</b> (#forge, upar) — browser me script → AI images → video, zero install, 5 minute. Ya <b>MoneyPrinterTurbo</b> — laptop app / Colab, topic se poora MP4: script + stock video footage + free Edge TTS voice + subtitles + music. Details <a href="#mpt">#apis section</a> ke end me.</p></details>
+    <details><summary>Video FILE banani hai — Short ya Long?</summary><p style="color:var(--dim);margin-top:8px">Do free raste: <b>One-Click Video Forge</b> (#forge, upar) — browser me EK CLICK: topic → script → AI images → voice → video file, zero install, ~5 minute. Ya <b>MoneyPrinterTurbo</b> — laptop app / Colab, topic se poora MP4: script + stock video footage + free Edge TTS voice + subtitles + music. Details <a href="#mpt">#apis section</a> ke end me.</p></details>
   </div>
 </section>
 
@@ -607,7 +645,7 @@ var AI=[
 {id:"cloudflare-workers-ai",name:"Cloudflare Workers AI",cat:["script","image","voice"],tag:"renews",tagL:"Renews daily",card:"No card",what:"10,000 Neurons/day free — text, image aur speech models ek hi account pe. Har raat 00:00 UTC pe reset.",lim:"10K Neurons/day se upar paid plan chahiye; kuch models paid Workers pe hi chalte hain.",base:"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",key:"https://dash.cloudflare.com/profile/api-tokens",url:"https://developers.cloudflare.com/workers-ai/",ev:"https://developers.cloudflare.com/workers-ai/platform/pricing/",mods:["llama text models","image models","speech models"],step:"yt-script backup · all-in-one free account"},
 {id:"modelscope",name:"ModelScope API-Inference",cat:["script","image"],tag:"always",tagL:"Always free",card:"No card",what:"43 $0 endpoints — DeepSeek V4 Flash, Qwen3.5, GLM-4.7-Flash aur Qwen-Image-Edit (image editing!) free.",lim:"Registered users ke liye; per-model limits; image edit pe daily cap ho sakta hai.",base:"https://api-inference.modelscope.cn/v1/",key:"https://modelscope.cn/my/myaccesstoken",url:"https://modelscope.cn",ev:"https://www.modelscope.cn/docs/model-service/API-Inference/limits",mods:["deepseek-ai/DeepSeek-V4-Flash-0731","Qwen/Qwen3.5-27B","Qwen/Qwen-Image-Edit","ZhipuAI/GLM-4.7-Flash"],step:"yt-script · yt-visual (image edit)"},
 {id:"nvidia-nim",name:"NVIDIA NIM (build.nvidia.com)",cat:["script"],tag:"always",tagL:"Always free",card:"Developer account",what:"33 $0 endpoints prototyping ke liye — GLM 5.3 Flash, Qwen 4, Gemma 3, MiniMax M3.1 sab ek base URL pe.",lim:"Prototyping ke liye free — production use pe limits; Developer program join karna hota hai.",base:"https://integrate.api.nvidia.com/v1",key:"https://build.nvidia.com",url:"https://build.nvidia.com",ev:"https://docs.api.nvidia.com/nim/docs/product",mods:["z-ai/glm-5.3-flash","qwen/qwen4-35b-a3b","google/gemma-3-12b-it","minimaxai/minimax-m3.1-flash"],step:"yt-script · yt-research"},
-{id:"pollinations",name:"Pollinations — no key at all",cat:["image","voice"],tag:"always",tagL:"No signup",card:"Zero setup",what:"Bina account, bina key: image.pollinations.ai pe URL banao aur seedha image milta hai (upar ke generator me try kiya). Text + audio APIs bhi hain (daily free pollen).",lim:"Daily free pollen budget; busy hours pe busy error — 10s baad retry; exact text rendering weak.",base:"https://image.pollinations.ai/prompt/{prompt}?width=1280&height=720&seed=1",key:"",url:"https://pollinations.ai",ev:"https://pollinations.ai",mods:["flux (quality)","sana (fast)","gpt-audio (TTS)"],step:"yt-visual — thumbnail + B-roll stills"},
+{id:"pollinations",name:"Pollinations — no key at all",cat:["image","voice"],tag:"always",tagL:"No signup",card:"Zero setup",what:"Bina account, bina key: image.pollinations.ai pe URL banao aur seedha image milta hai (upar ke generator + One-Click video isi ko use karte hain). Text API bhi hai (free pollen ~1 request/45 sec). Audio TTS paid tier pe chala gaya.",lim:"Busy hours pe image API slow ho sakti hai — 10s baad retry; exact text rendering weak; audio/TTS ab paid tier pe hai.",base:"https://image.pollinations.ai/prompt/{prompt}?width=1280&height=720&seed=1",key:"",url:"https://pollinations.ai",ev:"https://pollinations.ai",mods:["flux (quality)","sana (fast)"],step:"yt-visual — thumbnail + B-roll stills"},
 {id:"vercel-ai-gateway",name:"Vercel AI Gateway",cat:["script","image","video","voice"],tag:"renews",tagL:"Renews monthly",card:"No card",what:"$5 free credits HAR MONTH — 539 endpoints ek key se: AI video (WAN 3.0, Kling, Veo 3.1, Seedance), image (Flux 2, Seedream, Nano Banana), TTS aur LLMs.",lim:"$5/month me video clips mehenge hote hain — flash/turbo variants use karo; sirf free-tier-eligible models pe credits lagte hain.",base:"https://ai-gateway.vercel.sh/v1",key:"https://vercel.com/ai-gateway",url:"https://vercel.com/ai-gateway",ev:"https://vercel.com/docs/ai-gateway/pricing",mods:["alibaba/wan-v3.0-video","klingai/kling-v2.6-t2v","google/veo-3.1-fast-generate-001","bytedance/seedance-2.5-flash","bfl/flux-2-pro","google/gemini-3.8-flash-tts"],step:"AI video clips · thumbnails · TTS — sab ek key se"},
 {id:"elevenlabs",name:"ElevenLabs",cat:["voice"],tag:"always",tagL:"Always free",card:"No card",what:"$0/month plan — 10,000 credits har month. Voice quality ka industry standard; Hindi voices bhi hain.",lim:"Commercial license Starter (paid) plan se start hota hai — monetized videos ke liye rules padho; limited concurrency.",base:"",key:"https://elevenlabs.io/app/settings/api-keys",url:"https://elevenlabs.io",ev:"https://elevenlabs.io/pricing",mods:["eleven-v4","eleven-flash-v2.5"],step:"yt-voice (web path) — narration"},
 {id:"cartesia",name:"Cartesia",cat:["voice"],tag:"always",tagL:"Always free",card:"No card",what:"$0/month plan — 20K credits har month + fast voice generation.",lim:"Commercial use paid plan (from $5/mo) se; free pe concurrency limited.",base:"",key:"https://play.cartesia.ai/keys",url:"https://cartesia.ai",ev:"https://www.cartesia.ai/pricing",mods:["sonic voice models"],step:"yt-voice (web path)"},
@@ -1083,6 +1121,358 @@ async function forge(){
   var a=document.createElement("a");a.href=url;a.download="creator-ai-video-"+Date.now()+"."+ext;a.className="btn go";a.textContent="Download video (."+ext+")";
   row.appendChild(a);box.appendChild(row);
   forgeFinish("Ho gaya! "+scenes.length+" scenes · "+Math.round(total/1000)+" sec · ."+ext+" file (YouTube direct upload hota hai)."+(miss?" "+miss+" scene pe image nahi bani thi — gradient dikha.":"")+" Pasand nahi? Script badlo aur dobara banao — har baar fresh images aati hain.","ok");
+}
+
+/* ---------- One-Click Video: topic → script → images → voice → file ---------- */
+var OC_LAST=null,EL_STORE="cas_el_key";
+function ocGetEl(){try{return cleanKey(localStorage.getItem(EL_STORE)||"")}catch(e){return ""}}
+function ocPutEl(v){try{localStorage.setItem(EL_STORE,v)}catch(e){}}
+function ocSet(pct,msg,cls){
+  var st=document.getElementById("ocstat"),bar=document.getElementById("ocbar"),fill=document.getElementById("ocbari");
+  if(st){st.textContent=msg;st.className="stat-line "+(cls||"")}
+  if(bar){bar.style.display=pct==null?"none":"block";fill.style.width=(pct==null?0:Math.round(pct))+"%"}
+}
+function ocBtnReset(){var b=document.getElementById("ocbtn");if(b){b.textContent="🎬 EK CLICK me video banao";b.classList.add("go")}}
+function ocDetectHi(s){return /[\u0900-\u097F]/.test(s)}
+function ocChunk(t){
+  var s=String(t).replace(/\s+/g," ").trim();if(!s)return[];
+  if(s.length<=180)return[s];
+  var toks=s.split(" "),parts=[],buf="";
+  for(var i=0;i<toks.length;i++){
+    if(buf&&(buf+" "+toks[i]).length>180){parts.push(buf);buf=toks[i]}else{buf=buf?buf+" "+toks[i]:toks[i]}
+  }
+  if(buf)parts.push(buf);
+  return parts;
+}
+function ocImgURL(prompt,idx,size){
+  return "https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width="+size[0]+"&height="+size[1]+"&seed="+(Math.floor(Math.random()*99999)+idx*7)+"&nologo=true";
+}
+function ocTemplate(topic,lang,n){
+  topic=String(topic).replace(/[।.!?"']+$/,"").trim();
+  var P={
+    hinglish:{
+      hook:["Dosto, {t} — iski poori sachai aaj batata hoon.","Ruk jao! {t} ke bare me ye baatein aaj hi jaan lo.","{t} — ye topic sab search kar rahe hain, par asli baat koi nahi batata."],
+      body:["Pehli baat — {t} ka asli fayda samjho, ye 90% log miss kar dete hain.","Doosri baat — {t} me sabse badi galti ye hoti hai, bachke raho.","Teesri baat — {t} ke liye sabse aasan aur tested tarika ye hai.","Chauthi baat — experts {t} pe kya kehte hain, seedha point sun lo.","Panchvi baat — {t} ka mera personal experience aur uska result.","Chatti baat — {t} ke bare me ye chhoti si baat bada fark laati hai.","Saatvi baat — {t} pe mera final tips, ye yaad rakho."],
+      verdict:["To dosto, {t} ka pura sach itna hi tha — apni raay comments me do, aur aise hi videos ke liye subscribe karo!"]
+    },
+    hindi:{
+      hook:["दोस्तों, {t} — इसकी पूरी सच्चाई आज बताता हूँ।","रुक जाओ! {t} के बारे में ये बातें आज ही जान लो।","{t} — ये टॉपिक सब सर्च कर रहे हैं, पर असली बात कोई नहीं बताता।"],
+      body:["पहली बात — {t} का असली फायदा समझो, ये 90% लोग मिस कर देते हैं।","दूसरी बात — {t} में सबसे बड़ी गलती यही होती है, बचके रहो।","तीसरी बात — {t} के लिए सबसे आसान और टेस्टेड तरीका यही है।","चौथी बात — एक्सपर्ट्स {t} पर क्या कहते हैं, सीधा पॉइंट सुन लो।","पाँचवीं बात — {t} पर मेरा पर्सनल अनुभव और उसका रिज़ल्ट।","छठी बात — {t} के बारे में ये छोटी सी बात बड़ा फर्क लाती है।","सातवीं बात — {t} पर मेरे फाइनल टिप्स, ये याद रखो।"],
+      verdict:["तो दोस्तों, {t} का पूरा सच इतना ही था — अपनी राय कमेंट्स में दो, और ऐसे ही वीडियोज़ के लिए सब्सक्राइब करो!"]
+    },
+    english:{
+      hook:["Here is the full truth about {t} — no fluff, straight facts.","Stop scrolling! These things about {t} you should know today.","Everyone is searching {t} — but almost nobody tells you this part."],
+      body:["First — the real benefit of {t} that most people completely miss.","Second — the biggest mistake people make with {t}, avoid it.","Third — the easiest and most tested way to handle {t}.","Fourth — what the experts actually say about {t}.","Fifth — my personal experience with {t} and the result.","Sixth — one small thing about {t} that makes a big difference.","Seventh — my final tips on {t}, remember these."],
+      verdict:["That is the full story on {t} — drop your opinion in the comments and subscribe for more like this!"]
+    }
+  };
+  var L=P[lang]||P.hinglish;
+  var scenes=[],nbody=Math.max(1,n-2);
+  scenes.push(L.hook[Math.floor(Math.random()*L.hook.length)]);
+  for(var i=0;i<nbody&&i<L.body.length;i++)scenes.push(L.body[i]);
+  scenes.push(L.verdict[0]);
+  var out=scenes.slice(0,n).map(function(s){return {narration:s.replace(/\{t\}/g,topic),img:""}});
+  for(var j=0;j<out.length;j++){
+    out[j].img="visual for a video about "+topic+", scene "+(j+1)+", vivid lighting, no text";
+  }
+  return {title:topic,scenes:out};
+}
+function ocParseJSON(t){
+  var c=String(t||"");
+  c=c.replace(/```json/gi,"```");
+  var m=c.match(/```([\s\S]*?)```/);if(m&&m[1]&&m[1].indexOf("{")>=0)c=m[1];
+  var a=c.indexOf("{"),b=c.lastIndexOf("}");
+  if(a<0||b<=a)return null;
+  var j=null;try{j=JSON.parse(c.slice(a,b+1))}catch(e){return null}
+  if(!j||!Array.isArray(j.scenes)||!j.scenes.length)return null;
+  var sc=[];
+  for(var i=0;i<j.scenes.length&&sc.length<12;i++){
+    var o=j.scenes[i]||{};
+    var na=String(o.narration||o.line||o.text||"").trim();
+    if(na.length<2)continue;
+    sc.push({narration:na,img:String(o.img||o.image||o.image_prompt||"").trim()});
+  }
+  if(!sc.length)return null;
+  return {title:String(j.title||"").trim(),scenes:sc};
+}
+function ocLLMScript(topic,lang,n){
+  return new Promise(function(res){
+    var key=getK();
+    if(!key){res(null);return}
+    var model=document.getElementById("scustom").value.trim()||document.getElementById("smodel").value;
+    var base=(document.getElementById("sbase").value.trim()||OR_BASE).replace(/\/+$/,"");
+    var lt={hinglish:"Hinglish — Roman script Hindi + English mix, natural Indian creator tone",hindi:"Hindi — Devanagari script",english:"English"}[lang]||"Hinglish";
+    var sys="You are the one-click video engine of creator-ai-stack for Indian YouTube creators. Reply with ONLY raw JSON — no markdown, no backticks, no commentary.";
+    var usr='Topic: "'+topic+'". Write a spoken-style video script of EXACTLY '+n+' scenes. Language: '+lt+'. Scene "narration": 12-22 spoken words, no stage directions, no markdown. Scene "img": an ENGLISH image-generation prompt (10-18 words) for that scene, cinematic, no text in image, no quotes inside. Top-level "title": max 6 words, same language as narration. Exact JSON shape: {"title":"...","scenes":[{"narration":"...","img":"..."}]}. Output only that JSON.';
+    var c=new AbortController();var to=setTimeout(function(){try{c.abort()}catch(e){}},70000);
+    if(FORGE&&FORGE.acs)FORGE.acs.push(c);
+    fetch(base+"/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:model,messages:[{role:"system",content:sys},{role:"user",content:usr}],temperature:0.8}),signal:c.signal})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      clearTimeout(to);
+      var ch=d&&d.choices&&d.choices[0]&&d.choices[0].message;
+      var txt=((ch&&ch.content)||"")+((ch&&ch.reasoning)?"\n"+ch.reasoning:"");
+      res(ocParseJSON(txt));
+    }).catch(function(){clearTimeout(to);res(null)});
+  });
+}
+function ocFetchBuf(url,opts,tries,acs){
+  var i=0;
+  function go(){
+    var c=new AbortController();if(acs)acs.push(c);
+    var to=setTimeout(function(){try{c.abort()}catch(e){}},35000);
+    var o=opts?{method:opts.method,headers:opts.headers,body:opts.body,signal:c.signal}:{signal:c.signal};
+    return fetch(url,o).then(function(r){
+      clearTimeout(to);
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return r.arrayBuffer();
+    }).then(function(ab){
+      clearTimeout(to);
+      if(!ab||ab.byteLength<1500)throw new Error("audio chhota tha");
+      return ab;
+    }).catch(function(e){
+      clearTimeout(to);i++;
+      if(i<tries)return new Promise(function(r2){setTimeout(r2,1600)}).then(go);
+      throw e;
+    });
+  }
+  return go();
+}
+function ocGoogleURL(text,tl){
+  var inner="https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(text);
+  return "https://api.allorigins.win/raw?url="+encodeURIComponent(inner);
+}
+async function ocSceneAudio(actx,text,elkey,acs){
+  var tl=ocDetectHi(text)?"hi":"en";
+  if(elkey){
+    try{
+      var ab=await ocFetchBuf("https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM?output_format=mp3_44100_128",{method:"POST",headers:{"xi-api-key":elkey,"Content-Type":"application/json"},body:JSON.stringify({text:text,model_id:"eleven_flash_v2_5",voice_settings:{stability:0.5,similarity_boost:0.75}})},2,acs);
+      return {list:[await actx.decodeAudioData(ab.slice(0))],src:"ElevenLabs"};
+    }catch(e){}
+  }
+  try{
+    var chunks=ocChunk(text),list=[];
+    for(var i=0;i<chunks.length;i++){
+      var ab2=await ocFetchBuf(ocGoogleURL(chunks[i],tl),null,2,acs);
+      list.push(await actx.decodeAudioData(ab2.slice(0)));
+      if(i<chunks.length-1)await new Promise(function(r){setTimeout(r,250)});
+    }
+    return {list:list,src:"free Google TTS"};
+  }catch(e2){}
+  return null;
+}
+function ocMusic(actx,dst,startAt,totalSec){
+  try{
+    var g=actx.createGain();g.gain.value=0.045;
+    var lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=820;
+    var o1=actx.createOscillator();o1.type="sine";o1.frequency.value=110;
+    var o2=actx.createOscillator();o2.type="sine";o2.frequency.value=164.8;
+    var o3=actx.createOscillator();o3.type="triangle";o3.frequency.value=220;
+    var g3=actx.createGain();g3.gain.value=0.35;
+    var lfo=actx.createOscillator();lfo.frequency.value=0.11;
+    var lg=actx.createGain();lg.gain.value=0.02;
+    lfo.connect(lg);lg.connect(g.gain);
+    o1.connect(lp);o2.connect(lp);o3.connect(g3);g3.connect(lp);
+    lp.connect(g);g.connect(dst);
+    o1.start(startAt);o2.start(startAt);o3.start(startAt);lfo.start(startAt);
+    var stopAt=startAt+Math.min(totalSec+1,1200);
+    o1.stop(stopAt);o2.stop(stopAt);o3.stop(stopAt);lfo.stop(stopAt);
+  }catch(e){}
+}
+function ocDrawTitle(ctx,title,w,h){
+  var fs=Math.round(w*0.062);
+  ctx.font="800 "+fs+"px system-ui,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif";
+  ctx.textAlign="center";
+  var lines=forgeWrap(ctx,title,w*0.8);
+  var lh=Math.round(fs*1.3);
+  var bh=lines.length*lh+fs*1.2;
+  ctx.fillStyle="rgba(10,14,24,0.62)";
+  forgeRound(ctx,w*0.06,h*0.09,w-2*w*0.06,bh,Math.round(fs*0.4));
+  ctx.shadowColor="rgba(0,0,0,0.9)";ctx.shadowBlur=Math.round(fs*0.25);
+  var y=h*0.09+fs;
+  for(var i=0;i<lines.length;i++){ctx.fillStyle=i===0?"#ffc46a":"#ffffff";ctx.fillText(lines[i],w/2,y+i*lh)}
+  ctx.shadowBlur=0;
+}
+async function ocVoiceTest(btn){
+  var inp=document.getElementById("ocelkey");
+  var elkey=cleanKey(inp.value);
+  if(elkey)ocPutEl(elkey);
+  elkey=elkey||ocGetEl();
+  var old=btn.textContent;btn.disabled=true;btn.textContent="Testing…";
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var actx=new AC();if(actx.resume)try{actx.resume()}catch(e){}
+    var r=await ocSceneAudio(actx,elkey?"Ye aapki ElevenLabs key se bana voice sample hai. Poore video me aisi hi HD voice aayegi.":"Ye free Google TTS ka voice sample hai. Proxy busy ho gaya to scene silent rehta hai — tab dobara test karo.",elkey,null);
+    if(!r){ocSet(null,"Voice source fail hua — free proxy busy hai ya network slow. Video phir bhi banegi (captions ke saath). ElevenLabs free key daal ke dobara test karo — wo zyada reliable hai.","warn")}
+    else{
+      var src=actx.createBufferSource();src.buffer=r.list[0];src.connect(actx.destination);src.start();
+      ocSet(null,"Voice chal rahi hai ("+r.src+") — sun lo. Yahi voice video me lagegi.","ok");
+    }
+  }catch(e){ocSet(null,"Voice test fail: "+String(e.message||e).slice(0,80),"err")}
+  btn.disabled=false;btn.textContent=old;
+}
+function ocToManual(){
+  if(!OC_LAST||!OC_LAST.narrs||!OC_LAST.narrs.length){ocSet(null,"Pehle One-Click video banao — us script ki lines manual mode me aa jayengi.","warn");return}
+  document.getElementById("fscript").value=OC_LAST.narrs.join("\n");
+  var d=document.getElementById("fmanual");if(d)d.open=true;
+  var el=document.getElementById("fscript");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function ocFinishCancel(){
+  if(FORGE&&FORGE.acs){for(var i=0;i<FORGE.acs.length;i++){try{FORGE.acs[i].abort()}catch(e){}}}
+  if(FORGE&&FORGE.actx){try{FORGE.actx.close()}catch(e){}}
+  FORGE=null;ocBtnReset();
+  ocSet(null,"Cancel kar diya — kuch bhi save nahi hua. Dobara try karo.","warn");
+}
+async function oneClick(){
+  var btn=document.getElementById("ocbtn"),box=document.getElementById("fbox");
+  if(FORGE){FORGE.cancel=true;return}
+  var topic=document.getElementById("octopic").value.trim();
+  if(topic.length<4){ocSet(null,"Pehle topic likho — ek line me (e.g. 2000 rupaye ke andar best earbuds).","warn");return}
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){ocSet(null,"Ye browser video recording support nahi karta — Chrome, Edge ya Firefox ka latest version use karo.","err");return}
+  var lang=document.getElementById("oclang").value;
+  var n=parseInt(document.getElementById("occount").value,10)||5;
+  var wantVoice=document.getElementById("ocvoice").checked;
+  var wantMusic=document.getElementById("ocmusic").checked;
+  var elkeyIn=cleanKey(document.getElementById("ocelkey").value);
+  if(elkeyIn)ocPutEl(elkeyIn);
+  var elkey=elkeyIn||ocGetEl();
+  var size=document.getElementById("faspect").value.split("x").map(Number);
+  var w=size[0],h=size[1];
+  FORGE={cancel:false,acs:[],actx:null};
+  btn.classList.remove("go");btn.textContent="Cancel karo";
+  box.innerHTML='<span style="color:var(--dim);font-size:14px">Pipeline chalu — progress left card me dekho…</span>';
+  var acs=FORGE.acs,scriptSrc="template",voiceSrc=null;
+  /* step 1: script */
+  ocSet(4,"Step 1/4 — script ban rahi hai (key hai to AI likhega, warna built-in template)…");
+  var script=await ocLLMScript(topic,lang,n);
+  if(FORGE.cancel){ocFinishCancel();return}
+  if(script){scriptSrc="ai";ocSet(10,"Script ready (AI) — "+script.scenes.length+" scenes"+(script.title?" · title: "+script.title:"")+".")}
+  else{script=ocTemplate(topic,lang,n);ocSet(9,"AI script nahi ban payi (key nahi ya busy) — built-in template script use ho rahi hai. Baad me Manual mode me edit kar sakte ho.","warn")}
+  var narrs=script.scenes.map(function(s){return s.narration});
+  /* step 2: voice */
+  var actx=null,audios=[];
+  if(wantVoice||wantMusic){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    actx=new AC();FORGE.actx=actx;
+    if(actx.resume)try{actx.resume()}catch(e){}
+  }
+  if(wantVoice){
+    var okv=0;
+    for(var i=0;i<narrs.length;i++){
+      if(FORGE.cancel){ocFinishCancel();return}
+      ocSet(12+Math.round(28*(i/narrs.length)),"Step 2/4 — voice ban rahi hai (scene "+(i+1)+"/"+narrs.length+")…"+(elkey?" (ElevenLabs key mila)":" (free Google TTS — 10-20 sec per scene)"));
+      var r=await ocSceneAudio(actx,narrs[i],elkey,acs);
+      audios.push(r);
+      if(r){okv++;if(!voiceSrc)voiceSrc=r.src}
+    }
+    if(!okv){ocSet(40,"Free voice sources fail ho gaye — video captions ke saath banegi (silent scenes). ElevenLabs free key daalo to voice reliable + HD hoti hai.","warn")}
+  }
+  if(FORGE.cancel){ocFinishCancel();return}
+  /* step 3: images */
+  var imgs=[],miss=0;
+  for(var i2=0;i2<script.scenes.length;i2++){
+    if(FORGE.cancel){ocFinishCancel();return}
+    ocSet(42+Math.round(38*(i2/script.scenes.length)),"Step 3/4 — scene "+(i2+1)+"/"+script.scenes.length+" ki AI image ban rahi hai… (10-30 sec per image)");
+    var sc=script.scenes[i2];
+    var ip=((sc.img?sc.img+", ":"")+document.getElementById("fstyle").value);
+    var im=await forgeLoadImg(ocImgURL(ip,i2,size),45000);
+    if(!im)im=await forgeLoadImg(ocImgURL(ip,i2,size),45000);
+    if(!im)miss++;
+    imgs.push(im);
+  }
+  if(FORGE.cancel){ocFinishCancel();return}
+  /* step 4: compose + record */
+  ocSet(82,"Step 4/4 — compose + recording shuru…");
+  var dst=null,hasAudio=false;
+  var pad=0.65,durs=[],sceneBufs=[];
+  for(var i3=0;i3<script.scenes.length;i3++){
+    var a=audios[i3];
+    if(a){
+      var dur=0;
+      for(var k=0;k<a.list.length;k++)dur+=a.list[k].duration;
+      dur+=0.12*(a.list.length-1);
+      durs.push(Math.max(2.4,dur+pad));sceneBufs.push(a.list);
+    }else{durs.push(4);sceneBufs.push(null)}
+  }
+  var totalSec=durs.reduce(function(x,y){return x+y},0);
+  var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+  canvas.style.cssText="max-width:100%;max-height:440px;border-radius:10px;border:1px solid var(--line);display:block;margin:0 auto;background:#0d1320";
+  var ctx=canvas.getContext("2d");
+  box.innerHTML="";box.appendChild(canvas);
+  forgeDraw(ctx,imgs[0],narrs[0],0,0,w,h,script.scenes.length);
+  if(script.title)ocDrawTitle(ctx,script.title,w,h);
+  var stream=canvas.captureStream(30);
+  var startAt=0;
+  if(actx){
+    dst=actx.createMediaStreamDestination();
+    startAt=actx.currentTime+0.45;
+    var off=startAt;
+    for(var s3=0;s3<sceneBufs.length;s3++){
+      if(sceneBufs[s3]){
+        var acc=off;
+        for(var k3=0;k3<sceneBufs[s3].length;k3++){
+          var src2=actx.createBufferSource();src2.buffer=sceneBufs[s3][k3];src2.connect(dst);src2.start(acc);
+          acc+=sceneBufs[s3][k3].duration+0.12;
+        }
+        hasAudio=true;
+      }
+      off+=durs[s3];
+    }
+    if(wantMusic){ocMusic(actx,dst,startAt,totalSec);hasAudio=true}
+    if(hasAudio){
+      var trs=dst.stream.getAudioTracks();
+      for(var t2=0;t2<trs.length;t2++)stream.addTrack(trs[t2]);
+    }
+  }
+  var mime="",ext="webm";
+  var cands=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4"];
+  for(var c2=0;c2<cands.length;c2++){if(MediaRecorder.isTypeSupported(cands[c2])){mime=cands[c2];ext=cands[c2].indexOf("mp4")>=0?"mp4":"webm";break}}
+  var rec;
+  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4000000}:{})}catch(e){
+    if(FORGE.actx){try{FORGE.actx.close()}catch(e2){}}
+    FORGE=null;ocBtnReset();ocSet(null,"Recorder start nahi hua: "+String(e.message||e).slice(0,80),"err");return}
+  var chunks=[];
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  var stopped=new Promise(function(res){rec.onstop=res});
+  rec.start(500);
+  var t0=hasAudio?Date.now()+Math.round((startAt-actx.currentTime)*1000):Date.now();
+  var cum=[],cc=0;
+  for(var q=0;q<durs.length;q++){cum.push(cc);cc+=durs[q]}
+  var totalMs=cc*1000,lastP=-1;
+  await new Promise(function(res){
+    (function loop(){
+      var el=Date.now()-t0;
+      if(FORGE.cancel||el>=totalMs){res();return}
+      if(el<0){forgeDraw(ctx,imgs[0],narrs[0],0,0,w,h,script.scenes.length);if(script.title)ocDrawTitle(ctx,script.title,w,h);requestAnimationFrame(loop);return}
+      var es=el/1000;
+      var si=0;while(si<cum.length-1&&es>=cum[si+1])si++;
+      var prog=(es-cum[si])/durs[si];
+      forgeDraw(ctx,imgs[si],narrs[si],si,prog,w,h,script.scenes.length);
+      if(si===0&&es<1.8&&script.title)ocDrawTitle(ctx,script.title,w,h);
+      var p=82+Math.round(16*es*1000/totalMs);
+      if(p!==lastP){lastP=p;ocSet(p,"Recording… "+Math.ceil((totalMs-el)/1000)+" sec baaki — preview dekho, tab open rakho.")}
+      requestAnimationFrame(loop);
+    })();
+  });
+  await new Promise(function(r){setTimeout(r,350)});
+  try{rec.stop()}catch(e){}
+  await stopped;
+  if(FORGE.actx){try{FORGE.actx.close()}catch(e){}}
+  if(FORGE.cancel){FORGE=null;ocBtnReset();ocSet(null,"Cancel kar diya — recording hata di. Dobara try karo.","warn");return}
+  FORGE=null;ocBtnReset();
+  var blob=new Blob(chunks,{type:mime||"video/webm"});
+  var url=URL.createObjectURL(blob);
+  box.innerHTML="";
+  var vid=document.createElement("video");vid.src=url;vid.controls=true;vid.style.cssText="max-width:100%;max-height:440px;border-radius:10px;border:1px solid var(--line);display:block;margin:0 auto";
+  box.appendChild(vid);
+  var row=document.createElement("div");row.style.cssText="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap";
+  var a=document.createElement("a");a.href=url;a.download="one-click-video-"+Date.now()+"."+ext;a.className="btn go";a.textContent="Download video (."+ext+")";
+  row.appendChild(a);
+  var eb=document.createElement("button");eb.className="btn";eb.textContent="Script edit karke dobara banao";eb.onclick=ocToManual;
+  row.appendChild(eb);
+  box.appendChild(row);
+  OC_LAST={narrs:narrs,title:script.title};
+  ocSet(null,"Ho gaya! 🎉 "+script.scenes.length+" scenes · "+Math.round(cc)+" sec · ."+ext+" (YouTube/Shorts direct upload)."+(voiceSrc?" Voice: "+voiceSrc+".":" Voice nahi lag payi — captions wali video hai.")+(miss?" "+miss+" scene pe image nahi bani — gradient dikha.":"")+(scriptSrc==="template"?" Script template se bani thi — 'Script edit karke dobara banao' dabake scenes badal lo.":" Pasand nahi? Topic badlo ya dobara dabao — har baar fresh images."),"ok");
 }
 
 /* ---------- init ---------- */
