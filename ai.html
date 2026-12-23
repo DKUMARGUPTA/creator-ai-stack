@@ -1110,7 +1110,7 @@ async function forge(){
   try{rec.stop()}catch(e){}
   await stopped;
   if(ms){try{ms.getTracks().forEach(function(t){t.stop()})}catch(e){}}
-  if(actx){try{actx.close()}catch(e){}}
+  if(actx){ocCloseAC(actx)}
   if(FORGE.cancel){forgeFinish("Cancel kar diya — recording hata di. Dobara try karo.","warn");return}
   var blob=new Blob(chunks,{type:mime||"video/webm"});
   var url=URL.createObjectURL(blob);
@@ -1317,9 +1317,13 @@ function ocToManual(){
   var d=document.getElementById("fmanual");if(d)d.open=true;
   var el=document.getElementById("fscript");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"center"});
 }
+function ocCloseAC(actx){
+  if(!actx)return;
+  try{var cp=actx.close();if(cp&&cp.catch)cp.catch(function(){})}catch(e){}
+}
 function ocFinishCancel(){
   if(FORGE&&FORGE.acs){for(var i=0;i<FORGE.acs.length;i++){try{FORGE.acs[i].abort()}catch(e){}}}
-  if(FORGE&&FORGE.actx){try{FORGE.actx.close()}catch(e){}}
+  if(FORGE&&FORGE.actx){ocCloseAC(FORGE.actx)}
   FORGE=null;ocBtnReset();
   ocSet(null,"Cancel kar diya — kuch bhi save nahi hua. Dobara try karo.","warn");
 }
@@ -1429,7 +1433,7 @@ async function oneClick(){
   for(var c2=0;c2<cands.length;c2++){if(MediaRecorder.isTypeSupported(cands[c2])){mime=cands[c2];ext=cands[c2].indexOf("mp4")>=0?"mp4":"webm";break}}
   var rec;
   try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4000000}:{})}catch(e){
-    if(FORGE.actx){try{FORGE.actx.close()}catch(e2){}}
+    if(FORGE.actx){ocCloseAC(FORGE.actx)}
     FORGE=null;ocBtnReset();ocSet(null,"Recorder start nahi hua: "+String(e.message||e).slice(0,80),"err");return}
   var chunks=[];
   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
@@ -1457,13 +1461,13 @@ async function oneClick(){
   await new Promise(function(r){setTimeout(r,350)});
   try{rec.stop()}catch(e){}
   await stopped;
-  if(FORGE.actx){try{FORGE.actx.close()}catch(e){}}
+  if(FORGE.actx){ocCloseAC(FORGE.actx)}
   if(FORGE.cancel){FORGE=null;ocBtnReset();ocSet(null,"Cancel kar diya — recording hata di. Dobara try karo.","warn");return}
   FORGE=null;ocBtnReset();
   var blob=new Blob(chunks,{type:mime||"video/webm"});
   var url=URL.createObjectURL(blob);
   box.innerHTML="";
-  var vid=document.createElement("video");vid.src=url;vid.controls=true;vid.style.cssText="max-width:100%;max-height:440px;border-radius:10px;border:1px solid var(--line);display:block;margin:0 auto";
+  var vid=document.createElement("video");vid.src=url;vid.controls=true;vid.preload="metadata";vid.style.cssText="max-width:100%;max-height:440px;border-radius:10px;border:1px solid var(--line);display:block;margin:0 auto";
   box.appendChild(vid);
   var row=document.createElement("div");row.style.cssText="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap";
   var a=document.createElement("a");a.href=url;a.download="one-click-video-"+Date.now()+"."+ext;a.className="btn go";a.textContent="Download video (."+ext+")";
