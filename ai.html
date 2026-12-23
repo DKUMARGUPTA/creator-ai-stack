@@ -1124,6 +1124,10 @@ async function forge(){
 }
 
 /* ---------- One-Click Video: topic → script → images → voice → file ---------- */
+/* benign noise filter: Chrome internally rejects when an AudioContext with scheduled sources is closed — video is already complete at that point */
+window.addEventListener("unhandledrejection",function(e){
+  if(e&&e.reason&&String((e.reason&&e.reason.message)||e.reason).indexOf("AudioContext is closed")>=0){try{e.preventDefault()}catch(x){}}
+});
 var OC_LAST=null,EL_STORE="cas_el_key";
 function ocGetEl(){try{return cleanKey(localStorage.getItem(EL_STORE)||"")}catch(e){return ""}}
 function ocPutEl(v){try{localStorage.setItem(EL_STORE,v)}catch(e){}}
@@ -1301,7 +1305,7 @@ async function ocVoiceTest(btn){
   var old=btn.textContent;btn.disabled=true;btn.textContent="Testing…";
   try{
     var AC=window.AudioContext||window.webkitAudioContext;
-    var actx=new AC();if(actx.resume)try{actx.resume()}catch(e){}
+    var actx=new AC();if(actx.resume){try{var rp2=actx.resume();if(rp2&&rp2.catch)rp2.catch(function(){})}catch(e){}}
     var r=await ocSceneAudio(actx,elkey?"Ye aapki ElevenLabs key se bana voice sample hai. Poore video me aisi hi HD voice aayegi.":"Ye free Google TTS ka voice sample hai. Proxy busy ho gaya to scene silent rehta hai — tab dobara test karo.",elkey,null);
     if(!r){ocSet(null,"Voice source fail hua — free proxy busy hai ya network slow. Video phir bhi banegi (captions ke saath). ElevenLabs free key daal ke dobara test karo — wo zyada reliable hai.","warn")}
     else{
@@ -1358,7 +1362,7 @@ async function oneClick(){
   if(wantVoice||wantMusic){
     var AC=window.AudioContext||window.webkitAudioContext;
     actx=new AC();FORGE.actx=actx;
-    if(actx.resume)try{actx.resume()}catch(e){}
+    if(actx.resume){try{var rp=actx.resume();if(rp&&rp.catch)rp.catch(function(){})}catch(e){}}
   }
   if(wantVoice){
     var okv=0;
