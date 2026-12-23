@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="creator-ai-stack — 22 Free AI Skills for YouTube Creators">
 <meta name="twitter:description" content="Ideas, research, scripts, voice, thumbnails, QA, SEO, subtitles, dubbing — 22 open-source skills for Indian creators, online and offline. Plus 40 ready-made video examples.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Cpath d='M22 16l30 16-30 16z' fill='%23ff7a52'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,44 +42,183 @@
 }
 </script>
 <style>
-  :root{--bg:#0a0e15;--bg2:#0d1320;--card:#121a29;--line:#22304a;--txt:#e9edf6;--dim:#94a1bd;--acc:#ffb454;--acc2:#ff7a52;--ok:#3ddc97;--warn:#fbbf24;}
-  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-  body{background:var(--bg);color:var(--txt);line-height:1.6}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{padding:80px 0 60px;text-align:center;background:radial-gradient(900px 420px at 50% -8%,rgba(255,160,84,.16),transparent 62%),linear-gradient(180deg,#0e1526 0%,var(--bg) 80%)}
-  h1{font-size:44px;font-weight:900;line-height:1.15}
-  h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--acc)}
-  .sub{color:var(--dim);max-width:640px;margin:18px auto 0;font-size:18px}
-  .cta{display:inline-block;margin-top:28px;padding:14px 32px;border-radius:12px;font-weight:800;text-decoration:none;color:#0b0d12;background:linear-gradient(90deg,var(--acc),var(--acc2))}
-  .cta.ghost{background:none;border:1px solid var(--line);color:var(--txt);margin-left:12px}
-  section{padding:56px 0}
-  h2{font-size:30px;font-weight:900;margin-bottom:8px}
-  .kicker{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:28px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .card b{display:block;margin-bottom:4px}
-  .card small{color:var(--dim)}
-  .pill{display:inline-block;font-size:11px;padding:2px 10px;border-radius:99px;background:#1d2436;color:var(--acc);margin-bottom:10px}
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
-  summary{font-weight:700;cursor:pointer}
-  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
-  @media(max-width:640px){h1{font-size:32px}.cta.ghost{margin:12px 12px 0 0}}
-  /* top nav */
-  .nav{position:sticky;top:0;z-index:50;background:rgba(10,14,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav .wrap{display:flex;align-items:center;gap:14px;height:54px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-  .nav .wrap::-webkit-scrollbar{display:none}
-  .logo{font-weight:900;font-size:15px;color:var(--txt);text-decoration:none;letter-spacing:-.3px;margin-right:auto}
+  /* ============ design tokens ============ */
+  :root{
+    --bg:#060a13;--bg-soft:#0a1120;
+    --surface:rgba(255,255,255,.035);--surface2:#0c1322;
+    --line:rgba(151,168,205,.14);--line2:rgba(151,168,205,.32);
+    --txt:#f2f5fc;--body:#c3cce2;--dim:#8e9ab8;
+    --acc:#ffb454;--acc2:#ff6a3d;--pink:#ff5e62;
+    --grad:linear-gradient(115deg,#ffc46a,#ff8a4c 48%,#ff5e62);
+    --grad-soft:linear-gradient(135deg,rgba(255,180,84,.16),rgba(255,94,98,.10));
+    --ok:#3ddc97;--vio:#a78bfa;--cyan:#56ccf2;--warn:#fbbf24;--err:#ff8a8a;
+    --r:18px;--navh:62px;
+    --shadow:0 18px 50px rgba(2,6,16,.55);
+    --font:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:var(--font)}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{background:
+    radial-gradient(1100px 560px at 88% -120px,rgba(255,122,82,.13),transparent 62%),
+    radial-gradient(900px 520px at -12% 26%,rgba(140,110,255,.09),transparent 55%),
+    var(--bg);
+    color:var(--body);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{color:var(--txt);letter-spacing:-.02em}
+  a{color:var(--acc)}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+  ::selection{background:rgba(255,138,76,.35)}
+
+  /* ============ nav ============ */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(6,10,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:4px;min-height:var(--navh);flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  .logo{font-weight:800;font-size:16px;color:var(--txt);text-decoration:none;letter-spacing:-.3px;margin-right:auto;display:inline-flex;align-items:center;gap:9px}
+  .logo .mark{width:26px;height:26px;border-radius:8px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px}
+  .logo .mark svg{width:12px;height:12px;display:block}
   .logo b{color:var(--acc)}
-  .nlink{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:8px}
-  .nlink:hover{color:var(--txt);background:rgba(255,180,84,.08)}
-  .nlink.on{color:var(--acc)}
-  .nlink.gh{color:var(--txt);background:linear-gradient(135deg,var(--acc),var(--acc2));font-weight:800;padding:7px 14px;border-radius:9px}
+  .nlink{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;padding:8px 13px;border-radius:10px;transition:color .15s,background .15s}
+  .nlink:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+  .nlink.on{color:var(--txt);background:rgba(255,180,84,.10);box-shadow:inset 0 0 0 1px rgba(255,180,84,.28)}
+  .nlink.gh{color:#150a05;background:var(--grad);font-weight:800;padding:8px 15px;border-radius:11px;margin-left:6px;box-shadow:0 6px 18px rgba(255,110,70,.28)}
+  .nlink.gh:hover{filter:brightness(1.07);color:#150a05}
+
+  /* ============ buttons ============ */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:14px;font-weight:800;font-size:15.5px;padding:14px 26px;border:1px solid transparent;cursor:pointer;transition:transform .15s,filter .15s,border-color .15s,color .15s,background .15s}
+  .btn.p{background:var(--grad);color:#150a05;box-shadow:0 12px 32px rgba(255,110,70,.30)}
+  .btn.p:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .btn.g{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--txt)}
+  .btn.g:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+  .btn.sm{font-size:13.5px;padding:9px 16px;border-radius:11px}
+  .tlink{color:var(--acc);font-weight:700;text-decoration:none;font-size:15px}
+  .tlink:hover{text-decoration:underline}
+
+  /* ============ hero ============ */
+  .hero{padding:84px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc);background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.26);padding:7px 14px;border-radius:99px}
+  .kicker .dot{width:7px;height:7px;border-radius:99px;background:var(--grad);box-shadow:0 0 10px rgba(255,138,76,.8)}
+  h1{font-size:clamp(36px,5.2vw,58px);font-weight:900;line-height:1.06;margin-top:22px}
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lede{color:var(--dim);font-size:18px;max-width:560px;margin-top:20px}
+  .lede b{color:var(--body)}
+  .checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--body);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+  .check svg{width:13px;height:13px;flex:0 0 13px}
+  .ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:32px}
+  .trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+  .trust div b{display:block;color:var(--txt);font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .trust div span{color:var(--dim);font-size:12.5px}
+
+  /* hero app mock */
+  .mock{background:linear-gradient(180deg,#0e1526,#0a0f1c);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .mock-bar{height:42px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .mock-bar i{width:11px;height:11px;border-radius:99px;display:inline-block}
+  .mock-bar i:nth-child(1){background:#ff5f57}.mock-bar i:nth-child(2){background:#febc2e}.mock-bar i:nth-child(3){background:#28c840}
+  .mock-url{margin-left:10px;flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--dim);padding:4px 12px;font-family:var(--mono);white-space:nowrap;overflow:hidden}
+  .mock-body{padding:22px;display:grid;gap:14px}
+  .mock-row{display:flex;gap:8px;flex-wrap:wrap}
+  .mchip{font-size:11.5px;font-weight:700;color:var(--dim);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 11px;display:inline-flex;align-items:center;gap:6px}
+  .mchip.on{color:#150a05;background:var(--grad);border-color:transparent}
+  .mock-prompt{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13px;color:var(--body);line-height:1.55}
+  .mock-prompt .ph{color:var(--dim)}
+  .mock-btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#150a05;font-weight:800;font-size:13px;border-radius:10px;padding:9px 18px;box-shadow:0 8px 22px rgba(255,110,70,.3)}
+  .mock-out{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:9px}
+  .mline{height:9px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
+  .mline.w1{width:92%}.mline.w2{width:76%}.mline.w3{width:85%}.mline.w4{width:58%;background:linear-gradient(90deg,rgba(255,180,84,.5),rgba(255,94,98,.3))}
+  .mock-tag{font-size:10.5px;color:var(--ok);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+  .mock-tag i{width:6px;height:6px;border-radius:99px;background:var(--ok);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ============ sections ============ */
+  section{padding:76px 0}
+  .shead{max-width:720px}
+  .shead h2{font-size:clamp(25px,3.2vw,34px);font-weight:800;margin-top:16px}
+  .shead .lede{font-size:16.5px;margin-top:12px}
+  .srow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;transition:transform .18s,border-color .18s,background .18s}
+  .step:hover{transform:translateY(-3px);border-color:rgba(255,180,84,.4)}
+  .step .n{width:38px;height:38px;border-radius:12px;background:var(--grad);color:#150a05;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(255,110,70,.28)}
+  .step h3{font-size:17px;margin-top:16px}
+  .step p{color:var(--dim);font-size:14.5px;margin-top:8px}
+  .step .lnk{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
+  .step .lnk:hover{text-decoration:underline}
+
+  /* skill cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:40px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .18s,border-color .18s,background .18s;display:flex;flex-direction:column;gap:10px}
+  .card:hover{transform:translateY(-3px);border-color:var(--line2);background:rgba(255,255,255,.055)}
+  .ctop{display:flex;align-items:center;gap:13px}
+  .tile{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 42px;background:var(--grad-soft);border:1px solid rgba(255,180,84,.3)}
+  .tile.t1{background:rgba(61,220,151,.10);border-color:rgba(61,220,151,.3)}
+  .tile.t2{background:rgba(167,139,250,.10);border-color:rgba(167,139,250,.3)}
+  .tile.t3{background:rgba(86,204,242,.10);border-color:rgba(86,204,242,.3)}
+  .card b{color:var(--txt);font-size:16.5px;font-weight:800;letter-spacing:-.01em;display:block}
+  .card small{color:var(--dim);font-size:14px;line-height:1.6;display:block}
+  .pill{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim);width:fit-content}
+  .pill.t1{color:var(--ok);border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.08)}
+  .pill.t2{color:var(--vio);border-color:rgba(167,139,250,.35);background:rgba(167,139,250,.08)}
+  .pill.t3{color:var(--cyan);border-color:rgba(86,204,242,.35);background:rgba(86,204,242,.08)}
+  .pill.acc{color:var(--acc);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+  .card .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--acc);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .card .go:hover{text-decoration:underline}
+
+  /* free banner */
+  .banner{background:linear-gradient(135deg,rgba(255,180,84,.10),rgba(255,94,98,.08));border:1px solid rgba(255,180,84,.30);border-radius:22px;padding:34px 38px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:40px}
+  .banner h3{font-size:clamp(19px,2.4vw,24px)}
+  .banner p{color:var(--dim);font-size:15px;margin-top:6px;max-width:620px}
+  .banner .btn{flex:0 0 auto}
+
+  /* faq */
+  details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0;margin-top:14px;overflow:hidden;transition:border-color .15s}
+  details:hover{border-color:var(--line2)}
+  details[open]{border-color:rgba(255,180,84,.35)}
+  summary{font-weight:700;color:var(--txt);cursor:pointer;padding:18px 22px;display:flex;align-items:center;gap:12px;list-style:none;font-size:15.5px}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+  details[open] .chev{transform:rotate(45deg);background:var(--grad-soft);border-color:rgba(255,180,84,.4)}
+  .faq-body{padding:0 22px 20px;color:var(--dim);font-size:14.5px;line-height:1.7}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:44px 0 52px;margin-top:20px}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer .fl{display:flex;gap:18px;flex-wrap:wrap}
+  footer a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600}
+  footer a:hover{color:var(--acc)}
+  .fnote{color:#5f6b87;font-size:13px}
+
+  /* back to top */
+  #btt{position:fixed;right:22px;bottom:22px;z-index:70;width:44px;height:44px;border-radius:99px;border:1px solid var(--line2);background:rgba(10,16,30,.9);backdrop-filter:blur(8px);color:var(--acc);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:translateY(8px)}
+  #btt.show{opacity:1;pointer-events:auto;transform:none}
+  #btt:hover{border-color:var(--acc)}
+
+  @media(max-width:980px){
+    .hero{padding:56px 0 60px}
+    .hero .wrap{grid-template-columns:1fr;gap:44px}
+    .hero .mock{max-width:560px}
+    .steps{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    .steps{grid-template-columns:1fr}
+    section{padding:56px 0}
+    .trust{gap:18px}
+    .ctas .btn{width:100%}
+    .banner{padding:26px 22px}
+    .banner .btn{width:100%}
+    .nlink{padding:7px 10px;font-size:13.5px}
+    .nlink.gh{margin-left:0}
+  }
 </style>
 </head>
 <body>
 
 <nav class="nav"><div class="wrap">
-<a class="logo" href="index.html">creator-<b>ai</b>-stack</a>
+  <a class="logo" href="index.html"><span class="mark"><svg viewBox="0 0 12 12" fill="none"><path d="M2 1.5l8.5 4.5L2 10.5z" fill="#150a05"/></svg></span>creator-<b>ai</b>-stack</a>
   <a class="nlink on" href="index.html">Home</a>
   <a class="nlink" href="skills.html">Skill Library</a>
   <a class="nlink" href="videos.html">Video Examples</a>
@@ -86,87 +226,176 @@
   <a class="nlink gh" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub ↗</a>
 </div></nav>
 
-<header>
+<header class="hero">
   <div class="wrap">
-    <h1>creator-ai-stack<br><span>Your free AI content team for YouTube</span></h1>
-    <p class="sub">22 self-owned AI skills that run the full pipeline — viral ideas, research briefs, plans, spoken Hinglish scripts, human-sounding AI voice, code-based thumbnails and B-roll, a pre-upload QA gate, SEO, chapters, comments, retention, audits, style playbooks, plus subtitles, dubbing and translation for second-language reach. Zero API keys needed to start. Plus 40 ready-made video examples — dekho, copy karo, banao.</p>
-    <a class="cta" href="ai.html">AI Studio — key daalo, abhi banao</a>
-    <a class="cta ghost" href="skills.html">Skill Library — 22 free prompts</a>
-    <a class="cta ghost" href="videos.html">40 Video Examples</a>
-    <a class="cta ghost" href="https://github.com/DKUMARGUPTA/creator-ai-stack">View on GitHub</a>
+    <div>
+      <span class="kicker"><i class="dot"></i>Open source · MIT · ₹0 forever</span>
+      <h1>Your free AI content team <span class="grad">for YouTube</span></h1>
+      <p class="lede">22 AI skills poora pipeline chalate hain — <b>viral idea, research, Hinglish script, human-sounding voice, thumbnail, SEO, dubbing</b> tak. Zero API keys se shuru. Plus 40 ready video recipes aur on-page AI Studio.</p>
+      <div class="checks">
+        <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No API keys to start</span>
+        <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Hinglish-first prompts</span>
+        <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works offline — one file</span>
+        <span class="check"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No login, no paywall</span>
+      </div>
+      <div class="ctas">
+        <a class="btn p" href="ai.html">AI Studio kholo — abhi banao<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7.5 3.5M11 7l-3.5 3.5" stroke="#150a05" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn g" href="skills.html">22 free skills dekho</a>
+        <a class="tlink" href="videos.html">40 video examples →</a>
+      </div>
+      <div class="trust">
+        <div><b>22</b><span>self-owned skills</span></div>
+        <div><b>40</b><span>video recipes</span></div>
+        <div><b>142</b><span>verified free APIs</span></div>
+        <div><b>₹0</b><span>forever · MIT</span></div>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">creatorhub-flame.vercel.app/ai.html</span></div>
+      <div class="mock-body">
+        <div class="mock-row">
+          <span class="mchip on">1 · Key</span><span class="mchip on">2 · Model</span><span class="mchip on">3 · Idea</span><span class="mchip">4 · Generate</span>
+        </div>
+        <div class="mock-prompt"><span class="ph">Idea →</span> 10 minute ka video: 2000 rupaye ke best budget earbuds, kaunsa lena chahiye</div>
+        <div><span class="mock-btn">Generate karo</span></div>
+        <div class="mock-out">
+          <span class="mock-tag"><i></i>AI likh raha hai…</span>
+          <span class="mline w1"></span><span class="mline w2"></span><span class="mline w3"></span><span class="mline w4"></span>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<section>
+<section id="how" style="padding-top:20px">
   <div class="wrap">
-    <span class="kicker">The Stack</span>
-    <h2>One pipeline. Every step covered.</h2>
-    <div class="grid">
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-viral</b><small>Outlier-based idea finder + 21 hook formulas, scored</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-research</b><small>Research brief before scripting — data points, audience questions, competitor gap</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-plan</b><small>Shoot-ready plan: structure, b-roll, retention spikes</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-script</b><small>Spoken Hinglish scripts that hold retention</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-voice</b><small>AI voice that sounds human — script, TTS, FFmpeg chain</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-visual</b><small>Thumbnails + animated B-roll as pure SVG code</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-package</b><small>Titles, thumbnail text, description, tags, end screens</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-edit · yt-shorts</b><small>Edit briefs + 3 looped Shorts from every video</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-qa</b><small>Pre-publish GO/NO-GO gate — promise check, slideshow risk, specs</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-seo · yt-chapters</b><small>Hindi/English keyword variants + validated chapters</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-comment · yt-retention · yt-audit</b><small>Reply system, drop diagnosis, 10-point channel audit</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-translate</b><small>Glossary-first 3-step translation — direct, reflect, rewrite</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-subtitles</b><small>Netflix-standard SRT — 42 chars/line, 2-line max</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-dub</b><small>Fit-to-slot dubbing — TTS cleaning + FFmpeg slot mix</small></div>
-      <div class="card"><span class="pill">Tier 1 · Free</span><b>yt-styles</b><small>4 channel style playbooks — palette, typography, captions, thumbnail language</small></div>
-      <div class="card"><span class="pill">Tier 2</span><b>yt-transcript · yt-reference</b><small>Transcript teardown + winning-video remix — paste any transcript</small></div>
-      <div class="card"><span class="pill">Tier 3</span><b>yt-studio</b><small>Your real channel data via your own Google Cloud project</small></div>
+    <div class="srow">
+      <div class="shead">
+        <span class="kicker"><i class="dot"></i>How it works</span>
+        <h2>Idea se video tak — 3 steps</h2>
+        <p class="lede">Koi terminal nahi, koi coding nahi. Browser me generate karo, prompt library se polish karo, machine par free tools se final video banao.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <h3>Idea daalo, AI se banao</h3>
+        <p>AI Studio me apni free OpenRouter key paste karo aur script, 10 viral ideas, SEO pack ya voice-over — sab page par hi generate karo. Bina key wala image generator bhi hai.</p>
+        <a class="lnk" href="ai.html">AI Studio kholo →</a>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <h3>Skill Library se polish karo</h3>
+        <p>22 Copy-Paste Prompts — har skill ka pura prompt copy karo, kisi bhi free AI chat me apne content ke saath paste karo. Search, filter, copy — ek hi file me.</p>
+        <a class="lnk" href="skills.html">Library dekho →</a>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <h3>Video file banao</h3>
+        <p>Browser me hi Video Forge (script → AI images → Short), ya laptop/Colab pe MoneyPrinterTurbo (stock footage + TTS voice + HD MP4). Voice, captions, thumbnails — sab free scripts ke saath.</p>
+        <a class="lnk" href="videos.html">Video recipes dekho →</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="stack" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <span class="kicker">Use It Free</span>
-    <h2>Online ya offline — dono option hain</h2>
+    <div class="srow">
+      <div class="shead">
+        <span class="kicker"><i class="dot"></i>The Stack</span>
+        <h2>One pipeline. Every step covered.</h2>
+        <p class="lede">Har skill ek Copy-Paste Prompt hai — copy karo, apne idea daalo, kisi bhi AI chat me chalao. Tier 1 ko keys ki zaroorat nahi.</p>
+      </div>
+      <a class="tlink" href="skills.html">Poora library kholo →</a>
+    </div>
     <div class="grid">
-      <div class="card"><span class="pill">Web · free</span><b>Skill Library (online)</b><small>Search all 22 skills, open one, copy the full prompt into any AI chat. No login, no install. <a style="color:var(--acc)" href="skills.html">Open the library →</a></small></div>
-      <div class="card"><span class="pill">Web + offline · free</span><b>40 Video Examples</b><small>"Video kaise banaye" — the 7-step loop plus 40 ready recipes: niche, format, skill chain and a copy-ready prompt for each. <a style="color:var(--acc)" href="videos.html">Open the examples →</a></small></div>
-      <div class="card"><span class="pill">Web · free · no signup</span><b>AI Studio + Free AI APIs</b><small>Paste your free OpenRouter key and generate scripts, viral ideas and SEO packs right on the page — no coding. Plus a zero-key image generator and 15 hand-picked free APIs with verified free-tier facts. <a style="color:var(--acc)" href="ai.html">Open AI Studio →</a></small></div>
-      <div class="card"><span class="pill">Offline · free</span><b>Skill Library (one file)</b><small>The whole library inside a single HTML file — download it and it works with zero internet: search, filters and copy buttons included. <a style="color:var(--acc)" href="skills.html" download="creator-ai-stack-offline.html">Download offline copy →</a></small></div>
-      <div class="card"><span class="pill">Offline · free</span><b>Full stack (ZIP or clone)</b><small>All 22 SKILL.md files plus CLI, scripts, docs, examples and tests — the complete pipeline on your machine. <a style="color:var(--acc)" href="https://github.com/DKUMARGUPTA/creator-ai-stack/archive/refs/heads/main.zip">Download ZIP →</a></small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🚀</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-viral</b><small>Outlier-based idea finder + 21 hook formulas, 50-mark scoring</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🔍</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-research</b><small>Research brief before scripting — data points, audience questions, competitor gap</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🗺️</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-plan</b><small>Shoot-ready plan: structure, b-roll, retention spikes</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">✍️</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-script</b><small>Spoken Hinglish scripts that hold retention</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🎙️</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-voice</b><small>AI voice that sounds human — script, TTS, FFmpeg chain</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🎨</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-visual</b><small>Thumbnails + animated B-roll as pure SVG code</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">📦</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-package</b><small>Titles, thumbnail text, description, tags, end screens</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">✂️</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-edit · yt-shorts</b><small>Edit briefs + 3 looped Shorts from every video</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">✅</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-qa</b><small>Pre-publish GO/NO-GO gate — promise check, slideshow risk, specs</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🔎</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-seo · yt-chapters</b><small>Hindi/English keyword variants + validated chapters</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">💬</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-comment · yt-retention · yt-audit</b><small>Reply system, drop diagnosis, 10-point channel audit</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🌐</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-translate</b><small>Glossary-first 3-step translation — direct, reflect, rewrite</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">📝</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-subtitles</b><small>Netflix-standard SRT — 42 chars/line, 2-line max</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🔊</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-dub</b><small>Fit-to-slot dubbing — TTS cleaning + FFmpeg slot mix</small></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🎭</span><span class="pill t1">Tier 1 · Free</span></div><b>yt-styles</b><small>4 channel style playbooks — palette, typography, captions, thumbnail language</small></div>
+      <div class="card"><div class="ctop"><span class="tile t2">📄</span><span class="pill t2">Tier 2</span></div><b>yt-transcript · yt-reference</b><small>Transcript teardown + winning-video remix — paste any transcript</small></div>
+      <div class="card"><div class="ctop"><span class="tile t3">📊</span><span class="pill t3">Tier 3</span></div><b>yt-studio</b><small>Your real channel data via your own Google Cloud project</small></div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="use" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <span class="kicker">Pricing</span>
-    <h2>Everything is free. No plans, no paywalls.</h2>
+    <div class="shead">
+      <span class="kicker"><i class="dot"></i>Use it free</span>
+      <h2>Online ya offline — dono option hain</h2>
+      <p class="lede">Har option zero setup ka: jo aapko easy lage, wahi uthao. Sab free, sab self-owned.</p>
+    </div>
     <div class="grid">
-      <div class="card"><span class="pill">₹0 · forever</span><b>All 22 skills</b><small>Full Copy-Paste Prompts for every skill — nothing locked behind a tier, nothing expires. Copy from the Skill Library and use them today.</small></div>
-      <div class="card"><span class="pill">₹0 · forever</span><b>The full pipeline</b><small>CLI, local voice, SVG thumbnails, whisper captions, dubbing tools — clone the repo or grab the ZIP and run everything on your own machine.</small></div>
-      <div class="card"><span class="pill">₹0 · forever</span><b>Web + offline</b><small>The Skill Library works in the browser and as a saved single file with zero internet. Both modes are free — no login, no account.</small></div>
-      <div class="card"><span class="pill">MIT license</span><b>Free to remix</b><small>Fork it, edit it, build your own services on it. The stack stays 100% self-owned and free for everyone, forever.</small></div>
+      <div class="card"><div class="ctop"><span class="tile">⚡</span><span class="pill acc">Web · no signup</span></div><b>AI Studio + Free AI APIs</b><small>Apni free OpenRouter key paste karo — script, ideas, SEO pack page par hi generate karo. Plus zero-key image generator aur 15 verified free APIs.</small><a class="go" href="ai.html">Open AI Studio →</a></div>
+      <div class="card"><div class="ctop"><span class="tile">📚</span><span class="pill acc">Web · free</span></div><b>Skill Library (online)</b><small>Sabhi 22 skills search karo, kholo, pura prompt kisi bhi AI chat me copy karo. No login, no install.</small><a class="go" href="skills.html">Open the library →</a></div>
+      <div class="card"><div class="ctop"><span class="tile">🎬</span><span class="pill acc">40 recipes</span></div><b>40 Video Examples</b><small>"Video kaise banaye" — 7-step loop + 40 ready recipes: niche, format, skill chain aur copy-ready prompt har example ka.</small><a class="go" href="videos.html">Open the examples →</a></div>
+      <div class="card"><div class="ctop"><span class="tile t1">📥</span><span class="pill t1">Offline · free</span></div><b>Skill Library (one file)</b><small>Pura library ek single HTML file me — download karo, zero internet pe chalta hai: search, filters, copy buttons sab live.</small><a class="go" href="skills.html" download="creator-ai-stack-offline.html">Download offline copy →</a></div>
+      <div class="card"><div class="ctop"><span class="tile t1">🖥️</span><span class="pill t1">Offline · free</span></div><b>Full stack (ZIP or clone)</b><small>Sabhi 22 SKILL.md files + CLI, voice, thumbnails, captions, dubbing scripts — pura pipeline aapke machine pe.</small><a class="go" href="https://github.com/DKUMARGUPTA/creator-ai-stack/archive/refs/heads/main.zip">Download ZIP →</a></div>
+      <div class="card"><div class="ctop"><span class="tile t3">🧰</span><span class="pill t3">Local tools</span></div><b>Free machine tools</b><small>voice-setup.sh (ChatTTS) · svg2png.sh (thumbnails) · svg2mp4.sh (B-roll) · subtitle-gen.sh (whisper) — sab bina kisi API key.</small><a class="go" href="https://github.com/DKUMARGUPTA/creator-ai-stack/tree/main/scripts">Scripts dekho →</a></div>
+    </div>
+    <div class="banner">
+      <div>
+        <h3>Everything is free. No plans, no paywalls.</h3>
+        <p>Full prompts, CLI, local voice, SVG thumbnails, whisper captions, dubbing tools — sab ₹0, kuch bhi expire nahi hota. MIT license: fork karo, edit karo, apna service banao.</p>
+      </div>
+      <a class="btn p" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub pe dekho</a>
     </div>
   </div>
 </section>
 
-<section>
+<section id="faq" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <span class="kicker">FAQ</span>
-    <h2>Straight answers</h2>
-    <details><summary>Is this really free to run?</summary><p>Tier 1 skills need nothing — no API keys, no subscriptions. Tier 3 uses your own free Google Cloud quota. You can run the whole pipeline at ₹0 cost.</p></details>
-    <details><summary>Can I use it without internet?</summary><p>Yes — two offline options. The Skill Library is a single HTML file: download it once and it works anywhere (search, filters and copy buttons included). For the full pipeline, clone the repo or grab the ZIP — everything runs on your machine.</p></details>
-    <details><summary>Video examples kahaan milenge?</summary><p>videos.html par 40 ready recipes hain — har example me niche, format, duration, skill chain aur ek copy-ready prompt. Page save kar lo, offline bhi chalta hai.</p></details>
-    <details><summary>Free AI APIs kahan se milenge?</summary><p>ai.html par AI Studio hai: apni free OpenRouter key paste karo aur script, viral ideas, SEO pack, voice-over — sab website par hi generate karo, koi coding nahi. Saath me 15 verified free APIs aur ek zero-signup image generator — bina account ke thumbnail bana lo.</p></details>
-    <details><summary>Why "self-owned" — why does it matter?</summary><p>Every skill lives in the open repo and depends on no external skill repo or service. Nobody can take it away, raise prices on it, or break it. Fork it, edit it, it's yours.</p></details>
-    <details><summary>Will AI voice actually sound human?</summary><p>That's exactly what yt-voice fixes: humanized script first, then engine settings, then a 5% room-tone chain in FFmpeg. Test it — generate 30 seconds before the full video.</p></details>
-    <details><summary>Do you guarantee views?</summary><p>No. Honest limits: the stack removes guesswork, not work. Channels that follow the process consistently see packaging and retention improvements — that's the measurable part.</p></details>
+    <div class="shead">
+      <span class="kicker"><i class="dot"></i>FAQ</span>
+      <h2>Straight answers</h2>
+    </div>
+    <div style="margin-top:28px;max-width:820px">
+      <details><summary>Is this really free to run?<span class="chev">+</span></summary><div class="faq-body">Tier 1 skills need nothing — no API keys, no subscriptions. Tier 3 uses your own free Google Cloud quota. You can run the whole pipeline at ₹0 cost.</div></details>
+      <details><summary>Can I use it without internet?<span class="chev">+</span></summary><div class="faq-body">Yes — two offline options. The Skill Library is a single HTML file: download it once and it works anywhere (search, filters and copy buttons included). For the full pipeline, clone the repo or grab the ZIP — everything runs on your machine.</div></details>
+      <details><summary>Video examples kahaan milenge?<span class="chev">+</span></summary><div class="faq-body">videos.html par 40 ready recipes hain — har example me niche, format, duration, skill chain aur ek copy-ready prompt. Page save kar lo, offline bhi chalta hai.</div></details>
+      <details><summary>Free AI APIs kahan se milenge?<span class="chev">+</span></summary><div class="faq-body">ai.html par AI Studio hai: apni free OpenRouter key paste karo aur script, viral ideas, SEO pack, voice-over — sab website par hi generate karo, koi coding nahi. Saath me 15 verified free APIs aur ek zero-signup image generator — bina account ke thumbnail bana lo.</div></details>
+      <details><summary>Why "self-owned" — why does it matter?<span class="chev">+</span></summary><div class="faq-body">Every skill lives in the open repo and depends on no external skill repo or service. Nobody can take it away, raise prices on it, or break it. Fork it, edit it, it's yours.</div></details>
+      <details><summary>Will AI voice actually sound human?<span class="chev">+</span></summary><div class="faq-body">That's exactly what yt-voice fixes: humanized script first, then engine settings, then a 5% room-tone chain in FFmpeg. Test it — generate 30 seconds before the full video.</div></details>
+      <details><summary>Do you guarantee views?<span class="chev">+</span></summary><div class="faq-body">No. Honest limits: the stack removes guesswork, not work. Channels that follow the process consistently see packaging and retention improvements — that's the measurable part.</div></details>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">creator-ai-stack · built by Deepak Kumar · MIT license · <a style="color:var(--acc)" href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a> · <a style="color:var(--acc)" href="skills.html">Skill Library</a> · <a style="color:var(--acc)" href="videos.html">40 Video Examples</a> · <a style="color:var(--acc)" href="ai.html">AI Studio + Free APIs</a></div>
+  <div class="wrap">
+    <div class="fnote">creator-ai-stack · built by Deepak Kumar · MIT license · 100% free</div>
+    <div class="fl">
+      <a href="https://github.com/DKUMARGUPTA/creator-ai-stack">GitHub</a>
+      <a href="skills.html">Skill Library</a>
+      <a href="videos.html">40 Video Examples</a>
+      <a href="ai.html">AI Studio + Free APIs</a>
+    </div>
+  </div>
 </footer>
+
+<button id="btt" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var b=document.getElementById('btt');
+  if(!b)return;
+  function s(){b.classList.toggle('show',window.scrollY>600)}
+  window.addEventListener('scroll',s,{passive:true});s();
+  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
 
 </body>
 </html>
