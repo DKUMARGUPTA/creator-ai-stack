@@ -11,10 +11,11 @@ TMP="$(mktemp -d)"
 echo "==> Cloning creator-ai-stack (shallow)..."
 git clone --depth 1 "$REPO" "$TMP"
 
-echo "==> Installing Tier 1 skills (16) + Tier 2/3 (2)..."
+echo "==> Installing Tier 1 skills (16) + Tier 2/3 (3)..."
 mkdir -p "$SKILLS_DIR" "$TEMPLATES_DIR"
 cp -r "$TMP"/skills/tier-1-free/* "$SKILLS_DIR"/
 cp -r "$TMP"/skills/tier-2-transcript/yt-transcript "$SKILLS_DIR"/
+cp -r "$TMP"/skills/tier-2-transcript/yt-reference "$SKILLS_DIR"/
 cp -r "$TMP"/skills/tier-3-analytics/yt-studio "$SKILLS_DIR"/
 
 echo "==> Installing templates..."

@@ -2,6 +2,30 @@
 
 All notable changes to creator-ai-stack.
 
+## [1.9.1] - 2026-12-23
+
+### Added
+- **Forge Live console (`ai.html` #forge) — the wait is now the feature.** The One-Click Video Forge takes ~3-6 minutes (each AI image needs 10-30 s), and until now the only feedback was one thin 8 px bar and a single status line — users had no idea what was happening in the background and left. The new full-width live console (below the forge grid, zero CDN, pure CSS + JS) shows every step as it happens:
+  - **4 stage chips** (Script → Voice → Images → Video) with pulsing-amber "on", green "done" and amber "warn" states, mirrored to every pipeline transition.
+  - **Big animated progress bar** (14 px, gradient shimmer) with % label, **elapsed timer** and a **live ETA** ("~2:10 baaki") recomputed at every progress update; honest "~3-6 min" estimate while progress ≤ 6 %.
+  - **"Now" line** with spinner describing the exact current action in Hinglish ("Scene 3/5 ki AI image Pollinations se ban rahi hai — 10-30 sec lagte hain…").
+  - **Scene strip** — one 16:9 cell per scene that flips through pending → working (pulsing ring) → done (green ring + real **thumbnail preview** of the generated image, drawn to a canvas dataURL, no second network fetch) or fail (red ring). Voice-done scenes get a 🎙 badge.
+  - **Live log** — timestamped ([m:ss]) mono log of every pipeline event: script source (LLM vs template fallback), per-scene voice source + failures, per-image fetch/retry/success with duration, audio track mix status, recording countdown; capped at 40 entries with autoscroll.
+  - **Engagement tips rotator** — a new creator tip every 9 s (thumbnail text overlay, 3-second hook, A/B testing, :free rate limits, "tab band mat karo — canvas background me frames draw karta hai") so the wait itself teaches something.
+- **Cancel + failure states** land in the console too: cancel paths, recorder-start failure and the template-script fallback all flip the console to a red/amber "fail" state with a Hinglish reason instead of silently resetting.
+
+### Fixed (external-review round, same day)
+- **Hinglish/Hindi voice accent — root fix.** Roman-script Hinglish narration went to Google TTS as `tl=en`, so Hindi words came out in an English accent. `ocSceneAudio()` now takes the script language: Hinglish and Hindi both get `tl=hi` (the Hindi voice reads Roman text correctly — verified live), `tl=en` only for English scripts. On top, the LLM script prompt now asks for a per-scene `tts` field — the narration rewritten in Devanagari for Hinglish — and TTS speaks that field when present (cleaner pronunciation for both free Google TTS and ElevenLabs) while the on-screen captions stay Roman Hinglish.
+- **Voice modes replace the single checkbox.** "AI voiceover chahiye" became a 3-way Voice mode select: **AI voice** (default, as before), **Meri mic voice** (mic permission → your live narration is recorded onto the video; 6 s per scene; 100% reliable, no proxy, and the most original content you can add), and **silent captions-only**. Mic permission denied → the pipeline logs a warning and falls back to silent instead of failing.
+- **Template fallback is now labeled DEMO.** When no AI key exists (or the LLM call fails), the status line, console log and the final message all say the script is a built-in demo template with no real facts — "Manual mode me apna content jodo ya free key daalo" — instead of passing template filler off as a script.
+- **Your own photos + optional Pollinations token.** Advanced options in the One-Click Forge: upload your own images (used for Scene 1, 2, 3… in order; scenes without one still get AI images — faster, fully reliable, and it sidesteps the anonymous Pollinations rate limit entirely; video clips are not supported and the UI says so). An optional Pollinations token (stored browser-only in `cas_poll_token`) is appended to every image URL in the instant generator and both forge paths; copied/share URLs deliberately omit it.
+- **install-all.sh installed 21 of 22 skills** — `tier-2-transcript/yt-reference` was never copied. Fixed; the echo count now says 16+3.
+- **"Zero external dependencies" claim corrected** in the README: the stack is self-owned with no install, but images (Pollinations), free voice (Google TTS via an open proxy) and optional ElevenLabs are external free-tier services — the README now says exactly that and points at the in-page honest-limits notes.
+- **Monetization honesty on the page**: the ElevenLabs note next to the key field now states the free plan has no commercial license (use the paid plan or your mic voice for monetized videos), and the forge honest-limits note now warns that YouTube limits repetitive/mass-produced content — treat one-click output as a starting point and add your own research/editing.
+
+### Verified
+- Headless-Chrome suite (`tests/test_forge_console.js`, 37 asserts, all green, zero page errors): console hidden→open lifecycle, 5/8-scene strip build + rebuild on LLM scene-count mismatch, chip/pct/ETA/now updates, log 40-entry cap + ok/warn classes, scene cell work/done/fail states, 🎙 badge, thumbnail dataURL drawn from a canvas image, ocDone (100 % + "ho gaya") and ocFail states, ocFmt padding, empty-topic guard leaves console hidden, real cancel mid-pipeline → fail state + button reset + log intact **+ DEMO-template warning present in the log**, voice-mode select (3 options, auto default), photos-upload + token fields present, ocPTStore/ocPT localStorage roundtrip, imgUrl token gating (sent only when stored AND requested — share URLs stay token-free), ocGoogleURL `tl` param honored for hi/en.
+
 ## [1.9.0] - 2026-12-22
 
 ### Fixed

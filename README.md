@@ -1,6 +1,6 @@
 # creator-ai-stack
 
-**Your free AI content team for YouTube — 100% self-owned, zero external dependencies.**
+**Your free AI content team for YouTube — 100% self-owned, no install, no server.** Everything runs in your browser; text and video files are generated client-side via the free tiers of external services (OpenRouter for scripts, Pollinations for images, Google TTS via an open proxy + optional ElevenLabs for voice) — so those features need internet and inherit those free-tier limits. Honest limits are written on every page.
 
 Built by **Deepak Kumar** for Indian YouTube creators, small businesses and agencies.
 
